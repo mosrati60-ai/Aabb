@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#060910">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aziza Beldi">
+<title>Aziza Beldi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1f33;--gold:#C5A059;--gold-light:#E8D399;--gold-dark:#967A41;
+  --teal:#0d9488;--teal-dark:#0f766e;--teal-soft:#ccfbf1;
+  --bg:#f4f6f9;--card:#ffffff;--text:#0f172a;--text-light:#334155;--muted:#64748b;--border:#e2e8f0;
+  --danger:#ef4444;--danger-soft:#fee2e2;--danger-bg:#fef2f2;
+  --warn:#f59e0b;--warn-soft:#fef3c7;--warn-bg:#fffbeb;
+  --success:#10b981;--success-soft:#d1fae5;--success-bg:#f0fdf4;
+  --radius:20px;--radius-sm:14px;
+  --shadow-sm:0 1px 3px 0 rgba(0,0,0,.06);
+  --shadow-md:0 4px 12px -2px rgba(15,23,42,.08);
+  --shadow-xl:0 24px 48px -12px rgba(15,23,42,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden}
+input,select,textarea,button{font-family:inherit}
+button{cursor:pointer}
+
+.login-screen{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:#060910;overflow:hidden}
+.aurora-1,.aurora-2,.aurora-3{position:absolute;border-radius:50%;filter:blur(80px);z-index:0;opacity:.6;pointer-events:none}
+.aurora-1{width:300px;height:300px;background:rgba(197,160,89,.15);top:-10%;left:10%;animation:floatAurora 15s ease-in-out infinite alternate}
+.aurora-2{width:400px;height:400px;background:rgba(13,148,136,.08);bottom:-10%;right:-10%;animation:floatAurora 20s ease-in-out infinite alternate-reverse}
+.aurora-3{width:250px;height:250px;background:rgba(197,160,89,.1);top:40%;right:20%;animation:floatAurora 12s ease-in-out infinite alternate}
+@keyframes floatAurora{0%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.1)}100%{transform:translate(-20px,20px) scale(.9)}}
+.login-card{position:relative;z-index:2;background:rgba(15,23,42,.4);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(197,160,89,.2);border-radius:24px;padding:48px 32px 40px;width:100%;max-width:380px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);animation:slideUpFade 1s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes slideUpFade{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+.lang-switch{position:absolute;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center}
+.lang-btn{background:transparent;border:none;color:#475569;font-family:'Montserrat',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:1px;transition:color .3s;padding:0}
+.lang-btn.active{color:var(--gold)}
+.lang-btn:hover{color:var(--gold-light)}
+.lang-divider{color:#1E293B;font-size:.6rem}
+.login-logo-wrap{width:90px;height:90px;margin:0 auto 20px}
+.login-logo-wrap svg{width:100%;height:100%;filter:drop-shadow(0 0 15px rgba(197,160,89,.3));animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.03);opacity:1}}
+.login-card h1{font-family:'Playfair Display',serif;font-weight:400;font-size:1.8rem;color:#F8FAFC;margin-bottom:8px;letter-spacing:1px}
+.login-card .subtitle{font-family:'Montserrat',sans-serif;font-weight:300;font-size:.7rem;letter-spacing:3px;color:#94A3B8;text-transform:uppercase;margin-bottom:36px}
+.login-form{display:flex;flex-direction:column;gap:20px}
+.input-group{position:relative;text-align:right;width:100%}
+[dir="ltr"] .input-group{text-align:left}
+.input-group label{display:block;font-size:.7rem;font-weight:600;color:#94A3B8;margin-bottom:8px;padding:0 4px;letter-spacing:.5px}
+.pwd-wrapper{position:relative;width:100%;display:flex;align-items:center}
+.pwd-input{width:100%;padding:16px 18px;padding-left:50px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:#F8FAFC;font-family:'Montserrat',sans-serif;font-size:1rem;letter-spacing:6px;text-align:center;outline:none;transition:all .4s ease}
+[dir="rtl"] .pwd-input{padding-left:18px;padding-right:50px}
+[dir="ltr"] .pwd-input{padding-left:50px;padding-right:18px}
+.pwd-input:focus{border-color:rgba(197,160,89,.6);background:rgba(0,0,0,.5);box-shadow:0 0 0 3px rgba(197,160,89,.15)}
+.toggle-pwd{position:absolute;right:16px;background:none;border:none;color:#64748B;display:flex;align-items:center;justify-content:center;padding:4px;cursor:pointer;transition:color .3s}
+[dir="ltr"] .toggle-pwd{right:auto;left:16px}
+.toggle-pwd:hover{color:var(--gold)}
+.toggle-pwd svg{width:20px;height:20px;stroke-width:1.5}
+.login-btn{padding:16px;border-radius:12px;border:none;background:linear-gradient(135deg,#E8D399,#C5A059,#967A41);color:#060910;font-family:'Montserrat',sans-serif;font-weight:800;font-size:.85rem;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 8px 24px rgba(197,160,89,.25);transition:all .3s;margin-top:10px}
+.login-btn:active{transform:scale(.98)}
+.login-error{color:#fca5a5;font-size:.75rem;min-height:20px;font-weight:600;text-align:center;margin-top:-5px}
+
+.app{max-width:1100px;margin:0 auto;padding:0 16px 110px}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;margin-bottom:8px;background:rgba(244,246,249,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-sm{width:44px;height:44px;flex-shrink:0;filter:drop-shadow(0 2px 8px rgba(197,160,89,.2));overflow:hidden;display:grid;place-items:center;border-radius:50%}
+.logo-sm svg{width:100%;height:100%;display:block;overflow:hidden}
+.brand-text h1{font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem;color:var(--text)}
+.brand-text p{font-size:.65rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;color:var(--text-light);transition:all .2s;box-shadow:var(--shadow-sm)}
+.icon-btn svg{width:18px;height:18px}
+.install-btn{background:linear-gradient(135deg,var(--gold-light),var(--gold))!important;color:var(--navy)!important;border:none!important;font-weight:900!important;padding:0 16px!important;border-radius:22px!important;width:auto!important;height:42px;display:inline-flex!important;align-items:center;gap:6px;font-size:.85rem;animation:installPulse 3s infinite}
+@keyframes installPulse{0%,100%{box-shadow:0 4px 12px rgba(197,160,89,.3)}50%{box-shadow:0 4px 20px rgba(197,160,89,.6)}}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(15,23,42,.08);max-width:1100px;margin:0 auto}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;background:none;border:none;color:var(--muted);font-size:.68rem;font-weight:800;transition:all .2s;border-radius:12px;position:relative}
+.nav-item .ni-icon{font-size:1.35rem;line-height:1;transition:transform .2s}
+.nav-item.active{color:var(--teal)}
+.nav-item.active .ni-icon{transform:scale(1.15)}
+.nav-item.active::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:24px;height:3px;background:var(--teal);border-radius:0 0 3px 3px}
+.nav-badge{position:absolute;top:2px;right:22%;background:var(--danger);color:#fff;font-size:.6rem;font-weight:900;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff}
+
+.card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-md);border:1px solid var(--border);margin-bottom:16px}
+.card h2{font-size:1.2rem;font-weight:900;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card .sub{font-size:.83rem;color:var(--muted);margin-bottom:18px;font-weight:700}
+.form-row{display:grid;gap:12px;margin-bottom:12px}
+.form-row.cols-2{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.form-row.cols-2{grid-template-columns:1fr}}
+label{display:block;font-weight:800;font-size:.72rem;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 15px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.94rem;font-weight:700}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:var(--card);box-shadow:0 0 0 3px var(--teal-soft)}
+.btn{padding:13px 22px;border-radius:var(--radius-sm);border:none;font-size:.9rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.25)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--navy);box-shadow:0 4px 12px rgba(197,160,89,.3)}
+.btn-ghost{background:transparent;color:var(--text-light);border:1px solid var(--border)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-sm{padding:8px 14px;font-size:.78rem;border-radius:10px}
+.btn-block{width:100%}
+
+.cash-hero{background:linear-gradient(135deg,#0a1929 0%,#1a3a52 55%,#0d2838 100%);border-radius:var(--radius);padding:30px 26px;color:#f5f0e8;margin-bottom:16px;box-shadow:0 20px 40px -12px rgba(10,25,41,.5)}
+.cash-label{font-size:.78rem;font-weight:900;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.cash-amount{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:700;color:#fff;line-height:1}
+.cash-amount .cur{font-size:1.3rem;color:var(--gold-light);margin-right:8px}
+.day-card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-md);border:2px solid var(--warn);margin-bottom:16px}
+.day-card.closed{border-color:var(--success);background:var(--success-bg)}
+.day-amount{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.day-amount .cur{font-size:1rem;color:var(--muted);margin-right:4px}
+.btn-close-day{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-weight:900;padding:14px;font-size:.92rem;width:100%;margin-top:10px;border:none;border-radius:12px}
+
+.pay-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pay-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);border-radius:12px;border-left:4px solid var(--success);font-size:.86rem}
+[dir="rtl"] .pay-item{border-left:none;border-right:4px solid var(--success)}
+.pay-item.unpaid{border-color:var(--danger);background:var(--danger-bg)}
+.pay-item .pi-name{font-weight:900}
+.pay-item .pi-amount{font-weight:900;color:var(--success)}
+.pay-item.unpaid .pi-amount{color:var(--danger)}
+
+.patients-actions{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.search-wrap{flex:1;position:relative}
+.search-wrap input{padding-right:44px}
+[dir="rtl"] .search-wrap input{padding-right:15px;padding-left:44px}
+.search-wrap svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+[dir="rtl"] .search-wrap svg{right:auto;left:14px}
+.patient-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px;display:flex;gap:14px;box-shadow:var(--shadow-sm);transition:all .2s}
+.patient-card:hover{border-color:var(--teal);transform:translateY(-1px)}
+.patient-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--teal-soft),#a7f3d0);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:900;flex-shrink:0}
+.patient-info{flex:1}
+.patient-header{display:flex;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap}
+.patient-name{font-weight:900;font-size:1.05rem}
+.patient-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:8px}
+.patient-actions{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);flex-wrap:wrap}
+.appt-badge{font-size:.7rem;font-weight:900;padding:5px 11px;border-radius:20px;display:inline-flex;align-items:center;gap:4px}
+.badge-late{background:var(--danger);color:#fff}
+.badge-today{background:var(--warn);color:#fff}
+.badge-soon{background:var(--teal-soft);color:var(--teal-dark)}
+.appt-tabs{display:flex;gap:6px;margin-bottom:16px;background:var(--bg);padding:5px;border-radius:14px}
+.appt-tab{flex:1;padding:10px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-weight:900;transition:all .2s}
+.appt-tab.active{background:var(--card);color:var(--text);box-shadow:var(--shadow-sm)}
+.appt-item{display:flex;align-items:center;gap:14px;padding:14px;background:var(--card);border-radius:14px;border:1px solid var(--border);margin-bottom:8px}
+.appt-item.late{border-left:4px solid var(--danger);background:linear-gradient(90deg,var(--danger-bg),var(--card) 30%)}
+[dir="rtl"] .appt-item.late{border-left:none;border-right:4px solid var(--danger);background:linear-gradient(-90deg,var(--danger-bg),var(--card) 30%)}
+.appt-item.today{border-left:4px solid var(--warn);background:linear-gradient(90deg,var(--warn-bg),var(--card) 30%)}
+[dir="rtl"] .appt-item.today{border-left:none;border-right:4px solid var(--warn);background:linear-gradient(-90deg,var(--warn-bg),var(--card) 30%)}
+
+.history-day{display:flex;justify-content:space-between;padding:14px 18px;background:var(--card);border-radius:12px;margin-bottom:10px;border:1px solid var(--border)}
+.history-day .hd-amount{font-weight:900;color:var(--success);font-size:1.1rem}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(10,25,41,.7);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:200}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border-radius:var(--radius);padding:26px;width:100%;max-width:520px;box-shadow:var(--shadow-xl);max-height:90vh;overflow-y:auto}
+.modal h3{font-size:1.25rem;margin-bottom:16px;font-weight:900}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--navy);color:#fff;padding:13px 26px;border-radius:14px;font-size:.88rem;font-weight:800;box-shadow:var(--shadow-xl);z-index:300;opacity:0;transition:all .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.toast-success{background:var(--success)}
+.toast.toast-error{background:var(--danger)}
+.toast.toast-warn{background:var(--warn)}
+
+.romantic-modal{background:var(--card);border-radius:var(--radius);padding:30px 26px;text-align:center;box-shadow:var(--shadow-xl);position:relative;overflow:hidden}
+.romantic-modal::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(197,160,89,.1),transparent 60%);animation:rotateBg 15s linear infinite;z-index:0}
+@keyframes rotateBg{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+.romantic-content{position:relative;z-index:1}
+.romantic-emoji{font-size:3rem;margin-bottom:10px;animation:heartBeat 1.5s infinite}
+@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.romantic-msg{font-size:1.1rem;font-weight:800;color:var(--text);line-height:1.6;margin-bottom:20px}
+.settings-section{padding:20px 0;border-bottom:1px solid var(--border)}
+.settings-section:last-child{border-bottom:none}
+.settings-section h3{font-size:1rem;font-weight:900;margin-bottom:12px}
+.alert-box{text-align:center}
+.alert-box h3{color:var(--text);font-size:1.2rem;margin-bottom:10px}
+.alert-box p{color:var(--muted);margin-bottom:20px;font-size:.95rem}
+.btn-group{display:flex;gap:10px;justify-content:center}
+.btn-group .btn{flex:1}
+
+/* In-app notification banner */
+.love-banner{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-200px);background:linear-gradient(135deg,#0a1929,#1a3a52);color:#fff;padding:16px 22px;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.4);border:1px solid rgba(197,160,89,.4);z-index:250;max-width:90vw;width:360px;transition:all .4s cubic-bezier(.16,1,.3,1);opacity:0}
+.love-banner.show{transform:translateX(-50%) translateY(0);opacity:1}
+.love-banner .lb-emoji{font-size:2rem;margin-bottom:6px}
+.love-banner .lb-text{font-size:.9rem;font-weight:800;color:#F8FAFC;line-height:1.5}
+.love-banner .lb-from{font-size:.7rem;color:var(--gold);margin-top:8px;font-weight:800}
+.love-banner .lb-close{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.1);border:none;color:#fff;width:26px;height:26px;border-radius:50%;font-size:.9rem;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="aurora-1"></div><div class="aurora-2"></div><div class="aurora-3"></div>
+  <div class="login-card">
+    <div class="lang-switch">
+      <button class="lang-btn" onclick="changeLanguage('ar')" id="btnLangAr">AR</button>
+      <span class="lang-divider">/</span>
+      <button class="lang-btn" onclick="changeLanguage('fr')" id="btnLangFr">FR</button>
+      <span class="lang-divider">/</span>
+      <button class="lang-btn" onclick="changeLanguage('en')" id="btnLangEn">EN</button>
+    </div>
+    <div class="login-logo-wrap" id="loginLogoWrap">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E8D399"/><stop offset="50%" stop-color="#C5A059"/><stop offset="100%" stop-color="#967A41"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="none" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.6"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="url(#goldGrad)" stroke-width="0.3" opacity="0.4"/>
+        <text x="50" y="63" text-anchor="middle" font-family="'Playfair Display', serif" font-weight="600" font-size="34" fill="url(#goldGrad)">AB</text>
+      </svg>
+    </div>
+    <h1 id="loginTitle">Aziza Beldi</h1>
+    <p class="subtitle" id="loginSubtitle">Psychologue Clinicienne</p>
+    <form class="login-form" id="loginForm">
+      <div class="input-group">
+        <label id="lblPwd">Code d'accès</label>
+        <div class="pwd-wrapper">
+          <input type="password" class="pwd-input" id="pwdInput" placeholder="••••••••" autocomplete="current-password" required>
+          <button type="button" class="toggle-pwd" onclick="togglePassword()">
+            <svg id="eyeClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+            <svg id="eyeOpen" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="login-btn" id="btnLogin">Connexion</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="app" style="display:none">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-sm" id="appLogoWrap"></div>
+      <div class="brand-text"><h1 id="appTitle">Aziza Beldi</h1><p id="appTagline">Psychologue Clinicienne</p></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn install-btn" id="installBtn" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="lblInstall">تثبيت</span>
+      </button>
+      <button class="icon-btn" id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="mainView"></main>
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="cash"><span class="ni-icon">💰</span><span id="navCash">Caisse</span></button>
+    <button class="nav-item" data-view="appointments"><span class="ni-icon">📅</span><span id="navAppt">Rendez-vous</span><span class="nav-badge" id="apptBadge" style="display:none">0</span></button>
+    <button class="nav-item" data-view="calculator"><span class="ni-icon">🧮</span><span id="navCalc">Calculatrice</span></button>
+    <button class="nav-item" data-view="patients"><span class="ni-icon">👥</span><span id="navPatients">Patients</span></button>
+    <button class="nav-item" data-view="history"><span class="ni-icon">📜</span><span id="navHistory">Historique</span></button>
+    <button class="nav-item" data-view="settings"><span class="ni-icon">⚙️</span><span id="navSettings">Paramètres</span></button>
+  </nav>
+</div>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
+<div class="toast" id="toast"></div>
+<div class="love-banner" id="loveBanner">
+  <button class="lb-close" onclick="hideLoveBanner()">✕</button>
+  <div class="lb-emoji" id="lbEmoji">💌</div>
+  <div class="lb-text" id="lbText"></div>
+  <div class="lb-from">💕 من أمين</div>
+</div>
+
+<script>
+'use strict';
+const STORAGE_KEY='aziza_beldi_v21';
+const SESSION_KEY='aziza_session_v21';
+const DEFAULT_PWD='160127';
+const MSG_PWD='manoura154';
+const DEFAULT_SESSION_PRICE=80;
+const NOTIF_INTERVAL_MS = 2*60*60*1000; // every 2h
+
+const translations = {
+  ar: {loginTitle:"عزيزة بلدي",loginSubtitle:"أخصائية نفسية",lblPwd:"رمز الدخول",btnLogin:"دخول",loginError:"رمز الدخول غير صحيح",navCash:"الصندوق",navAppt:"المواعيد",navCalc:"الحاسبة",navPatients:"المرضى",navHistory:"السجل",navSettings:"الإعدادات",lblInstall:"تثبيت",cashTotal:"الفلوس اللي عندي",cashTotalDesc:"مجموع كل المدفوعات",today:"نهار اليوم",closed:"متفصّل",closeDay:"🔒 تفصيل النهار",closedMsg:"✅ النهار متفصّل — غدوة نهار جديد",addPay:"💵 سجّل زيارة / دفعة",patient:"المريض",time:"الوقت",amount:"المبلغ (د.ت)",save:"💾 سجّل",todayPays:"📜 دفعات اليوم",noPays:"ما زال بلا دفعات اليوم",visits:"زيارة",notPaid:"❌ ما خلّصش",apptTitle:"📅 المواعيد",apptSub:"تأكد من مواعيد مرضاك بدقة",late:"🔴 متأخر",todayTab:"🟡 اليوم",upcoming:"⏳ قادم",apptEmpty:"ما فماش مواعيد في هذه القائمة",every:"كل",month:"شهر",day:"يوم",was:"كان",calcTitle:"🧮 حاسبة التواريخ",calcSub:"احسب تاريخ المتابعة القادم بالضبط",startDate:"تاريخ البداية",duration:"المدة",optTime:"الوقت (اختياري)",calcBtn:"احسب التاريخ",nextAppt:"الموعد القادم سيكون :",atTime:"على الساعة",patTitle:"👥 المرضى",patSub:"مريض مسجّل",search:"بحث...",addPat:"➕ مريض جديد",noPats:"ما فماش مرضى",started:"بدا",edit:"✏️ تعديل",del:"🗑️ حذف",newPat:"➕ مريض جديد",editPat:"✏️ تعديل المريض",name:"الاسم *",nickname:"اللقب",phone:"الهاتف",cycle:"الدورة (شهور)",price:"سعر الجلسة (د.ت)",notes:"ملاحظات",cancel:"إلغاء",histTitle:"📜 السجل",histSub:"الأيام المتفصّلة",total:"💰 المجموع الكلي",daysClosed:"يوم متفصّل",noHist:"ما فماش أيام متفصّلة",setTitle:"⚙️ الإعدادات",clinicInfo:"🏥 معلومات العيادة",docNameLbl:"اسم الطبيبة / العيادة",docTitleLbl:"التخصص / اللقب",saveInfo:"💾 حفظ المعلومات",loveMsgTitle:"💌 رسائل الحب (محمية بكود خاص)",loveMsgSub:"إدارة الرسائل التي تظهر عند فتح التطبيق.",manageMsg:"🔐 إدارة الرسائل",changePwd:"🔐 تغيير كلمة المرور",currPwd:"الحالية",newPwd:"الجديدة",confirmPwd:"تأكيد",data:"💾 البيانات",export:"📥 تصدير",import:"📂 استيراد",reset:"🗑️ حذف الكل",msgMgrTitle:"💌 إدارة رسائل الحب",msgType:"نوع الرسالة",morningMsgs:"رسائل الصباح",reminderMsgs:"رسائل التذكير",bothMsgs:"في الزوز",emoji:"الإيموجي",msgText:"الرسالة",msgPlaceholder:"اكتب رسالتك هنا...",addMsg:"➕ إضافة رسالة",close:"تم (إغلاق)",enterMsgCode:"أدخل الكود الخاص بالرسائل باش تنجم تزيد ولا تفصّل",msgCodeTitle:"🔐 كود رسائل الحب",errCode:"⚠️ الكود غلط",errName:"⚠️ الاسم مطلوب",successSave:"✅ تم الحفظ",successDel:"🗑️ تم الحذف",successAdd:"✅ تم إضافة الرسالة",successDay:"✅ تم تفصيل النهار",successPay:"✅ تم تسجيل الدفعة",successVisit:"📝 تم تسجيل الزيارة",successInfo:"✅ تم التحديث",successPwd:"✅ تم التغيير",errPwd:"⚠️ كلمة المرور غلط",errPwdMatch:"⚠️ ما تتطابقوش",errPwdLen:"⚠️ 6 أحرف على الأقل",successExport:"✅ تم التصدير",successImport:"✅ تم الاستيراد",errFile:"⚠️ ملف غلط",confDel:"تأكيد",confDelPat:"هل أنت متأكد من حذف هذا المريض؟",confCloseDay:"هل تريد تفصيل النهار؟ راح يتسجّل في السجل.",confReset:"هل أنت متأكد من حذف كل شيء؟ لا يمكن الرجوع!",confImport:"هل تريد استبدال كل البيانات؟",logoutTitle:"تسجيل الخروج",logoutMsg:"هل تريد الخروج؟",notifTest:"🔔 تجربة إشعار حب",notifEnabled:"🔔 إشعارات الحب مفعّلة",notifBlocked:"⚠️ الإشعارات محظورة من المتصفح",notifAsk:"🔔 تفعيل إشعارات الحب",notifAskDesc:"باش يوصلك حب أمين حتى وأنت مسكّر التطبيق (كل ساعتين)"},
+  fr: {loginTitle:"Aziza Beldi",loginSubtitle:"Psychologue Clinicienne",lblPwd:"Code d'accès",btnLogin:"Connexion",loginError:"Code incorrect",navCash:"Caisse",navAppt:"Rendez-vous",navCalc:"Calculatrice",navPatients:"Patients",navHistory:"Historique",navSettings:"Paramètres",lblInstall:"Installer",cashTotal:"Ma Caisse",cashTotalDesc:"Total des paiements",today:"Aujourd'hui",closed:"Clôturé",closeDay:"🔒 Clôturer",closedMsg:"✅ Journée clôturée",addPay:"💵 Enregistrer visite",patient:"Patient",time:"Heure",amount:"Montant (DT)",save:"💾 Enregistrer",todayPays:"📜 Paiements d'aujourd'hui",noPays:"Aucun paiement",visits:"visite(s)",notPaid:"❌ Non payé",apptTitle:"📅 Rendez-vous",apptSub:"Vérifiez les rendez-vous",late:"🔴 En retard",todayTab:"🟡 Aujourd'hui",upcoming:"⏳ À venir",apptEmpty:"Aucun rendez-vous",every:"Tous les",month:"mois",day:"jour(s)",was:"C'était le",calcTitle:"🧮 Calculatrice",calcSub:"Calculez la prochaine date",startDate:"Date de début",duration:"Durée",optTime:"Heure (optionnel)",calcBtn:"Calculer",nextAppt:"Prochain rendez-vous :",atTime:"à",patTitle:"👥 Patients",patSub:"patient(s)",search:"Rechercher...",addPat:"➕ Nouveau patient",noPats:"Aucun patient",started:"Début",edit:"✏️ Modifier",del:"🗑️ Supprimer",newPat:"➕ Nouveau patient",editPat:"✏️ Modifier",name:"Nom *",nickname:"Surnom",phone:"Téléphone",cycle:"Cycle (mois)",price:"Prix séance (DT)",notes:"Notes",cancel:"Annuler",histTitle:"📜 Historique",histSub:"Journées clôturées",total:"💰 Total Général",daysClosed:"jour(s) clôturé(s)",noHist:"Aucun historique",setTitle:"⚙️ Paramètres",clinicInfo:"🏥 Cabinet",docNameLbl:"Nom du cabinet",docTitleLbl:"Spécialité",saveInfo:"💾 Sauvegarder",loveMsgTitle:"💌 Messages d'amour",loveMsgSub:"Gérer les messages d'ouverture.",manageMsg:"🔐 Gérer",changePwd:"🔐 Changer mot de passe",currPwd:"Actuel",newPwd:"Nouveau",confirmPwd:"Confirmer",data:"💾 Données",export:"📥 Exporter",import:"📂 Importer",reset:"🗑️ Tout effacer",msgMgrTitle:"💌 Gestion messages",msgType:"Type",morningMsgs:"Messages matin",reminderMsgs:"Messages rappel",bothMsgs:"Les deux",emoji:"Emoji",msgText:"Message",msgPlaceholder:"Écrivez...",addMsg:"➕ Ajouter",close:"Terminé",enterMsgCode:"Entrez le code",msgCodeTitle:"🔐 Code",errCode:"⚠️ Code incorrect",errName:"⚠️ Nom requis",successSave:"✅ Enregistré",successDel:"🗑️ Supprimé",successAdd:"✅ Ajouté",successDay:"✅ Clôturée",successPay:"✅ Paiement",successVisit:"📝 Visite",successInfo:"✅ OK",successPwd:"✅ OK",errPwd:"⚠️ Mot de passe",errPwdMatch:"⚠️ Mismatch",errPwdLen:"⚠️ 6 caractères",successExport:"✅ Exporté",successImport:"✅ Importé",errFile:"⚠️ Fichier invalide",confDel:"Confirmer",confDelPat:"Supprimer ce patient ?",confCloseDay:"Clôturer la journée ?",confReset:"Tout effacer ?",confImport:"Remplacer tout ?",logoutTitle:"Déconnexion",logoutMsg:"Quitter ?",notifTest:"🔔 Tester notification",notifEnabled:"🔔 Notifications activées",notifBlocked:"⚠️ Notifications bloquées",notifAsk:"🔔 Activer notifications",notifAskDesc:"Recevez les messages d'amour d'Amine (toutes les 2h)"},
+  en: {loginTitle:"Aziza Beldi",loginSubtitle:"Clinical Psychologist",lblPwd:"Access Code",btnLogin:"Login",loginError:"Incorrect code",navCash:"Cash",navAppt:"Appointments",navCalc:"Calculator",navPatients:"Patients",navHistory:"History",navSettings:"Settings",lblInstall:"Install",cashTotal:"My Cash",cashTotalDesc:"Total payments",today:"Today",closed:"Closed",closeDay:"🔒 Close Day",closedMsg:"✅ Day closed",addPay:"💵 Add visit",patient:"Patient",time:"Time",amount:"Amount (DT)",save:"💾 Save",todayPays:"📜 Today's payments",noPays:"No payments",visits:"visit(s)",notPaid:"❌ Unpaid",apptTitle:"📅 Appointments",apptSub:"Check appointments",late:"🔴 Late",todayTab:"🟡 Today",upcoming:"⏳ Upcoming",apptEmpty:"No appointments",every:"Every",month:"month",day:"day(s)",was:"Was",calcTitle:"🧮 Calculator",calcSub:"Calculate next date",startDate:"Start Date",duration:"Duration",optTime:"Time (optional)",calcBtn:"Calculate",nextAppt:"Next appointment:",atTime:"at",patTitle:"👥 Patients",patSub:"patient(s)",search:"Search...",addPat:"➕ New Patient",noPats:"No patients",started:"Started",edit:"✏️ Edit",del:"🗑️ Delete",newPat:"➕ New Patient",editPat:"✏️ Edit",name:"Name *",nickname:"Nickname",phone:"Phone",cycle:"Cycle (months)",price:"Price (DT)",notes:"Notes",cancel:"Cancel",histTitle:"📜 History",histSub:"Closed days",total:"💰 Grand Total",daysClosed:"closed day(s)",noHist:"No history",setTitle:"⚙️ Settings",clinicInfo:"🏥 Clinic",docNameLbl:"Clinic name",docTitleLbl:"Specialty",saveInfo:"💾 Save",loveMsgTitle:"💌 Love messages",loveMsgSub:"Manage messages.",manageMsg:"🔐 Manage",changePwd:"🔐 Change password",currPwd:"Current",newPwd:"New",confirmPwd:"Confirm",data:"💾 Data",export:"📥 Export",import:"📂 Import",reset:"🗑️ Reset",msgMgrTitle:"💌 Message Manager",msgType:"Type",morningMsgs:"Morning",reminderMsgs:"Reminder",bothMsgs:"Both",emoji:"Emoji",msgText:"Message",msgPlaceholder:"Type...",addMsg:"➕ Add",close:"Done",enterMsgCode:"Enter code",msgCodeTitle:"🔐 Code",errCode:"⚠️ Wrong",errName:"⚠️ Name required",successSave:"✅ Saved",successDel:"🗑️ Deleted",successAdd:"✅ Added",successDay:"✅ Closed",successPay:"✅ Payment",successVisit:"📝 Visit",successInfo:"✅ OK",successPwd:"✅ OK",errPwd:"⚠️ Wrong password",errPwdMatch:"⚠️ Mismatch",errPwdLen:"⚠️ 6 chars",successExport:"✅ Exported",successImport:"✅ Imported",errFile:"⚠️ Invalid file",confDel:"Confirm",confDelPat:"Delete this patient?",confCloseDay:"Close day?",confReset:"Delete everything?",confImport:"Replace all?",logoutTitle:"Logout",logoutMsg:"Exit?",notifTest:"🔔 Test notification",notifEnabled:"🔔 Enabled",notifBlocked:"⚠️ Blocked",notifAsk:"🔔 Enable notifications",notifAskDesc:"Get Amine's love messages (every 2h)"}
+};
+
+/* ═══════════════════════════════════════════════════════════
+   500 رسائل صباحية — كلها فيها أمين
+   ═══════════════════════════════════════════════════════════ */
+const DEFAULT_MORNING_MESSAGES = [
+  {emoji:"🌅",msg:"صباح الخير يا عزيزة، أمين يحبك برشا"},
+  {emoji:"✨",msg:"صباح النور يا حبيبة قلبي، أمين يعشقك"},
+  {emoji:"🌹",msg:"يا عزيزة، صباحك خير، أمين متاعك برك"},
+  {emoji:"❤️",msg:"صباح الخير يا عزيزة، أمين كلو ليك"},
+  {emoji:"☀️",msg:"يا عزيزة، نحبك نعشقك نموت فيك"},
+  {emoji:"💕",msg:"صباحك حب يا عزيزة، أمين يموت عليك"},
+  {emoji:"🌸",msg:"صباح الفل يا عزيزة، أمين حياتو ليك"},
+  {emoji:"😊",msg:"صباح الخير يا زينة، أمين ما ينجمش بلاك"},
+  {emoji:"🌟",msg:"يا عزيزة، صباحك نور، أمين عمرو كلو ليك"},
+  {emoji:"💖",msg:"صباح الخير يا حبيبة عمري، أمين برشا يحبك"},
+  {emoji:"🌷",msg:"يا عزيزة، كل صباح نحبك أكثر، أمين يحبك برشا"},
+  {emoji:"🕊️",msg:"صباحك خير يا عزيزة، أمين يعشقك"},
+  {emoji:"💭",msg:"يا عزيزة، أول تفكيري في الصباح أنت، أمين متاعك برك"},
+  {emoji:"💝",msg:"صباح الخير يا سكر قلبي، أمين كلو ليك"},
+  {emoji:"🌺",msg:"يا عزيزة، صباحك ورد، نحبك نعشقك نموت فيك"},
+  {emoji:"👑",msg:"صباح الخير يا ملكة قلبي، أمين يموت عليك"},
+  {emoji:"🌻",msg:"يا عزيزة، نهارك خير، أمين حياتو ليك"},
+  {emoji:"💞",msg:"صباحك حب يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"🤲",msg:"صباح الخير يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"💗",msg:"يا عزيزة، توحشتك، أمين برشا يحبك"},
+  {emoji:"🌈",msg:"صباح الخير يا نور حياتي، أمين يحبك برشا"},
+  {emoji:"💫",msg:"يا عزيزة، نهارك حب، أمين يعشقك"},
+  {emoji:"🌤️",msg:"صباحك سعادة يا عزيزة، أمين متاعك برك"},
+  {emoji:"😍",msg:"صباح الخير يا ضحكة قلبي، أمين كلو ليك"},
+  {emoji:"❤️‍🔥",msg:"يا عزيزة، صباحك خير، نحبك نعشقك نموت فيك"},
+  {emoji:"🥰",msg:"صباح الخير يا سكر أيامي، أمين يموت عليك"},
+  {emoji:"🎀",msg:"يا عزيزة، صباحك أجمل صباح، أمين حياتو ليك"},
+  {emoji:"🌼",msg:"صباح الخير يا زهرة حياتي، أمين ما ينجمش بلاك"},
+  {emoji:"💕",msg:"يا عزيزة، نحبك برشا، أمين عمرو كلو ليك"},
+  {emoji:"🌞",msg:"صباحك خير يا عزيزة، أمين برشا يحبك"},
+  {emoji:"💎",msg:"صباح الخير يا غلاوتي، أمين يحبك برشا"},
+  {emoji:"🕯️",msg:"يا عزيزة، صباحك راحة، أمين يعشقك"},
+  {emoji:"🌿",msg:"صباحك هدوء يا عزيزة، أمين متاعك برك"},
+  {emoji:"🦋",msg:"صباح الخير يا أطيب إنسانة، أمين كلو ليك"},
+  {emoji:"🌱",msg:"يا عزيزة، صباحك أمل، نحبك نعشقك نموت فيك"},
+  {emoji:"🎁",msg:"صباح الخير يا أحلى صدفة، أمين يموت عليك"},
+  {emoji:"👁️",msg:"صباح الخير يا نور عيني، أمين حياتو ليك"},
+  {emoji:"👼",msg:"يا عزيزة، ربي يحميك، أمين ما ينجمش بلاك"},
+  {emoji:"🛡️",msg:"صباحك محمي يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"💐",msg:"صباح الخير يا حبيبة أمين، أمين برشا يحبك"},
+  {emoji:"🌸",msg:"يا عزيزة، صباحك ورد، أمين يحبك برشا"},
+  {emoji:"✨",msg:"صباح النور يا نور البيت، أمين يعشقك"},
+  {emoji:"😊",msg:"صباح الخير يا عزيزة، أمين متاعك برك"},
+  {emoji:"💝",msg:"يا عزيزة، صباحك حب، أمين كلو ليك"},
+  {emoji:"🌹",msg:"صباحك فل يا عزيزة، نحبك نعشقك نموت فيك"},
+  {emoji:"❤️",msg:"يا عزيزة، كل صباح حبك يزيد، أمين يموت عليك"},
+  {emoji:"🌟",msg:"صباح الخير يا نجمة حياتي، أمين حياتو ليك"},
+  {emoji:"💫",msg:"يا عزيزة، نهارك خير، أمين ما ينجمش بلاك"},
+  {emoji:"🌅",msg:"صباحك نور يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"🕊️",msg:"يا عزيزة، ربي معاك، أمين برشا يحبك"},
+  {emoji:"☕",msg:"يا عزيزة، نتمنى نكون قهوتك، أمين يحبك برشا"},
+  {emoji:"☕",msg:"صباحك قهوة وحب يا عزيزة، أمين يعشقك"},
+  {emoji:"🥐",msg:"يا عزيزة، فطورك حلو، أمين متاعك برك"},
+  {emoji:"🍯",msg:"صباحك سكر يا عزيزة، أمين كلو ليك"},
+  {emoji:"🫖",msg:"يا عزيزة، تاي الصباح معاك أحلى، نحبك نعشقك نموت فيك"},
+  {emoji:"🥛",msg:"صباحك حليب يا عزيزة، أمين يموت عليك"},
+  {emoji:"🍵",msg:"يا عزيزة، شاي الصباح كي يكون بيدك حلو، أمين حياتو ليك"},
+  {emoji:"🧁",msg:"صباحك كيك يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"🍰",msg:"يا عزيزة، نهارك حلو، أمين عمرو كلو ليك"},
+  {emoji:"☕",msg:"يا عزيزة، قهوتك سر سعادتي، أمين برشا يحبك"},
+  {emoji:"☕",msg:"صباح الخير يا عزيزة، ما تنسيش قهوتك، أمين يحبك برشا"},
+  {emoji:"🥖",msg:"يا عزيزة، فطورك يبدا بحبي، أمين يعشقك"},
+  {emoji:"🍩",msg:"صباحك حلو يا عزيزة، أمين متاعك برك"},
+  {emoji:"🧋",msg:"يا عزيزة، نتمنى نكون مشروبك، أمين كلو ليك"},
+  {emoji:"☕",msg:"صباحك بنّة يا عزيزة، نحبك نعشقك نموت فيك"},
+  {emoji:"🍪",msg:"يا عزيزة، نهارك حلو، أمين يموت عليك"},
+  {emoji:"🥞",msg:"صباحك فطور لذيذ يا عزيزة، أمين حياتو ليك"},
+  {emoji:"☕",msg:"يا عزيزة، قهوتك أول تفكيري، أمين ما ينجمش بلاك"},
+  {emoji:"🍵",msg:"صباح الخير يا عزيزة، اشربي قهوتك، أمين عمرو كلو ليك"},
+  {emoji:"🥐",msg:"يا عزيزة، فطورك عافية، أمين برشا يحبك"},
+  {emoji:"☕",msg:"صباحك قهوة بالحليب يا عزيزة، أمين يحبك برشا"},
+  {emoji:"🍯",msg:"يا عزيزة، نهارك عسل، أمين يعشقك"},
+  {emoji:"☕",msg:"يا عزيزة، صباحك يبدا بقهوة، أمين متاعك برك"},
+  {emoji:"🥰",msg:"صباحك حلاوة يا عزيزة، أمين كلو ليك"},
+  {emoji:"☕",msg:"صباح الخير يا عزيزة، قهوة الصباح معاك أجمل، نحبك نعشقك نموت فيك"},
+  {emoji:"🍫",msg:"يا عزيزة، نهارك شوكولاطة، أمين يموت عليك"},
+  {emoji:"☕",msg:"يا عزيزة، فنجان قهوتك يبدا نهاراتي، أمين حياتو ليك"},
+  {emoji:"🍪",msg:"صباحك بسكويت يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"☕",msg:"صباح الخير يا عزيزة، قهوتك على قلبي، أمين عمرو كلو ليك"},
+  {emoji:"🧋",msg:"يا عزيزة، نهارك لذيذ، أمين برشا يحبك"},
+  {emoji:"🍵",msg:"يا عزيزة، شاي الصباح معاك حلو، أمين يحبك برشا"},
+  {emoji:"☕",msg:"صباحك قهوة ومزاج حلو يا عزيزة، أمين يعشقك"},
+  {emoji:"🍰",msg:"يا عزيزة، نهارك حلاوة، أمين متاعك برك"},
+  {emoji:"☕",msg:"صباح الخير يا عزيزة، قهوة وحب وضحكة، أمين كلو ليك"},
+  {emoji:"🧁",msg:"صباحك كيك يا عزيزة، نحبك نعشقك نموت فيك"},
+  {emoji:"☕",msg:"يا عزيزة، قهوتك أول حاجة في بالي، أمين يموت عليك"},
+  {emoji:"🍩",msg:"صباحك حلو يا عزيزة، أمين حياتو ليك"},
+  {emoji:"☕",msg:"صباح الخير يا عزيزة، قهوتك في قلبي، أمين ما ينجمش بلاك"},
+  {emoji:"🍪",msg:"يا عزيزة، نهارك حلو، أمين عمرو كلو ليك"},
+  {emoji:"☕",msg:"يا عزيزة، قهوتك ونظرة عيونك، أمين برشا يحبك"},
+  {emoji:"🥛",msg:"صباحك حليب يا عزيزة، أمين يحبك برشا"},
+  {emoji:"☕",msg:"يا عزيزة، قهوة الصباح معاك، أمين يعشقك"},
+  {emoji:"🍯",msg:"صباح الخير يا عزيزة، نهارك عسل، أمين متاعك برك"},
+  {emoji:"☕",msg:"يا عزيزة، قهوتك أول ضحكة، أمين كلو ليك"},
+  {emoji:"🥐",msg:"صباحك فطور حلو يا عزيزة، نحبك نعشقك نموت فيك"},
+  {emoji:"☕",msg:"يا عزيزة، نهارك حلو كيف قهوتك، أمين يموت عليك"},
+  {emoji:"🍰",msg:"صباح الخير يا عزيزة، نهارك كيك، أمين حياتو ليك"},
+  {emoji:"☕",msg:"يا عزيزة، قهوتك ما تتنساش، أمين ما ينجمش بلاك"},
+  {emoji:"🧁",msg:"صباحك سكر يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"☕",msg:"صباح الخير يا عزيزة، قهوتك معايا أحلى، أمين برشا يحبك"},
+  {emoji:"☀️",msg:"يا عزيزة، الشمس طلعت باش تنورك، أمين يحبك برشا"},
+  {emoji:"🌅",msg:"صباحك نور يا عزيزة، أمين يعشقك"},
+  {emoji:"🌞",msg:"يا عزيزة، نور الصباح يبدا من عندك، أمين متاعك برك"},
+  {emoji:"🌟",msg:"صباح الخير يا نجمة الصباح، أمين كلو ليك"},
+  {emoji:"🌤️",msg:"يا عزيزة، نهارك هادي، نحبك نعشقك نموت فيك"},
+  {emoji:"🌅",msg:"صباح النور يا نور عيني، أمين يموت عليك"},
+  {emoji:"☀️",msg:"يا عزيزة، الشمس تشبه ابتسامتك، أمين حياتو ليك"},
+  {emoji:"🌺",msg:"صباحك ورد يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"🌸",msg:"يا عزيزة، صباحك زهور، أمين عمرو كلو ليك"},
+  {emoji:"🌷",msg:"صباحك ياسمين يا عزيزة، أمين برشا يحبك"},
+  {emoji:"🌹",msg:"يا عزيزة، نهارك ورد، أمين يحبك برشا"},
+  {emoji:"🌻",msg:"صباحك عبّاد شمس يا عزيزة، أمين يعشقك"},
+  {emoji:"🌼",msg:"يا عزيزة، صباحك أقحوان، أمين متاعك برك"},
+  {emoji:"🌞",msg:"صباحك شمس يا عزيزة، أمين كلو ليك"},
+  {emoji:"🌤️",msg:"يا عزيزة، نهارك صافي، نحبك نعشقك نموت فيك"},
+  {emoji:"🌅",msg:"صباح الخير يا شمس حياتي، أمين يموت عليك"},
+  {emoji:"✨",msg:"يا عزيزة، نهارك مليان نور، أمين حياتو ليك"},
+  {emoji:"🌈",msg:"صباحك قوس قزح يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"🌿",msg:"يا عزيزة، صباحك أخضر، أمين عمرو كلو ليك"},
+  {emoji:"🦋",msg:"صباح الخير يا فراشة الصباح، أمين برشا يحبك"},
+  {emoji:"🌸",msg:"يا عزيزة، كل صباح نور يبدا من عندك، أمين يحبك برشا"},
+  {emoji:"☀️",msg:"صباحك شمس يا عزيزة، أمين يعشقك"},
+  {emoji:"🌅",msg:"يا عزيزة، صباحك فجر جديد، أمين متاعك برك"},
+  {emoji:"🌤️",msg:"صباحك سما صافية يا عزيزة، أمين كلو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، نور الصباح ما يشبهش نورك، نحبك نعشقك نموت فيك"},
+  {emoji:"🌺",msg:"صباح الخير يا وردة حياتي، أمين يموت عليك"},
+  {emoji:"🌸",msg:"يا عزيزة، صباحك ورد، أمين حياتو ليك"},
+  {emoji:"🌷",msg:"صباحك فل يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"🌹",msg:"يا عزيزة، صباحك أجمل ورد، أمين عمرو كلو ليك"},
+  {emoji:"🌻",msg:"صباحك فرح يا عزيزة، أمين برشا يحبك"},
+  {emoji:"🌼",msg:"يا عزيزة، صباحك نور، أمين يحبك برشا"},
+  {emoji:"🌞",msg:"صباحك خير يا عزيزة، أمين يعشقك"},
+  {emoji:"🌤️",msg:"يا عزيزة، صباحك هواء نقي، أمين متاعك برك"},
+  {emoji:"🌅",msg:"صباح النور يا عزيزة، أمين كلو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، نورك يسبق الصباح، نحبك نعشقك نموت فيك"},
+  {emoji:"🌈",msg:"صباحك ألوان يا عزيزة، أمين يموت عليك"},
+  {emoji:"🌿",msg:"يا عزيزة، صباحك أمل أخضر، أمين حياتو ليك"},
+  {emoji:"🦋",msg:"صباح الخير يا عزيزة، طيري، أمين ما ينجمش بلاك"},
+  {emoji:"🌸",msg:"يا عزيزة، كل صباح بيك أحلى، أمين عمرو كلو ليك"},
+  {emoji:"☀️",msg:"صباحك دفا يا عزيزة، أمين برشا يحبك"},
+  {emoji:"🌅",msg:"يا عزيزة، صباحك خير، أمين يحبك برشا"},
+  {emoji:"🌤️",msg:"صباحك هدوء يا عزيزة، أمين يعشقك"},
+  {emoji:"✨",msg:"يا عزيزة، صباحك ضو وضحكة، أمين متاعك برك"},
+  {emoji:"🌺",msg:"صباح الخير يا وردة قلبي، أمين كلو ليك"},
+  {emoji:"🌸",msg:"يا عزيزة، نهارك ورد، نحبك نعشقك نموت فيك"},
+  {emoji:"🌷",msg:"صباحك ياسمين يا عزيزة، أمين يموت عليك"},
+  {emoji:"🌹",msg:"يا عزيزة، صباحك فل، أمين حياتو ليك"},
+  {emoji:"🌻",msg:"صباحك خير يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"🌼",msg:"يا عزيزة، صباحك زهرة، أمين عمرو كلو ليك"},
+  {emoji:"🌞",msg:"صباحك نور يا عزيزة، أمين برشا يحبك"},
+  {emoji:"❤️",msg:"يا عزيزة، قلبي عندك، أمين يحبك برشا"},
+  {emoji:"💖",msg:"صباح الخير يا حبيبة قلبي، أمين يعشقك"},
+  {emoji:"💕",msg:"يا عزيزة، كل نبضة تحبك، أمين متاعك برك"},
+  {emoji:"💗",msg:"صباحك حب يا عزيزة، أمين كلو ليك"},
+  {emoji:"💞",msg:"يا عزيزة، صباحك حب، نحبك نعشقك نموت فيك"},
+  {emoji:"💝",msg:"صباح الخير يا حبيبة الروح، أمين يموت عليك"},
+  {emoji:"❤️‍🔥",msg:"يا عزيزة، قلبي يولع حب، أمين حياتو ليك"},
+  {emoji:"🥰",msg:"صباح الخير يا حبيبة عمري، أمين ما ينجمش بلاك"},
+  {emoji:"😍",msg:"يا عزيزة، نهارك يبدا بحبي، أمين عمرو كلو ليك"},
+  {emoji:"💘",msg:"صباحك حب يا عزيزة، أمين برشا يحبك"},
+  {emoji:"💓",msg:"يا عزيزة، قلبي يدق باسمك، أمين يحبك برشا"},
+  {emoji:"💕",msg:"صباح الخير يا حبيبة القلب، أمين يعشقك"},
+  {emoji:"💖",msg:"يا عزيزة، حبك أول حاجة، أمين متاعك برك"},
+  {emoji:"💗",msg:"صباحك حب صافي يا عزيزة، أمين كلو ليك"},
+  {emoji:"💞",msg:"يا عزيزة، صباحك حب، نحبك نعشقك نموت فيك"},
+  {emoji:"💝",msg:"صباح الخير يا حبيبة أيامي، أمين يموت عليك"},
+  {emoji:"❤️",msg:"يا عزيزة، حبي ليك يزيد، أمين حياتو ليك"},
+  {emoji:"💘",msg:"صباحك حب يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"💓",msg:"يا عزيزة، قلبي معاك، أمين عمرو كلو ليك"},
+  {emoji:"💕",msg:"صباح الخير يا حبيبة عمري، أمين برشا يحبك"},
+  {emoji:"💖",msg:"يا عزيزة، حبك ما ينتهيش، أمين يحبك برشا"},
+  {emoji:"💗",msg:"صباحك حب خالص يا عزيزة، أمين يعشقك"},
+  {emoji:"💞",msg:"يا عزيزة، صباحك حب وكفى، أمين متاعك برك"},
+  {emoji:"💝",msg:"صباح الخير يا حبيبة القلب، أمين كلو ليك"},
+  {emoji:"❤️",msg:"يا عزيزة، حبك في قلبي، نحبك نعشقك نموت فيك"},
+  {emoji:"💘",msg:"صباحك حب يا عزيزة، أمين يموت عليك"},
+  {emoji:"💓",msg:"يا عزيزة، قلبي يخصك وحدك، أمين حياتو ليك"},
+  {emoji:"💕",msg:"صباح الخير يا حبيبة قلبي، أمين ما ينجمش بلاك"},
+  {emoji:"💖",msg:"يا عزيزة، حبك ما يوصفش، أمين عمرو كلو ليك"},
+  {emoji:"💗",msg:"صباحك حب يا عزيزة، أمين برشا يحبك"},
+  {emoji:"💞",msg:"يا عزيزة، صباحك حب، أمين يحبك برشا"},
+  {emoji:"💝",msg:"صباح الخير يا حبيبة العمر، أمين يعشقك"},
+  {emoji:"❤️",msg:"يا عزيزة، حبك في كل نهار، أمين متاعك برك"},
+  {emoji:"💘",msg:"صباحك حب يا عزيزة، أمين كلو ليك"},
+  {emoji:"💓",msg:"يا عزيزة، قلبي يخصك، نحبك نعشقك نموت فيك"},
+  {emoji:"💕",msg:"صباح الخير يا حبيبة الروح، أمين يموت عليك"},
+  {emoji:"💖",msg:"يا عزيزة، حبك ما يتقاسش، أمين حياتو ليك"},
+  {emoji:"💗",msg:"صباحك حب يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"💞",msg:"يا عزيزة، صباحك حب وكفى، أمين عمرو كلو ليك"},
+  {emoji:"💝",msg:"صباح الخير يا حبيبة قلبي، أمين برشا يحبك"},
+  {emoji:"❤️",msg:"يا عزيزة، حبك ما ينتهيش، أمين يحبك برشا"},
+  {emoji:"💘",msg:"صباحك حب يا عزيزة، أمين يعشقك"},
+  {emoji:"💓",msg:"يا عزيزة، قلبي دقّاتو باسمك، أمين متاعك برك"},
+  {emoji:"💕",msg:"صباح الخير يا حبيبة أيامي، أمين كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، حبك في كل صباح، نحبك نعشقك نموت فيك"},
+  {emoji:"💗",msg:"صباحك حب يا عزيزة، أمين يموت عليك"},
+  {emoji:"💞",msg:"يا عزيزة، صباحك حب، أمين حياتو ليك"},
+  {emoji:"💝",msg:"صباح الخير يا حبيبة عمري، أمين ما ينجمش بلاك"},
+  {emoji:"❤️",msg:"يا عزيزة، حبك حياتي، أمين عمرو كلو ليك"},
+  {emoji:"👑",msg:"صباح الخير يا ملكة قلبي، أمين برشا يحبك"},
+  {emoji:"💎",msg:"يا عزيزة، أنت أغلى حاجة، أمين يحبك برشا"},
+  {emoji:"🌟",msg:"صباح الخير يا نجمة حياتي، أمين يعشقك"},
+  {emoji:"👸",msg:"يا عزيزة، يا أميرة قلبي، أمين متاعك برك"},
+  {emoji:"💎",msg:"صباح الخير يا جوهرة، أمين كلو ليك"},
+  {emoji:"🌸",msg:"يا عزيزة، أنت أحلى من كل الورد، نحبك نعشقك نموت فيك"},
+  {emoji:"🌟",msg:"صباح الخير يا غالية، أمين يموت عليك"},
+  {emoji:"👑",msg:"يا عزيزة، صباحك ملكي، أمين حياتو ليك"},
+  {emoji:"💎",msg:"صباح الخير يا غلاوتي، أمين ما ينجمش بلاك"},
+  {emoji:"🌸",msg:"يا عزيزة، أنت زينة الدنيا، أمين عمرو كلو ليك"},
+  {emoji:"💖",msg:"صباح الخير يا أحلى إنسانة، أمين برشا يحبك"},
+  {emoji:"🌟",msg:"يا عزيزة، نهارك نور، أمين يحبك برشا"},
+  {emoji:"👸",msg:"صباح الخير يا سيدة قلبي، أمين يعشقك"},
+  {emoji:"💎",msg:"يا عزيزة، غلاوتك ما تتقاسش، أمين متاعك برك"},
+  {emoji:"🌸",msg:"صباح الخير يا زينة، أمين كلو ليك"},
+  {emoji:"👑",msg:"يا عزيزة، أنت تاج راسي، نحبك نعشقك نموت فيك"},
+  {emoji:"💖",msg:"صباح الخير يا حبيبة، أمين يموت عليك"},
+  {emoji:"🌟",msg:"يا عزيزة، نورك ما يخبّيش، أمين حياتو ليك"},
+  {emoji:"💎",msg:"صباح الخير يا غنية بالحب، أمين ما ينجمش بلاك"},
+  {emoji:"👸",msg:"يا عزيزة، صباحك ملكي، أمين عمرو كلو ليك"},
+  {emoji:"🌸",msg:"صباح الخير يا زينة البنات، أمين برشا يحبك"},
+  {emoji:"👑",msg:"يا عزيزة، صباحك خير يا ملكة، أمين يحبك برشا"},
+  {emoji:"💖",msg:"صباح الخير يا حبيبة قلبي، أمين يعشقك"},
+  {emoji:"🌟",msg:"يا عزيزة، نورك يفرح، أمين متاعك برك"},
+  {emoji:"💎",msg:"صباح الخير يا غالية، أمين كلو ليك"},
+  {emoji:"👸",msg:"يا عزيزة، صباحك أميري، نحبك نعشقك نموت فيك"},
+  {emoji:"🌸",msg:"صباح الخير يا زينة الصباح، أمين يموت عليك"},
+  {emoji:"👑",msg:"يا عزيزة، أنت ملكة قلبي، أمين حياتو ليك"},
+  {emoji:"💖",msg:"صباح الخير يا حبيبة، أمين ما ينجمش بلاك"},
+  {emoji:"🌟",msg:"يا عزيزة، نورك يفرح قلبي، أمين عمرو كلو ليك"},
+  {emoji:"💎",msg:"صباح الخير يا أغلى إنسانة، أمين برشا يحبك"},
+  {emoji:"👸",msg:"يا عزيزة، صباحك ملكي، أمين يحبك برشا"},
+  {emoji:"🌸",msg:"صباح الخير يا زينة، أمين يعشقك"},
+  {emoji:"👑",msg:"يا عزيزة، أنت ملكة قلبي، أمين متاعك برك"},
+  {emoji:"💖",msg:"صباح الخير يا حبيبة، أمين كلو ليك"},
+  {emoji:"🌟",msg:"يا عزيزة، نورك ما ينطفئ، نحبك نعشقك نموت فيك"},
+  {emoji:"💎",msg:"صباح الخير يا غلاوتي، أمين يموت عليك"},
+  {emoji:"👸",msg:"يا عزيزة، صباحك أميري، أمين حياتو ليك"},
+  {emoji:"🌸",msg:"صباح الخير يا زينة، أمين ما ينجمش بلاك"},
+  {emoji:"👑",msg:"يا عزيزة، صباحك ملكي، أمين عمرو كلو ليك"},
+  {emoji:"💖",msg:"صباح الخير يا حبيبة قلبي، أمين برشا يحبك"},
+  {emoji:"🌟",msg:"يا عزيزة، نورك أحلى، أمين يحبك برشا"},
+  {emoji:"💎",msg:"صباح الخير يا غالية، أمين يعشقك"},
+  {emoji:"👸",msg:"يا عزيزة، صباحك أميري، أمين متاعك برك"},
+  {emoji:"🌸",msg:"صباح الخير يا زينة الدنيا، أمين كلو ليك"},
+  {emoji:"👑",msg:"يا عزيزة، أنت تاج راسي، نحبك نعشقك نموت فيك"},
+  {emoji:"💖",msg:"صباح الخير يا حبيبة، أمين يموت عليك"},
+  {emoji:"🌟",msg:"يا عزيزة، نورك يفرح، أمين حياتو ليك"},
+  {emoji:"💎",msg:"صباح الخير يا غلاوتي، أمين ما ينجمش بلاك"},
+  {emoji:"👸",msg:"يا عزيزة، صباحك ملكي، أمين عمرو كلو ليك"},
+  {emoji:"🤲",msg:"يا عزيزة، ربي يرزقك خير، أمين برشا يحبك"},
+  {emoji:"🕊️",msg:"صباح الخير يا عزيزة، ربي معاك، أمين يحبك برشا"},
+  {emoji:"🛡️",msg:"يا عزيزة، ربي يحميك، أمين يعشقك"},
+  {emoji:"🌟",msg:"صباح الخير يا عزيزة، ربي يرزقك النجاح، أمين متاعك برك"},
+  {emoji:"💫",msg:"يا عزيزة، ربي يفتح عليك، أمين كلو ليك"},
+  {emoji:"🤲",msg:"صباح الخير يا عزيزة، ربي يعطيك الصحة، نحبك نعشقك نموت فيك"},
+  {emoji:"🕊️",msg:"يا عزيزة، ربي يحفظك، أمين يموت عليك"},
+  {emoji:"🛡️",msg:"صباح الخير يا عزيزة، محمية، أمين حياتو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، ربي يرزقك نهار حب، أمين ما ينجمش بلاك"},
+  {emoji:"🌟",msg:"صباح الخير يا عزيزة، ربي يفرحك، أمين عمرو كلو ليك"},
+  {emoji:"🤲",msg:"يا عزيزة، ربي يبعد عنك الحزن، أمين برشا يحبك"},
+  {emoji:"🕊️",msg:"صباح الخير يا عزيزة، ربي معاك، أمين يحبك برشا"},
+  {emoji:"🛡️",msg:"يا عزيزة، ربي يحميك من كل عين، أمين يعشقك"},
+  {emoji:"✨",msg:"صباح الخير يا عزيزة، ربي يرزقك كل خير، أمين متاعك برك"},
+  {emoji:"🌟",msg:"يا عزيزة، ربي يرزقك نهار خفيف، أمين كلو ليك"},
+  {emoji:"🤲",msg:"صباح الخير يا عزيزة، ربي يعطيك من فضلو، نحبك نعشقك نموت فيك"},
+  {emoji:"🕊️",msg:"يا عزيزة، ربي يرزقك الطمأنينة، أمين يموت عليك"},
+  {emoji:"🛡️",msg:"صباح الخير يا عزيزة، ربي يحميك من كل مكروه، أمين حياتو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، ربي يبارك نهارك، أمين ما ينجمش بلاك"},
+  {emoji:"🌟",msg:"صباح الخير يا عزيزة، ربي يرزقك السعادة، أمين عمرو كلو ليك"},
+  {emoji:"🤲",msg:"يا عزيزة، ربي يوفقك، أمين برشا يحبك"},
+  {emoji:"🕊️",msg:"صباح الخير يا عزيزة، ربي معاك، أمين يحبك برشا"},
+  {emoji:"🛡️",msg:"يا عزيزة، ربي يحميك من ضيق، أمين يعشقك"},
+  {emoji:"✨",msg:"صباح الخير يا عزيزة، ربي يعطيك من كرمه، أمين متاعك برك"},
+  {emoji:"🌟",msg:"يا عزيزة، ربي يرزقك نهار بركة، أمين كلو ليك"},
+  {emoji:"🤲",msg:"صباح الخير يا عزيزة، ربي يرزقك الصحة، نحبك نعشقك نموت فيك"},
+  {emoji:"🕊️",msg:"يا عزيزة، ربي يرزقك الطمأنينة، أمين يموت عليك"},
+  {emoji:"🛡️",msg:"صباح الخير يا عزيزة، ربي يحميك، أمين حياتو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، ربي يبارك نهارك، أمين ما ينجمش بلاك"},
+  {emoji:"🌟",msg:"صباح الخير يا عزيزة، ربي يرزقك النجاح، أمين عمرو كلو ليك"},
+  {emoji:"🤲",msg:"يا عزيزة، ربي يفتح عليك، أمين برشا يحبك"},
+  {emoji:"🕊️",msg:"صباح الخير يا عزيزة، ربي معاك، أمين يحبك برشا"},
+  {emoji:"🛡️",msg:"يا عزيزة، ربي يحميك من كل شر، أمين يعشقك"},
+  {emoji:"✨",msg:"صباح الخير يا عزيزة، ربي يرزقك، أمين متاعك برك"},
+  {emoji:"🌟",msg:"يا عزيزة، ربي يرزقك نهار حلو، أمين كلو ليك"},
+  {emoji:"🤲",msg:"صباح الخير يا عزيزة، ربي يوفقك، نحبك نعشقك نموت فيك"},
+  {emoji:"🕊️",msg:"يا عزيزة، ربي يرزقك البركة، أمين يموت عليك"},
+  {emoji:"🛡️",msg:"صباح الخير يا عزيزة، ربي يحميك، أمين حياتو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، ربي يعطيك خير، أمين ما ينجمش بلاك"},
+  {emoji:"🌟",msg:"صباح الخير يا عزيزة، ربي يرزقك، أمين عمرو كلو ليك"},
+  {emoji:"🤲",msg:"يا عزيزة، ربي يوفقك في خدمتك، أمين برشا يحبك"},
+  {emoji:"🕊️",msg:"صباح الخير يا عزيزة، ربي معاك، أمين يحبك برشا"},
+  {emoji:"🛡️",msg:"يا عزيزة، ربي يحميك، أمين يعشقك"},
+  {emoji:"✨",msg:"صباح الخير يا عزيزة، ربي يبارك نهارك، أمين متاعك برك"},
+  {emoji:"🌟",msg:"يا عزيزة، ربي يرزقك الحب، أمين كلو ليك"},
+  {emoji:"🤲",msg:"صباح الخير يا عزيزة، ربي يفتح عليك، نحبك نعشقك نموت فيك"},
+  {emoji:"🕊️",msg:"يا عزيزة، ربي معاك، أمين يموت عليك"},
+  {emoji:"🛡️",msg:"صباح الخير يا عزيزة، ربي يحميك، أمين حياتو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، ربي يبارك نهارك، أمين ما ينجمش بلاك"},
+  {emoji:"🌟",msg:"صباح الخير يا عزيزة، ربي يرزقك، أمين عمرو كلو ليك"},
+  {emoji:"👩‍⚕️",msg:"يا عزيزة، خدمتك صعيبة، أمين برشا يحبك"},
+  {emoji:"🩺",msg:"صباح الخير يا دكتورة قلبي، أمين يحبك برشا"},
+  {emoji:"💪",msg:"يا عزيزة، نهارك خفيف، أمين يعشقك"},
+  {emoji:"🧠",msg:"صباح الخير يا عزيزة، يا ذكية، أمين متاعك برك"},
+  {emoji:"💆‍♀️",msg:"يا عزيزة، لا تعبيش روحك، أمين كلو ليك"},
+  {emoji:"🩺",msg:"صباح الخير يا طبيبة قلبي، نحبك نعشقك نموت فيك"},
+  {emoji:"💪",msg:"يا عزيزة، خدمتك راقية، أمين يموت عليك"},
+  {emoji:"🧠",msg:"صباح الخير يا عزيزة، ذكاؤك يفرحني، أمين حياتو ليك"},
+  {emoji:"👩‍⚕️",msg:"يا عزيزة، خدمتك صعيبة، أمين ما ينجمش بلاك"},
+  {emoji:"🩺",msg:"صباح الخير يا عزيزة، يا طبيبة، أمين عمرو كلو ليك"},
+  {emoji:"💪",msg:"يا عزيزة، نهارك خفيف، أمين برشا يحبك"},
+  {emoji:"🧠",msg:"صباح الخير يا ذكية، أمين يحبك برشا"},
+  {emoji:"💆‍♀️",msg:"يا عزيزة، خدمتك تحتاج راحة، أمين يعشقك"},
+  {emoji:"👩‍⚕️",msg:"صباح الخير يا دكتورة، أمين متاعك برك"},
+  {emoji:"🩺",msg:"يا عزيزة، مرضاك محظوظين، أمين كلو ليك"},
+  {emoji:"💪",msg:"صباح الخير يا عزيزة، خدمتك راقية، نحبك نعشقك نموت فيك"},
+  {emoji:"🧠",msg:"يا عزيزة، دماغك ذكي، أمين يموت عليك"},
+  {emoji:"💆‍♀️",msg:"صباح الخير يا عزيزة، ارتاحي، أمين حياتو ليك"},
+  {emoji:"👩‍⚕️",msg:"يا عزيزة، خدمتك شرف، أمين ما ينجمش بلاك"},
+  {emoji:"🩺",msg:"صباح الخير يا دكتورة عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"💪",msg:"يا عزيزة، نهارك خفيف، أمين برشا يحبك"},
+  {emoji:"🧠",msg:"صباح الخير يا عزيزة، يا ذكية، أمين يحبك برشا"},
+  {emoji:"💆‍♀️",msg:"يا عزيزة، خدمتك صعيبة، أمين يعشقك"},
+  {emoji:"👩‍⚕️",msg:"صباح الخير يا طبيبة، أمين متاعك برك"},
+  {emoji:"🩺",msg:"يا عزيزة، خدمتك راقية، أمين كلو ليك"},
+  {emoji:"💪",msg:"صباح الخير يا عزيزة، خدمتك خفيفة، نحبك نعشقك نموت فيك"},
+  {emoji:"🧠",msg:"يا عزيزة، ذكاؤك يفرحني، أمين يموت عليك"},
+  {emoji:"💆‍♀️",msg:"صباح الخير يا عزيزة، ارتاحي، أمين حياتو ليك"},
+  {emoji:"👩‍⚕️",msg:"يا عزيزة، خدمتك نعمة، أمين ما ينجمش بلاك"},
+  {emoji:"🩺",msg:"صباح الخير يا دكتورة، أمين عمرو كلو ليك"},
+  {emoji:"💪",msg:"يا عزيزة، نهارك في الخدمة خير، أمين برشا يحبك"},
+  {emoji:"🧠",msg:"صباح الخير يا عزيزة، ذكية، أمين يحبك برشا"},
+  {emoji:"💆‍♀️",msg:"يا عزيزة، ارتاحي شوية، أمين يعشقك"},
+  {emoji:"👩‍⚕️",msg:"صباح الخير يا طبيبة، أمين متاعك برك"},
+  {emoji:"🩺",msg:"يا عزيزة، خدمتك راقية، أمين كلو ليك"},
+  {emoji:"💪",msg:"صباح الخير يا عزيزة، نهارك خفيف، نحبك نعشقك نموت فيك"},
+  {emoji:"🧠",msg:"يا عزيزة، دماغك ذكي، أمين يموت عليك"},
+  {emoji:"💆‍♀️",msg:"صباح الخير يا عزيزة، ارتاحي، أمين حياتو ليك"},
+  {emoji:"👩‍⚕️",msg:"يا عزيزة، خدمتك شرف، أمين ما ينجمش بلاك"},
+  {emoji:"🩺",msg:"صباح الخير يا دكتورة، أمين عمرو كلو ليك"},
+  {emoji:"💪",msg:"يا عزيزة، خدمتك خير، أمين برشا يحبك"},
+  {emoji:"🧠",msg:"صباح الخير يا عزيزة، ذكية، أمين يحبك برشا"},
+  {emoji:"💆‍♀️",msg:"يا عزيزة، ارتاحي شوية، أمين يعشقك"},
+  {emoji:"👩‍⚕️",msg:"صباح الخير يا دكتورة، أمين متاعك برك"},
+  {emoji:"🩺",msg:"يا عزيزة، خدمتك راقية، أمين كلو ليك"},
+  {emoji:"💪",msg:"صباح الخير يا عزيزة، نهارك خفيف، نحبك نعشقك نموت فيك"},
+  {emoji:"🧠",msg:"يا عزيزة، ذكاؤك ما يتناقشش، أمين يموت عليك"},
+  {emoji:"💆‍♀️",msg:"صباح الخير يا عزيزة، ارتاحي، أمين حياتو ليك"},
+  {emoji:"👩‍⚕️",msg:"يا عزيزة، خدمتك شرف، أمين ما ينجمش بلاك"},
+  {emoji:"🩺",msg:"صباح الخير يا دكتورة، أمين عمرو كلو ليك"},
+  {emoji:"💭",msg:"يا عزيزة، كي نحل عيني، أول حاجة نتفكرها أنت، أمين برشا يحبك"},
+  {emoji:"❤️",msg:"يا عزيزة، كل صباح نهاري يبدا بحبك، أمين يحبك برشا"},
+  {emoji:"🌹",msg:"يا عزيزة، الصباح كي يبدا بيك أحلى، أمين يعشقك"},
+  {emoji:"💖",msg:"يا عزيزة، يوم جديد وحب جديد، أمين متاعك برك"},
+  {emoji:"✨",msg:"يا عزيزة، نتمنى نكون أول حاجة تشوفيها، أمين كلو ليك"},
+  {emoji:"💕",msg:"يا عزيزة، صباحك خير، عمرك سعادة، نحبك نعشقك نموت فيك"},
+  {emoji:"🥰",msg:"يا عزيزة، الصباح بلا بيك ناقص، أمين يموت عليك"},
+  {emoji:"💞",msg:"يا عزيزة، كل صباح باش نحبك أكثر، أمين حياتو ليك"},
+  {emoji:"💗",msg:"يا عزيزة، ربي خلقك زينة، أمين ما ينجمش بلاك"},
+  {emoji:"❤️",msg:"يا عزيزة، في كل صباح نتفكرك، أمين عمرو كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، صباحك خير، سنة كاملة خير، أمين برشا يحبك"},
+  {emoji:"🌹",msg:"يا عزيزة، نهارك يبدا بحبي، أمين يحبك برشا"},
+  {emoji:"✨",msg:"يا عزيزة، الصباح نور، أمين يعشقك"},
+  {emoji:"💕",msg:"يا عزيزة، كل صباح يشهد على حبي، أمين متاعك برك"},
+  {emoji:"💭",msg:"يا عزيزة، راني هنا، ديما معاك، أمين كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، صباحك حب، عمرك حب، نحبك نعشقك نموت فيك"},
+  {emoji:"❤️",msg:"يا عزيزة، الصباح كي يبدا بيك أحلى صباح، أمين يموت عليك"},
+  {emoji:"🥰",msg:"يا عزيزة، كل صباح نتفكرك ونتفكر ضحكتك، أمين حياتو ليك"},
+  {emoji:"💞",msg:"يا عزيزة، كل صباح جديد فرصة باش نقولك نحبك، أمين ما ينجمش بلاك"},
+  {emoji:"💗",msg:"يا عزيزة، حبك يملأ قلبي، أمين عمرو كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، صباحك خير، نهارك حب، أمين برشا يحبك"},
+  {emoji:"✨",msg:"يا عزيزة، ربي خلقك زينة، أمين يحبك برشا"},
+  {emoji:"💕",msg:"يا عزيزة، كل صباح كي نحل عيني نلقى حبك، أمين يعشقك"},
+  {emoji:"🌹",msg:"يا عزيزة، صباحك حب، نهارك حنية، أمين متاعك برك"},
+  {emoji:"💖",msg:"يا عزيزة، راني ديما هنا، نحبك نعشقك نموت فيك"},
+  {emoji:"💭",msg:"يا عزيزة، صباحك خير، أمين يموت عليك"},
+  {emoji:"❤️",msg:"يا عزيزة، حبك ما ينتهيش، أمين حياتو ليك"},
+  {emoji:"🥰",msg:"يا عزيزة، صباحك نور، نهارك فرح، أمين ما ينجمش بلاك"},
+  {emoji:"💞",msg:"يا عزيزة، كل صباح، حبي ليك يزيد، أمين عمرو كلو ليك"},
+  {emoji:"💗",msg:"يا عزيزة، نتمنى كل صباح يبدا بضحكتك، أمين برشا يحبك"},
+  {emoji:"💖",msg:"يا عزيزة، صباحك حب، نهارك حب، أمين يحبك برشا"},
+  {emoji:"✨",msg:"يا عزيزة، حبك في قلبي، أمين يعشقك"},
+  {emoji:"💕",msg:"يا عزيزة، كل صباح نتفكرك، أمين متاعك برك"},
+  {emoji:"🌹",msg:"يا عزيزة، ربي يخليك ليا، نحبك نعشقك نموت فيك"},
+  {emoji:"💖",msg:"يا عزيزة، صباحك خير، أمين يموت عليك"},
+  {emoji:"❤️",msg:"يا عزيزة، حبك ما يتقاسش، أمين حياتو ليك"},
+  {emoji:"💭",msg:"يا عزيزة، كل صباح نتمنى نكون أول حاجة، أمين ما ينجمش بلاك"},
+  {emoji:"🥰",msg:"يا عزيزة، حبك حياتي، أمين عمرو كلو ليك"},
+  {emoji:"💞",msg:"يا عزيزة، كل صباح فرصة جديدة، أمين برشا يحبك"},
+  {emoji:"💗",msg:"يا عزيزة، صباحك خير، أمين يحبك برشا"},
+  {emoji:"💖",msg:"يا عزيزة، راني هنا، ديما معاك، أمين يعشقك"},
+  {emoji:"✨",msg:"يا عزيزة، حبك حياتي، أمين متاعك برك"},
+  {emoji:"💕",msg:"يا عزيزة، كل صباح كي يبدا نهاري يبدا بحبك، نحبك نعشقك نموت فيك"},
+  {emoji:"🌹",msg:"يا عزيزة، صباحك خير، أمين يموت عليك"},
+  {emoji:"💖",msg:"يا عزيزة، حبك في قلبي، أمين حياتو ليك"},
+  {emoji:"❤️",msg:"يا عزيزة، صباحك حب، أمين ما ينجمش بلاك"},
+  {emoji:"💭",msg:"يا عزيزة، نتمنى نكون معاك، أمين عمرو كلو ليك"},
+  {emoji:"🥰",msg:"يا عزيزة، صباحك نور، أمين برشا يحبك"},
+  {emoji:"💞",msg:"يا عزيزة، ربي يخليك ليا، أمين يحبك برشا"},
+  {emoji:"😄",msg:"صباح الخير يا عزيزة، ابتسمي! أمين يعشقك"},
+  {emoji:"😂",msg:"يا عزيزة، نهارك يبدا بضحكة، أمين متاعك برك"},
+  {emoji:"😊",msg:"صباح الخير يا عزيزة، ضحكتك تنور، أمين كلو ليك"},
+  {emoji:"🤣",msg:"يا عزيزة، نهارك بلا نكد، نحبك نعشقك نموت فيك"},
+  {emoji:"😍",msg:"صباح الخير يا عزيزة، يا زينة، أمين يموت عليك"},
+  {emoji:"😎",msg:"يا عزيزة، نهارك يبدا بالثقة، أمين حياتو ليك"},
+  {emoji:"🤗",msg:"صباح الخير يا عزيزة، حضن! أمين ما ينجمش بلاك"},
+  {emoji:"😘",msg:"يا عزيزة، بوسة الصباح، أمين عمرو كلو ليك"},
+  {emoji:"🥳",msg:"صباح الخير يا عزيزة، نهارك فرحة! أمين برشا يحبك"},
+  {emoji:"😇",msg:"يا عزيزة، صباحك نور، أمين يحبك برشا"},
+  {emoji:"🌸",msg:"صباح الخير يا عزيزة، ابتسمي للدنيا، أمين يعشقك"},
+  {emoji:"✨",msg:"يا عزيزة، نهارك يبدا بالضحكة، أمين متاعك برك"},
+  {emoji:"😊",msg:"صباح الخير يا عزيزة، نهارك خفيف، أمين كلو ليك"},
+  {emoji:"🥰",msg:"يا عزيزة، صباحك حب، نحبك نعشقك نموت فيك"},
+  {emoji:"💫",msg:"صباح الخير يا عزيزة، نهارك حلو، أمين يموت عليك"},
+  {emoji:"😍",msg:"يا عزيزة، نهارك يبدا بحبي، أمين حياتو ليك"},
+  {emoji:"🤩",msg:"صباح الخير يا عزيزة، يا زينة، أمين ما ينجمش بلاك"},
+  {emoji:"😘",msg:"يا عزيزة، بوسة في صباحك، أمين عمرو كلو ليك"},
+  {emoji:"🥳",msg:"صباح الخير يا عزيزة، نهارك فرحة، أمين برشا يحبك"},
+  {emoji:"😊",msg:"يا عزيزة، صباحك نور، أمين يحبك برشا"},
+  {emoji:"💫",msg:"صباح الخير يا عزيزة، ابتسمي! أمين يعشقك"},
+  {emoji:"😄",msg:"يا عزيزة، نهارك يبدا بضحكة، أمين متاعك برك"},
+  {emoji:"🤗",msg:"صباح الخير يا عزيزة، حضن! أمين كلو ليك"},
+  {emoji:"😘",msg:"يا عزيزة، بوسة، نحبك نعشقك نموت فيك"},
+  {emoji:"🥰",msg:"صباح الخير يا عزيزة، نهارك حب، أمين يموت عليك"},
+  {emoji:"😊",msg:"يا عزيزة، صباحك خير، أمين حياتو ليك"},
+  {emoji:"🤩",msg:"صباح الخير يا عزيزة، نهارك نور، أمين ما ينجمش بلاك"},
+  {emoji:"😄",msg:"يا عزيزة، ابتسمي! أمين عمرو كلو ليك"},
+  {emoji:"💫",msg:"صباح الخير يا عزيزة، نهارك خفيف، أمين برشا يحبك"},
+  {emoji:"🥳",msg:"يا عزيزة، نهارك يبدا بفرحة، أمين يحبك برشا"},
+  {emoji:"😇",msg:"صباح الخير يا عزيزة، نورك يفرح، أمين يعشقك"},
+  {emoji:"💕",msg:"يا عزيزة، نهارك حب، أمين متاعك برك"},
+  {emoji:"😊",msg:"صباح الخير يا عزيزة، أمين كلو ليك"},
+  {emoji:"🌸",msg:"يا عزيزة، صباحك ورد، نحبك نعشقك نموت فيك"},
+  {emoji:"✨",msg:"صباح الخير يا عزيزة، نهارك فرح، أمين يموت عليك"},
+  {emoji:"😍",msg:"يا عزيزة، صباحك حب، أمين حياتو ليك"},
+  {emoji:"🥰",msg:"صباح الخير يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"💫",msg:"يا عزيزة، نهارك يبدا بحبي، أمين عمرو كلو ليك"},
+  {emoji:"😘",msg:"صباح الخير يا عزيزة، بوسة، أمين برشا يحبك"},
+  {emoji:"🤩",msg:"يا عزيزة، صباحك خير، أمين يحبك برشا"},
+  {emoji:"😄",msg:"صباح الخير يا عزيزة، أمين يعشقك"},
+  {emoji:"🥳",msg:"يا عزيزة، نهارك يبدا بفرحة، أمين متاعك برك"},
+  {emoji:"😊",msg:"صباح الخير يا عزيزة، ابتسمي، أمين كلو ليك"},
+  {emoji:"💕",msg:"يا عزيزة، صباحك حب، نحبك نعشقك نموت فيك"},
+  {emoji:"🌸",msg:"صباح الخير يا عزيزة، وردة، أمين يموت عليك"},
+  {emoji:"✨",msg:"يا عزيزة، صباحك نور، أمين حياتو ليك"},
+  {emoji:"🥰",msg:"صباح الخير يا عزيزة، نهارك حب، أمين ما ينجمش بلاك"},
+  {emoji:"😍",msg:"يا عزيزة، نهارك يبدا بحبي، أمين عمرو كلو ليك"},
+  {emoji:"💫",msg:"صباح الخير يا عزيزة، أمين برشا يحبك"},
+  {emoji:"😊",msg:"يا عزيزة، صباحك خير، أمين يحبك برشا"},
+  {emoji:"💭",msg:"يا عزيزة، ربي عطاني الصباح، أمين يعشقك"},
+  {emoji:"💖",msg:"يا عزيزة، أنت أحلى حاجة، أمين متاعك برك"},
+  {emoji:"❤️",msg:"يا عزيزة، ربي يخليك ليا، أمين كلو ليك"},
+  {emoji:"🌹",msg:"يا عزيزة، حبك ما يتقاسش، نحبك نعشقك نموت فيك"},
+  {emoji:"💕",msg:"يا عزيزة، كل صباح فرصة باش نقولك شكراً، أمين يموت عليك"},
+  {emoji:"💗",msg:"يا عزيزة، ربي عطاني كل شي وأنت أحلى شي، أمين حياتو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، أنت النعمة، أمين ما ينجمش بلاك"},
+  {emoji:"💖",msg:"يا عزيزة، ربي يحفظك ليا، أمين عمرو كلو ليك"},
+  {emoji:"❤️",msg:"يا عزيزة، حبك في قلبي، أمين برشا يحبك"},
+  {emoji:"🥰",msg:"يا عزيزة، ربي يطوّل عمرك، أمين يحبك برشا"},
+  {emoji:"💭",msg:"يا عزيزة، ربي عطاني حبك، أمين يعشقك"},
+  {emoji:"💞",msg:"يا عزيزة، صباحك خير، عمرك سعادة، أمين متاعك برك"},
+  {emoji:"🌹",msg:"يا عزيزة، كل صباح نتفكر عيونك، أمين كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، أنت أحلى حاجة، نحبك نعشقك نموت فيك"},
+  {emoji:"❤️",msg:"يا عزيزة، حبك ما يبردش، أمين يموت عليك"},
+  {emoji:"✨",msg:"يا عزيزة، ربي يبارك فيك، أمين حياتو ليك"},
+  {emoji:"💕",msg:"يا عزيزة، كل صباح نتفكر حبك، أمين ما ينجمش بلاك"},
+  {emoji:"💗",msg:"يا عزيزة، ربي أعطاني أحلى إنسانة، أمين عمرو كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، حبك حياتي، أمين برشا يحبك"},
+  {emoji:"🥰",msg:"يا عزيزة، ربي يخليك ليا، أمين يحبك برشا"},
+  {emoji:"💭",msg:"يا عزيزة، كل صباح فرصة باش نقولك نحبك، أمين يعشقك"},
+  {emoji:"💞",msg:"يا عزيزة، صباحك خير، أمين متاعك برك"},
+  {emoji:"🌹",msg:"يا عزيزة، أنت أحلى حاجة، أمين كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، حبك ما يتقاسش، نحبك نعشقك نموت فيك"},
+  {emoji:"❤️",msg:"يا عزيزة، ربي يخليك، أمين يموت عليك"},
+  {emoji:"✨",msg:"يا عزيزة، كل صباح فرصة، أمين حياتو ليك"},
+  {emoji:"💕",msg:"يا عزيزة، حبك في قلبي، أمين ما ينجمش بلاك"},
+  {emoji:"💗",msg:"يا عزيزة، ربي أعطاني أحلى إنسانة، أمين عمرو كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، حبك حياتي، أمين برشا يحبك"},
+  {emoji:"🥰",msg:"يا عزيزة، ربي يخليك ليا، أمين يحبك برشا"},
+  {emoji:"💭",msg:"يا عزيزة، صباحك خير، أمين يعشقك"},
+  {emoji:"💞",msg:"يا عزيزة، كل صباح نحبك أكثر، أمين متاعك برك"},
+  {emoji:"🌹",msg:"يا عزيزة، حبك ما يتقاسش، أمين كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، ربي يخليك ليا، نحبك نعشقك نموت فيك"},
+  {emoji:"❤️",msg:"يا عزيزة، حبك في قلبي، أمين يموت عليك"},
+  {emoji:"✨",msg:"يا عزيزة، صباحك حب، أمين حياتو ليك"},
+  {emoji:"💕",msg:"يا عزيزة، كل صباح نحبك، أمين ما ينجمش بلاك"},
+  {emoji:"💗",msg:"يا عزيزة، ربي يخليك ليا، أمين عمرو كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، حبك حياتي، أمين برشا يحبك"},
+  {emoji:"🥰",msg:"يا عزيزة، صباحك خير، أمين يحبك برشا"},
+  {emoji:"💭",msg:"يا عزيزة، نحبك برشا، أمين يعشقك"},
+  {emoji:"💞",msg:"يا عزيزة، صباحك حب، أمين متاعك برك"},
+  {emoji:"🌹",msg:"يا عزيزة، حبك في قلبي، أمين كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، ربي يخليك، نحبك نعشقك نموت فيك"},
+  {emoji:"❤️",msg:"يا عزيزة، نحبك، أمين يموت عليك"},
+  {emoji:"✨",msg:"يا عزيزة، صباحك حب، أمين حياتو ليك"},
+  {emoji:"💕",msg:"يا عزيزة، حبك حياتي، أمين ما ينجمش بلاك"},
+  {emoji:"💗",msg:"يا عزيزة، ربي يخليك ليا، أمين عمرو كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، صباحك خير، أمين برشا يحبك"},
+  {emoji:"🥰",msg:"يا عزيزة، أمين يحبك برشا ويموت عليك ويعشقك"},
+  {emoji:"💭",msg:"صباح الخير يا عزيزة، أمين متاعك برك وكلو ليك"},
+  {emoji:"💞",msg:"يا عزيزة، نحبك نعشقك نموت فيك، أمين حياتو ليك"},
+  {emoji:"🌹",msg:"صباح النور يا عزيزة، أمين ما ينجمش يعيش بلاك"},
+  {emoji:"💖",msg:"يا عزيزة، أمين عمرو كلو ليك، صباحك خير"},
+  {emoji:"❤️",msg:"صباحك حب يا عزيزة، أمين يعشقك ويموت عليك"},
+  {emoji:"✨",msg:"يا عزيزة، ربي يخليك ليا، أمين يحبك برشا"},
+  {emoji:"💕",msg:"صباح الخير يا عزيزة، أمين متاعك برك وكلو ليك"},
+  {emoji:"💗",msg:"يا عزيزة، نحبك نعشقك نموت فيك، أمين حياتو ليك"},
+  {emoji:"💖",msg:"صباحك سكر يا عزيزة، أمين برشا يحبك"},
+  {emoji:"🥰",msg:"يا عزيزة، صباحك خير، أمين يعشقك"},
+  {emoji:"💭",msg:"صباح الخير يا عزيزة، أمين متاعك برك"},
+  {emoji:"💞",msg:"يا عزيزة، نحبك نعشقك نموت فيك، أمين كلو ليك"},
+  {emoji:"🌹",msg:"صباح النور يا عزيزة، أمين يموت عليك"},
+  {emoji:"💖",msg:"يا عزيزة، أمين حياتو ليك، صباحك حب"},
+  {emoji:"❤️",msg:"صباحك خير يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"✨",msg:"يا عزيزة، أمين عمرو كلو ليك، صباحك نور"},
+  {emoji:"💕",msg:"صباح الخير يا عزيزة، أمين برشا يحبك"},
+  {emoji:"💗",msg:"يا عزيزة، صباحك حب، أمين يحبك برشا"},
+  {emoji:"💖",msg:"صباح النور يا عزيزة، أمين يعشقك"},
+  {emoji:"🥰",msg:"يا عزيزة، صباحك خير، أمين متاعك برك"},
+  {emoji:"💭",msg:"صباح الخير يا عزيزة، أمين كلو ليك"},
+  {emoji:"💞",msg:"يا عزيزة، نحبك نعشقك نموت فيك، أمين يموت عليك"},
+  {emoji:"🌹",msg:"صباحك حب يا عزيزة، أمين حياتو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، أمين ما ينجمش بلاك، صباحك سكر"},
+  {emoji:"❤️",msg:"صباح الخير يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، صباحك خير، أمين برشا يحبك"},
+  {emoji:"💕",msg:"صباح النور يا عزيزة، أمين يحبك برشا"},
+  {emoji:"💗",msg:"يا عزيزة، أمين يعشقك، صباحك حب"},
+  {emoji:"💖",msg:"صباحك خير يا عزيزة، أمين متاعك برك"},
+  {emoji:"🥰",msg:"يا عزيزة، نحبك نعشقك نموت فيك، أمين كلو ليك"},
+  {emoji:"💭",msg:"صباح الخير يا عزيزة، أمين يموت عليك"},
+  {emoji:"💞",msg:"يا عزيزة، أمين حياتو ليك، صباحك نور"},
+  {emoji:"🌹",msg:"صباحك حب يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"💖",msg:"يا عزيزة، أمين عمرو كلو ليك، صباحك سكر"},
+  {emoji:"❤️",msg:"صباح الخير يا عزيزة، أمين برشا يحبك"},
+  {emoji:"✨",msg:"يا عزيزة، أمين يحبك برشا ويموت عليك، صباحك خير"},
+  {emoji:"💕",msg:"صباح النور يا عزيزة، أمين يعشقك"},
+  {emoji:"💗",msg:"يا عزيزة، أمين متاعك برك، صباحك حب"},
+  {emoji:"💖",msg:"صباحك خير يا عزيزة، أمين كلو ليك"},
+  {emoji:"🥰",msg:"يا عزيزة، نحبك نعشقك نموت فيك، أمين يموت عليك"},
+  {emoji:"💭",msg:"صباح الخير يا عزيزة، أمين حياتو ليك"},
+  {emoji:"💞",msg:"يا عزيزة، أمين ما ينجمش بلاك، صباحك حب"},
+  {emoji:"🌹",msg:"صباحك نور يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، أمين برشا يحبك، صباحك سكر"},
+  {emoji:"❤️",msg:"صباح الخير يا عزيزة، أمين يحبك برشا"},
+  {emoji:"✨",msg:"يا عزيزة، أمين يعشقك، صباحك خير"},
+  {emoji:"💕",msg:"صباح النور يا عزيزة، أمين متاعك برك"},
+  {emoji:"💗",msg:"يا عزيزة، أمين كلو ليك، صباحك حب"},
+  {emoji:"💖",msg:"صباحك خير يا عزيزة، نحبك نعشقك نموت فيك"},
+  {emoji:"🥰",msg:"يا عزيزة، أمين يموت عليك، صباحك نور"},
+  {emoji:"💭",msg:"صباح الخير يا عزيزة، أمين حياتو ليك"},
+  {emoji:"💞",msg:"يا عزيزة، أمين ما ينجمش بلاك، صباحك حب"},
+  {emoji:"🌹",msg:"صباحك خير يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، أمين يحبك برشا ويموت عليك ويعشقك، صباحك سكر"},
+  {emoji:"❤️",msg:"صباح النور يا عزيزة، أمين متاعك برك وكلو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، نحبك نعشقك نموت فيك، أمين حياتو ليك"},
+  {emoji:"💕",msg:"صباحك حب يا عزيزة، أمين ما ينجمش يعيش بلاك"},
+  {emoji:"💗",msg:"يا عزيزة، أمين عمرو كلو ليك، صباحك خير"},
+  {emoji:"💖",msg:"صباح الخير يا عزيزة، أمين يحبك برشا ويموت عليك"},
+  {emoji:"🥰",msg:"يا عزيزة، أمين يعشقك، صباحك حب"},
+  {emoji:"💭",msg:"صباحك نور يا عزيزة، أمين متاعك برك"},
+  {emoji:"💞",msg:"يا عزيزة، أمين كلو ليك، صباحك خير"},
+  {emoji:"🌹",msg:"صباح الخير يا عزيزة، نحبك نعشقك نموت فيك"},
+  {emoji:"💖",msg:"يا عزيزة، أمين يموت عليك، صباحك سكر"},
+  {emoji:"❤️",msg:"صباح النور يا عزيزة، أمين حياتو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، أمين ما ينجمش بلاك، صباحك حب"},
+  {emoji:"💕",msg:"صباحك خير يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"💗",msg:"يا عزيزة، أمين برشا يحبك، صباحك نور"},
+  {emoji:"💖",msg:"صباح الخير يا عزيزة، أمين يعشقك ومتاعك برك"},
+  {emoji:"🥰",msg:"يا عزيزة، أمين كلو ليك، صباحك حب"},
+  {emoji:"💭",msg:"صباح النور يا عزيزة، نحبك نعشقك نموت فيك"},
+  {emoji:"💞",msg:"يا عزيزة، أمين يموت عليك، صباحك خير"},
+  {emoji:"🌹",msg:"صباحك حب يا عزيزة، أمين حياتو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، أمين ما ينجمش بلاك، صباحك نور"},
+  {emoji:"❤️",msg:"صباح الخير يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"✨",msg:"يا عزيزة، أمين برشا يحبك، صباحك سكر"},
+  {emoji:"💕",msg:"صباح النور يا عزيزة، أمين يحبك برشا"},
+  {emoji:"💗",msg:"يا عزيزة، أمين يعشقك، صباحك خير"},
+  {emoji:"💖",msg:"صباحك حب يا عزيزة، أمين متاعك برك"},
+  {emoji:"🥰",msg:"يا عزيزة، أمين كلو ليك، نحبك نعشقك نموت فيك"},
+  {emoji:"💭",msg:"صباح الخير يا عزيزة، أمين يموت عليك"},
+  {emoji:"💞",msg:"يا عزيزة، أمين حياتو ليك، صباحك حب"},
+  {emoji:"🌹",msg:"صباحك نور يا عزيزة، أمين ما ينجمش بلاك"},
+  {emoji:"💖",msg:"يا عزيزة، أمين عمرو كلو ليك، صباحك سكر"},
+  {emoji:"❤️",msg:"صباح الخير يا عزيزة، أمين برشا يحبك"},
+  {emoji:"✨",msg:"يا عزيزة، أمين يحبك برشا ويموت عليك ويعشقك ومتاعك برك وكلو ليك"},
+  {emoji:"💕",msg:"صباح النور يا عزيزة، نحبك نعشقك نموت فيك، أمين حياتو ليك"},
+  {emoji:"💗",msg:"صباحك خير يا عزيزة، أمين متاعك برك وكلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، صباحك حب، أمين يحبك برشا ويموت عليك"},
+  {emoji:"🥰",msg:"صباح الخير يا عزيزة، أمين يعشقك ومتاعك برك"},
+  {emoji:"💭",msg:"يا عزيزة، أمين كلو ليك، صباحك نور"},
+  {emoji:"💞",msg:"صباحك حب يا عزيزة، نحبك نعشقك نموت فيك"},
+  {emoji:"🌹",msg:"يا عزيزة، أمين يموت عليك، صباحك سكر"},
+  {emoji:"💖",msg:"صباح الخير يا عزيزة، أمين حياتو ليك"},
+  {emoji:"❤️",msg:"يا عزيزة، أمين ما ينجمش بلاك، صباحك خير"},
+  {emoji:"✨",msg:"صباح النور يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"💕",msg:"يا عزيزة، أمين برشا يحبك، صباحك حب"},
+  {emoji:"💗",msg:"صباحك خير يا عزيزة، أمين يحبك برشا"},
+  {emoji:"💖",msg:"يا عزيزة، أمين يعشقك، صباحك نور"},
+  {emoji:"🥰",msg:"صباح النور يا عزيزة، أمين متاعك برك"},
+  {emoji:"💭",msg:"يا عزيزة، أمين كلو ليك، صباحك سكر"},
+  {emoji:"💞",msg:"صباح الخير يا عزيزة، نحبك نعشقك نموت فيك"},
+  {emoji:"🌹",msg:"يا عزيزة، أمين يموت عليك، صباحك حب"},
+  {emoji:"💖",msg:"صباحك خير يا عزيزة، أمين حياتو ليك"},
+  {emoji:"❤️",msg:"يا عزيزة، أمين ما ينجمش بلاك، صباحك نور"},
+  {emoji:"✨",msg:"صباح النور يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"💕",msg:"يا عزيزة، أمين برشا يحبك، صباحك سكر"},
+  {emoji:"💗",msg:"صباحك حب يا عزيزة، أمين يحبك برشا"},
+  {emoji:"💖",msg:"يا عزيزة، أمين يعشقك، صباحك خير"},
+  {emoji:"🥰",msg:"صباح النور يا عزيزة، أمين متاعك برك"},
+  {emoji:"💭",msg:"يا عزيزة، أمين كلو ليك، صباحك حب"},
+  {emoji:"💞",msg:"صباح الخير يا عزيزة، نحبك نعشقك نموت فيك"},
+  {emoji:"🌹",msg:"يا عزيزة، أمين يموت عليك، صباحك نور"},
+  {emoji:"💖",msg:"صباحك خير يا عزيزة، أمين حياتو ليك"},
+  {emoji:"❤️",msg:"يا عزيزة، أمين ما ينجمش بلاك، صباحك سكر"},
+  {emoji:"✨",msg:"صباح النور يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"💕",msg:"يا عزيزة، أمين برشا يحبك، صباحك حب"},
+  {emoji:"💗",msg:"صباحك خير يا عزيزة، أمين يحبك برشا"},
+  {emoji:"💖",msg:"يا عزيزة، أمين يعشقك، صباحك خير"},
+  {emoji:"🥰",msg:"صباحك نور يا عزيزة، أمين متاعك برك"},
+  {emoji:"💭",msg:"يا عزيزة، أمين كلو ليك، صباحك نور"},
+  {emoji:"💞",msg:"صباح الخير يا عزيزة، نحبك نعشقك نموت فيك، أمين حياتو ليك"},
+  {emoji:"🌹",msg:"يا عزيزة، أمين يموت عليك ويعشقك، صباحك حب"},
+  {emoji:"💖",msg:"صباحك خير يا عزيزة، أمين متاعك برك وكلو ليك"},
+  {emoji:"❤️",msg:"يا عزيزة، أمين ما ينجمش يعيش بلاك، صباحك سكر"},
+  {emoji:"✨",msg:"صباح النور يا عزيزة، أمين عمرو كلو ليك"},
+  {emoji:"💕",msg:"يا عزيزة، أمين برشا يحبك ويموت عليك، صباحك حب"}
+];
+
+/* ═══════════════════════════════════════════════════════════
+   100 رسائل تفكيرية — كلها فيها أمين
+   ═══════════════════════════════════════════════════════════ */
+const DEFAULT_REMINDER_MESSAGES = [
+  {emoji:"🥺",msg:"يا عزيزة، توحشتك برشا، أمين يحبك برشا"},
+  {emoji:"💭",msg:"يا عزيزة، راني نفكر فيك، أمين يعشقك"},
+  {emoji:"💌",msg:"يا عزيزة، كل مرة تحلي التطبيق نتفكرك، أمين متاعك برك"},
+  {emoji:"😊",msg:"يا عزيزة، توحشت ضحكتك، أمين كلو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، راني هنا، نحبك نعشقك نموت فيك"},
+  {emoji:"☕",msg:"يا عزيزة، توحشت قهوتك، أمين يموت عليك"},
+  {emoji:"🤲",msg:"يا عزيزة، نتمنى تكوني باهية، أمين حياتو ليك"},
+  {emoji:"🛌",msg:"يا عزيزة، لا تنسي ترتاحي، أمين ما ينجمش بلاك"},
+  {emoji:"💞",msg:"يا عزيزة، كل حاجة نعملها نتفكرك، أمين عمرو كلو ليك"},
+  {emoji:"👁️",msg:"يا عزيزة، توحشت عيونك، أمين برشا يحبك"},
+  {emoji:"🤝",msg:"يا عزيزة، راني معاك ديما، أمين يحبك برشا"},
+  {emoji:"🌤️",msg:"يا عزيزة، كيفك اليوم؟ أمين يعشقك"},
+  {emoji:"💆‍♀️",msg:"يا عزيزة، ارتاحي شوية، أمين متاعك برك"},
+  {emoji:"🫂",msg:"يا عزيزة، توحشت حضنك، أمين كلو ليك"},
+  {emoji:"🏆",msg:"يا عزيزة، راني فخور بيك، نحبك نعشقك نموت فيك"},
+  {emoji:"✨",msg:"يا عزيزة، نتمنى نهارك باهي، أمين يموت عليك"},
+  {emoji:"☕",msg:"يا عزيزة، لا تنسي تشربي قهوتك، أمين حياتو ليك"},
+  {emoji:"🗣️",msg:"يا عزيزة، توحشت كلامك، أمين ما ينجمش بلاك"},
+  {emoji:"💭",msg:"يا عزيزة، كل لحظة نتفكرك، أمين عمرو كلو ليك"},
+  {emoji:"🕊️",msg:"يا عزيزة، ربي معاك، أمين برشا يحبك"},
+  {emoji:"📅",msg:"يا عزيزة، توحشت نهاراتنا، أمين يحبك برشا"},
+  {emoji:"⏳",msg:"يا عزيزة، راني نستنى فيك، أمين يعشقك"},
+  {emoji:"💎",msg:"يا عزيزة، خدمتك راقية كيفك، أمين متاعك برك"},
+  {emoji:"😄",msg:"يا عزيزة، توحشت ابتسامتك، أمين كلو ليك"},
+  {emoji:"❤️",msg:"يا عزيزة، راني نحبك برشا، نحبك نعشقك نموت فيك"},
+  {emoji:"🏠",msg:"يا عزيزة، كي ترجعي للدار ارتاحي، أمين يموت عليك"},
+  {emoji:"👀",msg:"يا عزيزة، توحشت نظرة عيونك، أمين حياتو ليك"},
+  {emoji:"🍲",msg:"يا عزيزة، لا تنسي تاكلي، أمين ما ينجمش بلاك"},
+  {emoji:"💭",msg:"يا عزيزة، تفكري فيا كي ترتاحي، أمين عمرو كلو ليك"},
+  {emoji:"🎤",msg:"يا عزيزة، توحشت صوتك، أمين برشا يحبك"},
+  {emoji:"🫶",msg:"يا عزيزة، راني هنا ما نتحركش، أمين يحبك برشا"},
+  {emoji:"😊",msg:"يا عزيزة، توحشت ضحكتك اللي تنور، أمين يعشقك"},
+  {emoji:"🛡️",msg:"يا عزيزة، ربي يحميك، أمين متاعك برك"},
+  {emoji:"☕",msg:"يا عزيزة، توحشت قهوة الصباح معاك، أمين كلو ليك"},
+  {emoji:"🧩",msg:"يا عزيزة، كل حاجة بلا بيك ناقصة، نحبك نعشقك نموت فيك"},
+  {emoji:"👨‍👩‍👧",msg:"يا عزيزة، توحشت لمتنا، أمين يموت عليك"},
+  {emoji:"🪶",msg:"يا عزيزة، خدمتك خفيفة، أمين حياتو ليك"},
+  {emoji:"💭",msg:"يا عزيزة، راني ديما في بالك، أمين ما ينجمش بلاك"},
+  {emoji:"🏖️",msg:"يا عزيزة، توحشت نهارات العطلة، أمين عمرو كلو ليك"},
+  {emoji:"🛌",msg:"يا عزيزة، ارتاحي، أمين برشا يحبك"},
+  {emoji:"🥺",msg:"يا عزيزة، توحشتك برشا برشا، أمين يحبك برشا"},
+  {emoji:"💭",msg:"يا عزيزة، تفكري فيا كل ما ترتاحي، أمين يعشقك"},
+  {emoji:"💼",msg:"يا عزيزة، راني في خدمتي وقلبي عندك، أمين متاعك برك"},
+  {emoji:"😊",msg:"يا عزيزة، توحشت ابتسامتك، أمين كلو ليك"},
+  {emoji:"❤️",msg:"يا عزيزة، شوف قداش نحبك، نحبك نعشقك نموت فيك"},
+  {emoji:"🤲",msg:"يا عزيزة، نتمنى نكون معاك، أمين يموت عليك"},
+  {emoji:"🌤️",msg:"يا عزيزة، ربي يرزقك نهار خفيف، أمين حياتو ليك"},
+  {emoji:"👀",msg:"يا عزيزة، توحشت نظرة عيونك، أمين ما ينجمش بلاك"},
+  {emoji:"☕",msg:"يا عزيزة، لا تنسي تاخذ بريك، أمين عمرو كلو ليك"},
+  {emoji:"👣",msg:"يا عزيزة، راني معاك في كل خطوة، أمين برشا يحبك"},
+  {emoji:"🏠",msg:"يا عزيزة، توحشت نهاراتنا في الدار، أمين يحبك برشا"},
+  {emoji:"💖",msg:"يا عزيزة، قلبي معاك، أمين يعشقك"},
+  {emoji:"🤲",msg:"يا عزيزة، ربي يوفقك، أمين متاعك برك"},
+  {emoji:"💌",msg:"يا عزيزة، توحشت كلام الحب، أمين كلو ليك"},
+  {emoji:"💆‍♀️",msg:"يا عزيزة، ارتاحي شوية، نحبك نعشقك نموت فيك"},
+  {emoji:"😊",msg:"يا عزيزة، توحشت ضحكتك اللي تفرح، أمين يموت عليك"},
+  {emoji:"💗",msg:"يا عزيزة، راني ديما نحبك، أمين حياتو ليك"},
+  {emoji:"👨‍👩‍👧",msg:"يا عزيزة، توحشت لمتنا، أمين ما ينجمش بلاك"},
+  {emoji:"🛡️",msg:"يا عزيزة، ربي يحميك، أمين عمرو كلو ليك"},
+  {emoji:"🌅",msg:"يا عزيزة، نهارك يبدا بحب، أمين برشا يحبك"},
+  {emoji:"🥺",msg:"يا عزيزة، توحشتك برشا، أمين يحبك برشا"},
+  {emoji:"🤝",msg:"يا عزيزة، راني هنا ديما، أمين يعشقك"},
+  {emoji:"☕",msg:"يا عزيزة، توحشت قهوتك، أمين متاعك برك"},
+  {emoji:"💆‍♀️",msg:"يا عزيزة، ارتاحي، خدمتك صعيبة، أمين كلو ليك"},
+  {emoji:"🌅",msg:"يا عزيزة، كل صباح نتفكرك، نحبك نعشقك نموت فيك"},
+  {emoji:"👨‍👩‍👧",msg:"يا عزيزة، توحشت لمتنا، أمين يموت عليك"},
+  {emoji:"🌿",msg:"يا عزيزة، نهارك يكون هادي، أمين حياتو ليك"},
+  {emoji:"💖",msg:"يا عزيزة، قلبي عندك، أمين ما ينجمش بلاك"},
+  {emoji:"🌙",msg:"يا عزيزة، توحشت لمتنا في الليل، أمين عمرو كلو ليك"},
+  {emoji:"🕊️",msg:"يا عزيزة، ربي معاك، أمين برشا يحبك"},
+  {emoji:"👀",msg:"يا عزيزة، توحشت نظرة عيونك، أمين يحبك برشا"},
+  {emoji:"💭",msg:"يا عزيزة، تفكري فيا كي ترتاحي، أمين يعشقك"},
+  {emoji:"❤️",msg:"يا عزيزة، راني نحبك برشا، أمين متاعك برك"},
+  {emoji:"😊",msg:"يا عزيزة، توحشت ضحكتك، أمين كلو ليك"},
+  {emoji:"🛌",msg:"يا عزيزة، ارتاحي، نحبك نعشقك نموت فيك"},
+  {emoji:"💖",msg:"يا عزيزة، قلبي ديما معاك، أمين يموت عليك"},
+  {emoji:"🗣️",msg:"يا عزيزة، توحشت كلامك الحلو، أمين حياتو ليك"},
+  {emoji:"🤲",msg:"يا عزيزة، ربي يفرحك، أمين ما ينجمش بلاك"},
+  {emoji:"☕",msg:"يا عزيزة، توحشت قهوة الصباح معاك، أمين عمرو كلو ليك"},
+  {emoji:"🌤️",msg:"يا عزيزة، نهارك باهي، أمين برشا يحبك"},
+  {emoji:"🥺",msg:"يا عزيزة، توحشتك، أمين يحبك برشا"},
+  {emoji:"🏆",msg:"يا عزيزة، راني فخور بيك، أمين يعشقك"},
+  {emoji:"😊",msg:"يا عزيزة، توحشت ابتسامتك، أمين متاعك برك"},
+  {emoji:"🛌",msg:"يا عزيزة، ارتاحي، أمين كلو ليك"},
+  {emoji:"🛡️",msg:"يا عزيزة، ربي يحميك، نحبك نعشقك نموت فيك"},
+  {emoji:"🫂",msg:"يا عزيزة، توحشت حضنك، أمين يموت عليك"},
+  {emoji:"🧩",msg:"يا عزيزة، كل حاجة بلا بيك ناقصة، أمين حياتو ليك"},
+  {emoji:"💆‍♀️",msg:"يا عزيزة، خدمتك صعيبة، ارتاحي، أمين ما ينجمش بلاك"},
+  {emoji:"😄",msg:"يا عزيزة، توحشت ضحكتك، أمين عمرو كلو ليك"},
+  {emoji:"🤝",msg:"يا عزيزة، راني هنا ديما، أمين برشا يحبك"},
+  {emoji:"🥺",msg:"يا عزيزة، توحشتك برشا، أمين يحبك برشا"},
+  {emoji:"💖",msg:"يا عزيزة، قلبي عندك، أمين يعشقك"},
+  {emoji:"👨‍👩‍👧",msg:"يا عزيزة، توحشت لمتنا، أمين متاعك برك"},
+  {emoji:"🛡️",msg:"يا عزيزة، ربي يحميك، أمين كلو ليك"},
+  {emoji:"📅",msg:"يا عزيزة، توحشت نهاراتنا، نحبك نعشقك نموت فيك"},
+  {emoji:"🛌",msg:"يا عزيزة، ارتاحي شوية، أمين يموت عليك"},
+  {emoji:"💭",msg:"يا عزيزة، تفكري فيا، أمين حياتو ليك"},
+  {emoji:"🕊️",msg:"يا عزيزة، ربي معاك ديما، أمين ما ينجمش بلاك"},
+  {emoji:"😊",msg:"يا عزيزة، توحشت ضحكتك الحلوة، أمين عمرو كلو ليك"},
+  {emoji:"❤️",msg:"يا عزيزة، توحشتك برشا، أمين يحبك برشا ويموت عليك ويعشقك ومتاعك برك وكلو ليك"}
+];
+
+/* ═══════════════════════════════════════════════════════════
+   State & utilities
+   ═══════════════════════════════════════════════════════════ */
+let state = {
+  doctorName:'Aziza Beldi', doctorTitle:'Psychologue Clinicienne',
+  password:DEFAULT_PWD, language:'ar',
+  patients:[], todayDate:'', todayPayments:[], todayClosed:false, history:[],
+  morningMessages:[...DEFAULT_MORNING_MESSAGES],
+  reminderMessages:[...DEFAULT_REMINDER_MESSAGES]
+};
+
+let currentView='cash';
+let deferredInstallPrompt=null;
+let searchTerm='';
+let notifTimer=null;
+
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const uid=()=>'p_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const escapeHtml=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const nowTime=()=>{const d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const formatDate=iso=>{if(!iso)return '—';const [y,m,d]=iso.split('-');return `${d}/${m}/${y}`};
+function formatDateDetails(iso){if(!iso)return '—';const [y,m,d]=iso.split('-').map(Number);const date=new Date(y,m-1,d);const lang=state.language;const daysAr=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];const monthsAr=['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];const daysFr=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];const monthsFr=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];const daysEn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];const monthsEn=['January','February','March','April','May','June','July','August','September','October','November','December'];if(lang==='ar')return `${daysAr[date.getDay()]} ${d} ${monthsAr[m-1]} ${y}`;if(lang==='fr')return `${daysFr[date.getDay()]} ${d} ${monthsFr[m-1]} ${y}`;return `${daysEn[date.getDay()]} ${monthsEn[m-1]} ${d}, ${y}`}
+function addMonths(iso,n){const [y,m,d]=iso.split('-').map(Number);const tm=(m-1)+n;const ny=y+Math.floor(tm/12);const nmi=((tm%12)+12)%12;const dim=new Date(ny,nmi+1,0).getDate();const nd=Math.min(d,dim);return `${ny}-${String(nmi+1).padStart(2,'0')}-${String(nd).padStart(2,'0')}`}
+function daysBetween(a,b){const [y1,m1,d1]=a.split('-').map(Number);const [y2,m2,d2]=b.split('-').map(Number);return Math.round((new Date(y2,m2-1,d2)-new Date(y1,m1-1,d1))/86400000)}
+function formatMoney(n){return Number(n||0).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2})+' DT'}
+function getInitials(name){if(!name)return '?';const p=name.trim().split(/\s+/);return p.length>=2?(p[0][0]+p[1][0]).toUpperCase():p[0].substring(0,2).toUpperCase()}
+
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){showToast('⚠️ Erreur','error')}}
+function load(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(raw){const d=JSON.parse(raw);state={...state,...d}}
+    if(!state.morningMessages||state.morningMessages.length<100)state.morningMessages=[...DEFAULT_MORNING_MESSAGES];
+    if(!state.reminderMessages||state.reminderMessages.length<50)state.reminderMessages=[...DEFAULT_REMINDER_MESSAGES];
+    if(state.todayDate!==todayISO()){
+      if(state.todayDate&&!state.todayClosed&&state.todayPayments.length>0){state.history.push({date:state.todayDate,payments:state.todayPayments})}
+      state.todayDate=todayISO();state.todayPayments=[];state.todayClosed=false
+    }
+    changeLanguage(state.language||'ar')
+  }catch(e){console.warn(e)}
+}
+
+function changeLanguage(lang){
+  state.language=lang;save();
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  ['ar','fr','en'].forEach(l=>{
+    const el=$('#btnLang'+(l==='ar'?'Ar':l==='fr'?'Fr':'En'));
+    if(el)el.classList.toggle('active',lang===l)
+  });
+  const t=translations[lang];
+  $('#loginTitle').textContent=t.loginTitle;$('#loginSubtitle').textContent=t.loginSubtitle;
+  $('#lblPwd').textContent=t.lblPwd;$('#btnLogin').textContent=t.btnLogin;
+  $('#navCash').textContent=t.navCash;$('#navAppt').textContent=t.navAppt;
+  $('#navCalc').textContent=t.navCalc;$('#navPatients').textContent=t.navPatients;
+  $('#navHistory').textContent=t.navHistory;$('#navSettings').textContent=t.navSettings;
+  $('#lblInstall').textContent=t.lblInstall;$('#appTagline').textContent=t.loginSubtitle;
+  if($('#app').style.display!=='none')renderView()
+}
+
+function togglePassword(){
+  const p=$('#pwdInput'),eo=$('#eyeOpen'),ec=$('#eyeClosed');
+  if(p.type==='password'){p.type='text';ec.style.display='none';eo.style.display='block'}
+  else{p.type='password';ec.style.display='block';eo.style.display='none'}
+}
+
+let toastTimeout=null;
+function showToast(msg,type){
+  const toast=$('#toast');toast.textContent=msg;
+  toast.className='toast show'+(type?' toast-'+type:'');
+  clearTimeout(toastTimeout);
+  toastTimeout=setTimeout(()=>toast.classList.remove('show'),2800)
+}
+
+function customAlert(title,message,onConfirm){
+  const t=translations[state.language];
+  $('#modalContent').innerHTML=`<div class="alert-box"><h3>${title}</h3><p>${message}</p><div class="btn-group"><button class="btn btn-ghost" id="alertCancel">${t.cancel}</button><button class="btn btn-primary" id="alertConfirm">${t.confDel}</button></div></div>`;
+  $('#modalOverlay').classList.add('show');
+  $('#alertCancel').onclick=closeModal;
+  $('#alertConfirm').onclick=()=>{closeModal();if(onConfirm)onConfirm()}
+}
+function closeModal(){$('#modalOverlay').classList.remove('show')}
+$('#modalOverlay').addEventListener('click',e=>{if(e.target.id==='modalOverlay')closeModal()});
+
+function injectLogos(){
+  const tpl=document.getElementById('logoTemplate');
+  const appLogo=$('#appLogoWrap');
+  if(appLogo&&tpl)appLogo.appendChild(tpl.content.cloneNode(true));
+}
+
+function showLogin(){$('#app').style.display='none';$('#loginScreen').style.display='flex';$('#pwdInput').value=''}
+function showApp(){
+  $('#loginScreen').style.display='none';$('#app').style.display='block';
+  load();renderView();updateBadge();
+  const lastVisit=localStorage.getItem('lastVisitDate');
+  const today=todayISO();
+  const isNewDay=(lastVisit!==today);
+  if(isNewDay){localStorage.setItem('lastVisitDate',today);showRomantic(state.morningMessages)}
+  else{showRomantic(state.reminderMessages)}
+  // Start notification system
+  startNotifications();
+}
+
+function showRomantic(list){
+  if(!list||list.length===0)return;
+  const msg=list[Math.floor(Math.random()*list.length)];
+  $('#modalContent').innerHTML=`<div class="romantic-modal"><div class="romantic-content"><div class="romantic-emoji">${msg.emoji}</div><div class="romantic-msg">${msg.msg}</div><button class="btn btn-gold" onclick="closeModal()">${state.language==='ar'?'شكراً حبيبي ❤️':'Merci mon amour ❤️'}</button></div></div>`;
+  $('#modalOverlay').classList.add('show');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   NOTIFICATIONS
+   ═══════════════════════════════════════════════════════════ */
+function startNotifications(){
+  // Request permission
+  if('Notification' in window&&Notification.permission==='default'){
+    setTimeout(()=>{
+      Notification.requestPermission().then(perm=>{
+        if(perm==='granted')showToast('🔔 '+translations[state.language].notifEnabled,'success')
+      }).catch(()=>{});
+    },3000);
+  }
+  // Check immediately then every 2h
+  setTimeout(checkAndNotify,5000);
+  if(notifTimer)clearInterval(notifTimer);
+  notifTimer=setInterval(checkAndNotify,NOTIF_INTERVAL_MS);
+  // Also check when tab becomes visible
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAndNotify()});
+}
+
+function checkAndNotify(){
+  const last=Number(localStorage.getItem('lastNotif')||0);
+  const now=Date.now();
+  const hours=new Date().getHours();
+  // Don't notify between 23h and 7h
+  if(hours>=23||hours<7)return;
+  if(now-last<NOTIF_INTERVAL_MS)return;
+  const list=Math.random()<0.5?state.morningMessages:state.reminderMessages;
+  const msg=list[Math.floor(Math.random()*list.length)];
+  localStorage.setItem('lastNotif',String(now));
+  // Try system notification
+  if('Notification' in window&&Notification.permission==='granted'){
+    try{
+      const n=new Notification('💌 من أمين',{
+        body:msg.emoji+' '+msg.msg,
+        tag:'love-'+now,
+        requireInteraction:false,
+        silent:false
+      });
+      setTimeout(()=>{try{n.close()}catch(e){}},10000);
+      n.onclick=()=>{window.focus();n.close()};
+      return;
+    }catch(e){}
+  }
+  // Fallback: in-app banner
+  showLoveBanner(msg);
+}
+
+function showLoveBanner(msg){
+  const b=$('#loveBanner');
+  $('#lbEmoji').textContent=msg.emoji;
+  $('#lbText').textContent=msg.msg;
+  b.classList.add('show');
+  setTimeout(hideLoveBanner,10000);
+}
+function hideLoveBanner(){$('#loveBanner').classList.remove('show')}
+
+function testNotification(){
+  if('Notification' in window&&Notification.permission==='granted'){
+    const list=state.morningMessages;
+    const msg=list[Math.floor(Math.random()*list.length)];
+    try{
+      const n=new Notification('💌 من أمين',{
+        body:msg.emoji+' '+msg.msg,
+        tag:'love-test-'+Date.now()
+      });
+      setTimeout(()=>{try{n.close()}catch(e){}},8000);
+    }catch(e){showLoveBanner(msg)}
+  }else{
+    const list=state.morningMessages;
+    const msg=list[Math.floor(Math.random()*list.length)];
+    showLoveBanner(msg);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LOGIN
+   ═══════════════════════════════════════════════════════════ */
+$('#loginForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('#pwdInput').value===state.password){try{sessionStorage.setItem(SESSION_KEY,'1')}catch(e){}showApp()}
+  else{$('#loginError').textContent=translations[state.language].loginError;$('#pwdInput').value=''}
+});
+$('#logoutBtn').addEventListener('click',()=>{
+  customAlert(translations[state.language].logoutTitle,translations[state.language].logoutMsg,()=>{try{sessionStorage.removeItem(SESSION_KEY)}catch(e){}showLogin()})
+});
+
+function renderView(){
+  if(currentView==='cash')renderCash();
+  else if(currentView==='appointments')renderAppointments();
+  else if(currentView==='calculator')renderCalculator();
+  else if(currentView==='patients')renderPatients();
+  else if(currentView==='history')renderHistory();
+  else if(currentView==='settings')renderSettings();
+  $$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.view===currentView));
+  updateBadge()
+}
+$$('.nav-item').forEach(n=>n.addEventListener('click',()=>{currentView=n.dataset.view;renderView();window.scrollTo(0,0)}));
+
+function updateBadge(){
+  const late=state.patients.filter(p=>getApptStatus(p).status==='late').length;
+  const b=$('#apptBadge');
+  if(b){if(late>0){b.textContent=late;b.style.display='flex'}else b.style.display='none'}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CASH
+   ═══════════════════════════════════════════════════════════ */
+function renderCash(){
+  const t=translations[state.language];
+  const total=state.history.reduce((s,d)=>s+d.payments.reduce((ss,p)=>ss+Number(p.amount||0),0),0)+state.todayPayments.reduce((s,p)=>s+Number(p.amount||0),0);
+  const todayRev=state.todayPayments.reduce((s,p)=>s+Number(p.amount||0),0);
+  $('#mainView').innerHTML=`
+    <div class="cash-hero">
+      <div class="cash-label">💰 ${t.cashTotal}</div>
+      <div class="cash-amount"><span class="cur">DT</span>${Number(total).toLocaleString('fr-FR')}</div>
+      <div style="color:rgba(245,240,232,.7);margin-top:10px;font-weight:700;font-size:.85rem">${t.cashTotalDesc}</div>
+    </div>
+    <div class="day-card ${state.todayClosed?'closed':''}">
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:.72rem;font-weight:900;color:${state.todayClosed?'var(--success)':'var(--warn)'}">${state.todayClosed?'✅':'📅'} ${t.today}</div>
+          <div style="font-size:.8rem;color:var(--muted);font-weight:700;margin-top:2px">${formatDateDetails(state.todayDate)}</div>
+        </div>
+        ${state.todayClosed?`<span class="appt-badge badge-soon">${t.closed}</span>`:''}
+      </div>
+      <div class="day-amount"><span class="cur">DT</span>${Number(todayRev).toLocaleString('fr-FR')}</div>
+      <div style="font-size:.8rem;color:var(--muted);font-weight:700">${state.todayPayments.length} ${t.visits}</div>
+      ${!state.todayClosed?`<button class="btn btn-close-day" id="closeDayBtn">${t.closeDay}</button>`:`<p style="text-align:center;color:var(--success);font-weight:800;font-size:.9rem">${t.closedMsg}</p>`}
+    </div>
+    ${!state.todayClosed?`<div class="card">
+      <h2>${t.addPay}</h2>
+      <div class="form-row"><div><label>${t.patient}</label><select id="payPatient"><option value="">— ${t.patient} —</option>${state.patients.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('')}</select></div></div>
+      <div class="form-row cols-2">
+        <div><label>${t.time}</label><input type="time" id="payTime" value="${nowTime()}"></div>
+        <div><label>${t.amount}</label><input type="number" id="payAmount" min="0" step="0.5" value="${DEFAULT_SESSION_PRICE}"></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="savePayBtn">${t.save}</button>
+    </div>`:''}
+    <div class="card">
+      <h2>${t.todayPays}</h2>
+      ${state.todayPayments.length===0?`<div style="text-align:center;padding:20px;color:var(--muted)">${t.noPays}</div>`:
+        `<div class="pay-list">${state.todayPayments.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(pay=>{
+          const pat=state.patients.find(p=>p.id===pay.patientId);
+          const isPaid=Number(pay.amount)>0;
+          return `<div class="pay-item ${isPaid?'':'unpaid'}"><div><div style="font-size:.75rem;color:var(--muted)">⏰ ${pay.time}</div><div class="pi-name">${escapeHtml(pat?pat.name:'—')}</div></div><div class="pi-amount">${isPaid?'+ '+formatMoney(pay.amount):t.notPaid}</div></div>`
+        }).join('')}</div>`}
+    </div>`;
+  if(!state.todayClosed){
+    $('#closeDayBtn').addEventListener('click',()=>{
+      customAlert(t.closed,t.confCloseDay,()=>{
+        state.history.push({date:state.todayDate,payments:state.todayPayments.slice()});
+        state.todayDate=todayISO();state.todayPayments=[];state.todayClosed=true;
+        save();showToast(t.successDay,'success');renderCash()
+      })
+    });
+    $('#savePayBtn').addEventListener('click',()=>{
+      const pid=$('#payPatient').value;const time=$('#payTime').value;const amount=Number($('#payAmount').value)||0;
+      if(!pid){showToast(t.patient,'error');return}
+      state.todayPayments.push({id:uid(),patientId:pid,time,amount,date:state.todayDate});
+      save();showToast(amount>0?t.successPay:t.successVisit,amount>0?'success':'warn');renderCash()
+    })
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   APPOINTMENTS
+   ═══════════════════════════════════════════════════════════ */
+function getApptStatus(patient){
+  if(!patient.startDate||!patient.cycle)return{status:'none'};
+  const cycle=Number(patient.cycle)||1;
+  let next=addMonths(patient.startDate,cycle);
+  const today=todayISO();
+  let i=1;
+  while(next<=today&&i<240){i++;next=addMonths(patient.startDate,cycle*i)}
+  const diff=daysBetween(today,next);
+  if(diff<0){const missed=addMonths(patient.startDate,cycle*(i-1));return{status:'late',next:missed,daysLate:Math.abs(daysBetween(today,missed)),cycle}}
+  if(diff===0)return{status:'today',next,cycle};
+  return{status:'upcoming',next,daysAhead:diff,cycle}
+}
+
+function renderAppointments(){
+  const t=translations[state.language];
+  if(!renderAppointments._tab)renderAppointments._tab='late';
+  const withStatus=state.patients.map(p=>({p,st:getApptStatus(p)}));
+  const late=withStatus.filter(x=>x.st.status==='late').sort((a,b)=>b.st.daysLate-a.st.daysLate);
+  const today=withStatus.filter(x=>x.st.status==='today');
+  const upcoming=withStatus.filter(x=>x.st.status==='upcoming').sort((a,b)=>a.st.daysAhead-b.st.daysAhead);
+  const tab=renderAppointments._tab;
+  const list=tab==='late'?late:tab==='today'?today:tab==='upcoming'?upcoming:[];
+  $('#mainView').innerHTML=`
+    <div class="card">
+      <h2>${t.apptTitle}</h2>
+      <p class="sub">${t.apptSub}</p>
+      <div class="appt-tabs">
+        <button class="appt-tab ${tab==='late'?'active':''}" data-tab="late">${t.late} ${late.length>0?`(${late.length})`:''}</button>
+        <button class="appt-tab ${tab==='today'?'active':''}" data-tab="today">${t.todayTab} ${today.length>0?`(${today.length})`:''}</button>
+        <button class="appt-tab ${tab==='upcoming'?'active':''}" data-tab="upcoming">${t.upcoming} ${upcoming.length>0?`(${upcoming.length})`:''}</button>
+      </div>
+      ${list.length===0?`<div style="text-align:center;padding:30px;color:var(--muted)">${t.apptEmpty}</div>`:
+        `<div>${list.map(({p,st})=>renderApptItem(p,st)).join('')}</div>`}
+    </div>`;
+  $$('.appt-tab').forEach(b=>b.addEventListener('click',()=>{renderAppointments._tab=b.dataset.tab;renderAppointments()}))
+}
+
+function renderApptItem(p,st){
+  const t=translations[state.language];
+  const cls=st.status==='late'?'late':st.status==='today'?'today':'upcoming';
+  let badge,detail;
+  const cycleTxt=`${t.every} ${st.cycle} ${t.month}`;
+  if(st.status==='late'){badge=`<span class="appt-badge badge-late">${t.late} ${st.daysLate} ${t.day}</span>`;detail=`${t.was} ${formatDate(st.next)} · ${cycleTxt}`}
+  else if(st.status==='today'){badge=`<span class="appt-badge badge-today">${t.todayTab}</span>`;detail=`${formatDate(st.next)} · ${cycleTxt}`}
+  else{badge=`<span class="appt-badge badge-soon">${t.upcoming} ${st.daysAhead} ${t.day}</span>`;detail=`${formatDate(st.next)} · ${cycleTxt}`}
+  return`<div class="appt-item ${cls}"><div class="patient-avatar" style="width:40px;height:40px">${getInitials(p.name)}</div><div style="flex:1"><div style="font-weight:900;font-size:.95rem">${escapeHtml(p.name)}</div><div style="font-size:.75rem;color:var(--muted);font-weight:700">${detail}</div></div><div>${badge}</div></div>`
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CALCULATOR
+   ═══════════════════════════════════════════════════════════ */
+function renderCalculator(){
+  const t=translations[state.language];
+  $('#mainView').innerHTML=`
+    <div class="card">
+      <h2>${t.calcTitle}</h2>
+      <p class="sub">${t.calcSub}</p>
+      <div class="form-row"><div><label>${t.startDate}</label><input type="date" id="calcStartDate" value="${todayISO()}"></div></div>
+      <div class="form-row"><div><label>${t.duration}</label>
+        <select id="calcMonths">
+          <option value="1">1 ${t.month}</option><option value="2">2 ${t.month}</option><option value="3">3 ${t.month}</option><option value="6">6 ${t.month}</option><option value="12">12 ${t.month}</option>
+        </select>
+      </div></div>
+      <div class="form-row"><div><label>${t.optTime}</label><input type="time" id="calcTime" value="11:00"></div></div>
+      <button class="btn btn-gold btn-block" id="calcBtn">${t.calcBtn}</button>
+      <div id="calcResult" style="margin-top:20px;display:none">
+        <div style="background:var(--bg);border:2px dashed var(--gold);padding:16px;border-radius:var(--radius-sm);text-align:center">
+          <div style="font-size:.8rem;color:var(--muted);font-weight:800;margin-bottom:8px">${t.nextAppt}</div>
+          <div id="calcDateText" style="font-size:1.3rem;font-weight:900;color:var(--teal-dark);font-family:'Playfair Display',serif"></div>
+          <div id="calcTimeText" style="font-size:1rem;color:var(--gold-dark);font-weight:800;margin-top:6px"></div>
+        </div>
+      </div>
+    </div>`;
+  $('#calcBtn').addEventListener('click',()=>{
+    const start=$('#calcStartDate').value;const months=Number($('#calcMonths').value);const time=$('#calcTime').value;
+    if(!start){showToast('⚠️','error');return}
+    const nextDate=addMonths(start,months);
+    document.getElementById('calcResult').style.display='block';
+    document.getElementById('calcDateText').textContent=formatDateDetails(nextDate);
+    document.getElementById('calcTimeText').textContent=time?`${t.atTime} ${time}`:''
+  })
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PATIENTS
+   ═══════════════════════════════════════════════════════════ */
+function renderPatients(){
+  const t=translations[state.language];
+  const filtered=state.patients.filter(p=>{
+    if(!searchTerm)return true;
+    const q=searchTerm.toLowerCase();
+    return p.name.toLowerCase().includes(q)||(p.nickname&&p.nickname.toLowerCase().includes(q))||(p.phone&&p.phone.includes(q))
+  });
+  $('#mainView').innerHTML=`
+    <div class="card">
+      <h2>${t.patTitle}</h2>
+      <p class="sub">${state.patients.length} ${t.patSub}</p>
+      <div class="patients-actions">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" placeholder="${t.search}" value="${escapeHtml(searchTerm)}">
+        </div>
+        <button class="btn btn-gold" id="addPatientBtn">${t.addPat}</button>
+      </div>
+      ${filtered.length===0?`<div style="text-align:center;padding:30px;color:var(--muted)">${t.noPats}</div>`:
+        filtered.map(p=>{
+          const st=getApptStatus(p);
+          let badge='';
+          const cycleTxt=`${t.every} ${p.cycle||1} ${t.month}`;
+          if(st.status==='late')badge=`<span class="appt-badge badge-late">${t.late} ${st.daysLate} ${t.day}</span>`;
+          else if(st.status==='today')badge=`<span class="appt-badge badge-today">${t.todayTab}</span>`;
+          else if(st.status==='upcoming')badge=`<span class="appt-badge badge-soon">${t.upcoming} ${st.daysAhead} ${t.day}</span>`;
+          return`<div class="patient-card">
+            <div class="patient-avatar">${getInitials(p.name)}</div>
+            <div class="patient-info">
+              <div class="patient-header"><div class="patient-name">${escapeHtml(p.name)}${p.nickname?` (${escapeHtml(p.nickname)})`:''}</div><div>${badge}</div></div>
+              <div class="patient-meta">
+                ${p.phone?`<span>📞 ${escapeHtml(p.phone)}</span>`:''}
+                ${p.startDate?`<span>📅 ${t.started} ${formatDate(p.startDate)}</span>`:''}
+                <span>🔄 ${cycleTxt}</span>
+              </div>
+              ${p.notes?`<div style="background:var(--warn-bg);padding:8px;border-radius:8px;font-size:.8rem;color:#92400e;margin-top:8px">📝 ${escapeHtml(p.notes)}</div>`:''}
+              <div class="patient-actions">
+                <button class="btn btn-ghost btn-sm" onclick="openPatientModal(state.patients.find(x=>x.id==='${p.id}'))">${t.edit}</button>
+                <button class="btn btn-danger btn-sm" onclick="customAlert('${t.del}','${t.confDelPat}',()=>{state.patients=state.patients.filter(x=>x.id!=='${p.id}');save();renderPatients();showToast('${t.successDel}','success')})">${t.del}</button>
+              </div>
+            </div>
+          </div>`
+        }).join('')}
+    </div>`;
+  $('#addPatientBtn').addEventListener('click',()=>openPatientModal());
+  $('#searchInput').addEventListener('input',e=>{searchTerm=e.target.value;renderPatients()})
+}
+
+function openPatientModal(patient=null){
+  const t=translations[state.language];
+  const isEdit=!!patient;
+  const p=patient||{name:'',nickname:'',phone:'',startDate:todayISO(),cycle:1,sessionPrice:DEFAULT_SESSION_PRICE,notes:''};
+  $('#modalContent').innerHTML=`
+    <h3>${isEdit?t.editPat:t.newPat}</h3>
+    <div class="form-row cols-2">
+      <div><label>${t.name}</label><input type="text" id="pName" value="${escapeHtml(p.name)}"></div>
+      <div><label>${t.nickname}</label><input type="text" id="pNickname" value="${escapeHtml(p.nickname||'')}"></div>
+    </div>
+    <div class="form-row cols-2">
+      <div><label>${t.phone}</label><input type="tel" id="pPhone" value="${escapeHtml(p.phone||'')}"></div>
+      <div><label>${t.startDate}</label><input type="date" id="pStartDate" value="${p.startDate}"></div>
+    </div>
+    <div class="form-row cols-2">
+      <div><label>${t.cycle}</label><input type="number" id="pCycle" min="1" value="${p.cycle||1}"></div>
+      <div><label>${t.price}</label><input type="number" id="pSessionPrice" min="0" value="${p.sessionPrice||DEFAULT_SESSION_PRICE}"></div>
+    </div>
+    <div><label>${t.notes}</label><textarea id="pNotes" rows="3">${escapeHtml(p.notes||'')}</textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="mCancel">${t.cancel}</button>
+      <button class="btn btn-primary" id="mSave">${t.save}</button>
+    </div>`;
+  $('#modalOverlay').classList.add('show');
+  $('#mCancel').addEventListener('click',closeModal);
+  $('#mSave').addEventListener('click',()=>{
+    const name=$('#pName').value.trim();
+    if(!name){showToast(t.errName,'error');return}
+    const data={name,nickname:$('#pNickname').value.trim(),phone:$('#pPhone').value.trim(),startDate:$('#pStartDate').value,cycle:Math.max(1,Number($('#pCycle').value)||1),sessionPrice:Number($('#pSessionPrice').value)||DEFAULT_SESSION_PRICE,notes:$('#pNotes').value.trim()};
+    if(isEdit){const idx=state.patients.findIndex(x=>x.id===patient.id);if(idx>=0)state.patients[idx]={...state.patients[idx],...data}}
+    else state.patients.push({id:uid(),...data});
+    save();closeModal();renderPatients();showToast(t.successSave,'success')
+  })
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HISTORY
+   ═══════════════════════════════════════════════════════════ */
+function renderHistory(){
+  const t=translations[state.language];
+  const total=state.history.reduce((s,d)=>s+d.payments.reduce((ss,p)=>ss+Number(p.amount||0),0),0);
+  $('#mainView').innerHTML=`
+    <div class="card">
+      <h2>${t.histTitle}</h2>
+      <p class="sub">${t.histSub}</p>
+      <div class="cash-hero" style="margin-bottom:16px">
+        <div class="cash-label">${t.total}</div>
+        <div class="cash-amount"><span class="cur">DT</span>${Number(total).toLocaleString('fr-FR')}</div>
+        <div style="color:rgba(245,240,232,.7);margin-top:10px;font-weight:700;font-size:.85rem">${state.history.length} ${t.daysClosed}</div>
+      </div>
+      ${state.history.length===0?`<div style="text-align:center;padding:30px;color:var(--muted)">${t.noHist}</div>`:
+        state.history.slice().reverse().map(d=>{
+          const t_amount=d.payments.reduce((s,p)=>s+Number(p.amount||0),0);
+          return`<div class="history-day"><div><div style="font-weight:900">${formatDateDetails(d.date)}</div><div style="font-size:.75rem;color:var(--muted)">${d.payments.length} ${t.visits}</div></div><div class="hd-amount">${formatMoney(t_amount)}</div></div>`
+        }).join('')}
+    </div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SETTINGS
+   ═══════════════════════════════════════════════════════════ */
+function renderSettings(){
+  const t=translations[state.language];
+  $('#mainView').innerHTML=`
+    <div class="card">
+      <h2>${t.setTitle}</h2>
+      <div class="settings-section">
+        <h3>🔔 ${t.notifAsk}</h3>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:12px">${t.notifAskDesc}</p>
+        <button class="btn btn-gold btn-block" id="testNotifBtn">${t.notifTest}</button>
+      </div>
+      <div class="settings-section">
+        <h3>${t.clinicInfo}</h3>
+        <div class="form-row"><div><label>${t.docNameLbl}</label><input type="text" id="sDocName" value="${escapeHtml(state.doctorName)}"></div></div>
+        <div class="form-row"><div><label>${t.docTitleLbl}</label><input type="text" id="sDocTitle" value="${escapeHtml(state.doctorTitle)}"></div></div>
+        <button class="btn btn-primary" id="saveDocInfoBtn">${t.saveInfo}</button>
+      </div>
+      <div class="settings-section" style="background:var(--bg);border-radius:12px;padding:16px;margin:16px 0;border:1px dashed var(--gold)">
+        <h3 style="color:var(--gold-dark)">${t.loveMsgTitle}</h3>
+        <p style="font-size:.8rem;color:var(--muted);margin-bottom:12px">${t.loveMsgSub}</p>
+        <button class="btn btn-gold btn-block" id="manageMessagesBtn">${t.manageMsg}</button>
+      </div>
+      <div class="settings-section">
+        <h3>${t.changePwd}</h3>
+        <div class="form-row"><div><label>${t.currPwd}</label><input type="password" id="curPwd"></div></div>
+        <div class="form-row cols-2"><div><label>${t.newPwd}</label><input type="password" id="newPwd"></div><div><label>${t.confirmPwd}</label><input type="password" id="confPwd"></div></div>
+        <button class="btn btn-primary" id="savePwdBtn">${t.saveInfo}</button>
+      </div>
+      <div class="settings-section">
+        <h3>${t.data}</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost" id="exportBtn">${t.export}</button>
+          <label class="btn btn-ghost" style="cursor:pointer">${t.import}<input type="file" id="importInput" accept=".json" style="display:none"></label>
+          <button class="btn btn-danger" id="resetBtn">${t.reset}</button>
+        </div>
+      </div>
+    </div>`;
+  $('#testNotifBtn').addEventListener('click',testNotification);
+  $('#manageMessagesBtn').addEventListener('click',()=>{
+    $('#modalContent').innerHTML=`<div class="alert-box"><h3>${t.msgCodeTitle}</h3><p>${t.enterMsgCode}</p><input type="password" id="msgPwd" style="color:var(--text);border-color:var(--border);background:var(--bg);margin-bottom:16px;text-align:center;letter-spacing:2px;padding:12px;border-radius:12px;width:100%"><div class="btn-group"><button class="btn btn-ghost" id="msgCancel">${t.cancel}</button><button class="btn btn-gold" id="msgConfirm">${t.confDel}</button></div></div>`;
+    $('#modalOverlay').classList.add('show');
+    $('#msgCancel').onclick=closeModal;
+    $('#msgConfirm').onclick=()=>{
+      if($('#msgPwd').value===MSG_PWD)openMessageManager();
+      else{showToast(t.errCode,'error');$('#msgPwd').value=''}
+    }
+  });
+  $('#saveDocInfoBtn').addEventListener('click',()=>{
+    state.doctorName=$('#sDocName').value.trim()||'Aziza Beldi';
+    state.doctorTitle=$('#sDocTitle').value.trim()||'Psychologue Clinicienne';
+    save();showToast(t.successInfo,'success');$('#appTitle').textContent=state.doctorName
+  });
+  $('#savePwdBtn').addEventListener('click',()=>{
+    const cur=$('#curPwd').value,nw=$('#newPwd').value,cf=$('#confPwd').value;
+    if(cur!==state.password){showToast(t.errPwd,'error');return}
+    if(nw.length<6){showToast(t.errPwdLen,'error');return}
+    if(nw!==cf){showToast(t.errPwdMatch,'error');return}
+    state.password=nw;save();showToast(t.successPwd,'success');
+    $('#curPwd').value='';$('#newPwd').value='';$('#confPwd').value=''
+  });
+  $('#exportBtn').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`aziza_backup_${todayISO()}.json`;
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    showToast(t.successExport,'success')
+  });
+  $('#importInput').addEventListener('change',e=>{
+    const file=e.target.files[0];if(!file)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      try{
+        const d=JSON.parse(ev.target.result);
+        if(!d.patients)throw new Error('bad');
+        customAlert(t.import,t.confImport,()=>{state={...state,...d};save();renderSettings();showToast(t.successImport,'success')})
+      }catch(err){showToast(t.errFile,'error')}
+    };
+    r.readAsText(file)
+  });
+  $('#resetBtn').addEventListener('click',()=>{
+    customAlert(t.reset,t.confReset,()=>{state.patients=[];state.history=[];state.todayPayments=[];save();renderSettings();showToast(t.successDel,'success')})
+  })
+}
+
+function openMessageManager(){
+  const t=translations[state.language];
+  $('#modalContent').innerHTML=`
+    <h3>${t.msgMgrTitle}</h3>
+    <div style="margin-bottom:16px">
+      <div class="form-row"><div><label>${t.msgType}</label>
+        <select id="newMsgType"><option value="morning">${t.morningMsgs}</option><option value="reminder">${t.reminderMsgs}</option><option value="both">${t.bothMsgs}</option></select>
+      </div></div>
+      <div class="form-row cols-2">
+        <div><label>${t.emoji}</label><input type="text" id="newMsgEmoji" value="❤️" maxlength="5"></div>
+        <div><label>${t.msgText}</label><input type="text" id="newMsgText" placeholder="${t.msgPlaceholder}"></div>
+      </div>
+      <button class="btn btn-gold btn-block" id="addMsgBtn">${t.addMsg}</button>
+    </div>
+    <div style="max-height:300px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;padding:10px;background:var(--bg)">
+      <h4 style="font-size:.85rem;margin-bottom:8px;color:var(--teal-dark);border-bottom:2px solid var(--teal-soft);padding-bottom:4px">${t.morningMsgs} (${state.morningMessages.length})</h4>
+      ${state.morningMessages.map((m,i)=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid var(--border);font-size:.85rem;align-items:center"><span>${m.emoji} ${m.msg}</span><button onclick="deleteMessage('morning',${i})" style="color:var(--danger);background:none;border:none;font-size:1.2rem;cursor:pointer;padding:0 5px">🗑️</button></div>`).join('')}
+      <h4 style="font-size:.85rem;margin-top:16px;margin-bottom:8px;color:var(--teal-dark);border-bottom:2px solid var(--teal-soft);padding-bottom:4px">${t.reminderMsgs} (${state.reminderMessages.length})</h4>
+      ${state.reminderMessages.map((m,i)=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid var(--border);font-size:.85rem;align-items:center"><span>${m.emoji} ${m.msg}</span><button onclick="deleteMessage('reminder',${i})" style="color:var(--danger);background:none;border:none;font-size:1.2rem;cursor:pointer;padding:0 5px">🗑️</button></div>`).join('')}
+    </div>
+    <div class="modal-actions" style="margin-top:16px"><button class="btn btn-primary btn-block" onclick="closeModal()">${t.close}</button></div>`;
+  $('#addMsgBtn').onclick=()=>{
+    const type=$('#newMsgType').value;
+    const emoji=$('#newMsgEmoji').value.trim()||'❤️';
+    const msg=$('#newMsgText').value.trim();
+    if(!msg){showToast('⚠️','error');return}
+    if(type==='morning'||type==='both')state.morningMessages.push({emoji,msg});
+    if(type==='reminder'||type==='both')state.reminderMessages.push({emoji,msg});
+    save();showToast(t.successAdd,'success');openMessageManager()
+  }
+}
+
+window.deleteMessage=(type,index)=>{
+  const t=translations[state.language];
+  if(type==='morning')state.morningMessages.splice(index,1);
+  else state.reminderMessages.splice(index,1);
+  save();showToast(t.successDel,'success');openMessageManager()
+};
+
+/* ═══════════════════════════════════════════════════════════
+   PWA INSTALL — Fixed
+   ═══════════════════════════════════════════════════════════ */
+function setupPWA(){
+  const installBtn=$('#installBtn');
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
+  const isAndroid=/Android/.test(navigator.userAgent);
+  const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  if(!isStandalone)installBtn.style.display='inline-flex';
+  // Manifest via data URI
+  const iconSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="100" fill="#060910"/><circle cx="256" cy="256" r="200" fill="none" stroke="#C5A059" stroke-width="8"/><text x="256" y="310" text-anchor="middle" font-family="Georgia,serif" font-size="200" font-style="italic" font-weight="700" fill="#C5A059">AB</text></svg>`;
+  const iconUrl='data:image/svg+xml;utf8,'+encodeURIComponent(iconSvg);
+  const manifest={name:'Aziza Beldi',short_name:'Aziza Beldi',start_url:'./',display:'standalone',background_color:'#060910',theme_color:'#060910',lang:'ar',dir:'rtl',orientation:'portrait',icons:[{src:iconUrl,sizes:'192x192',type:'image/svg+xml',purpose:'any'},{src:iconUrl,sizes:'512x512',type:'image/svg+xml',purpose:'any'},{src:iconUrl,sizes:'512x512',type:'image/svg+xml',purpose:'maskable'}]};
+  const link=document.createElement('link');
+  link.rel='manifest';
+  link.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(manifest));
+  document.head.appendChild(link);
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e});
+  window.addEventListener('appinstalled',()=>{installBtn.style.display='none';deferredInstallPrompt=null});
+  installBtn.addEventListener('click',()=>{
+    if(deferredInstallPrompt){
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(c=>{
+        if(c.outcome==='accepted')showToast(state.language==='ar'?'✅ تم التثبيت':'✅ Installée','success');
+        deferredInstallPrompt=null
+      })
+    }else showInstallInstructions({isIOS,isAndroid})
+  })
+}
+
+function showInstallInstructions({isIOS,isAndroid}){
+  const lang=state.language;
+  const ok=lang==='ar'?'حسناً':lang==='en'?'Got it':'Compris';
+  let title,body;
+  if(isIOS){
+    title=lang==='ar'?'📲 التثبيت على iPhone / iPad':lang==='en'?'📲 Install on iOS':'📲 Installer sur iOS';
+    body=lang==='ar'?`1. اضغط على زر المشاركة <strong>⬆️</strong> في أسفل Safari<br>2. اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong><br>3. اضغط <strong>«إضافة»</strong><br><br>💡 <em>ملاحظة: باش تخدم الإشعارات، لازم تثبّتي التطبيق وتفتحي من الأيقونة</em>`:`1. Appuyez sur <strong>Partager ⬆️</strong><br>2. <strong>« Sur l'écran d'accueil »</strong><br>3. <strong>« Ajouter »</strong><br><br>💡 <em>Pour les notifications, installez et ouvrez depuis l'icône</em>`
+  }else if(isAndroid){
+    title=lang==='ar'?'📲 التثبيت على Android':lang==='en'?'📲 Install on Android':'📲 Installer sur Android';
+    body=lang==='ar'?`1. اضغط على القائمة <strong>⋮</strong> في Chrome<br>2. اختر <strong>«تثبيت التطبيق»</strong><br><br>💡 <em>للتثبيت الكامل، افتح عبر HTTPS (مثل GitHub Pages)</em>`:`1. <strong>⋮</strong> dans Chrome<br>2. <strong>« Installer l'application »</strong><br><br>💡 <em>Pour installation complète, ouvrez via HTTPS</em>`
+  }else{
+    title=lang==='ar'?'📲 التثبيت على الحاسوب':lang==='en'?'📲 Install on Desktop':'📲 Installer sur Desktop';
+    body=lang==='ar'?`1. افتح في <strong>Chrome</strong> أو <strong>Edge</strong><br>2. اضغط <strong>⊕</strong> في شريط العنوان<br>3. اختر <strong>«تثبيت Aziza Beldi»</strong>`:`1. Ouvrez dans <strong>Chrome</strong> ou <strong>Edge</strong><br>2. Cliquez <strong>⊕</strong><br>3. <strong>« Installer Aziza Beldi »</strong>`
+  }
+  $('#modalContent').innerHTML=`<div style="text-align:center"><h3 style="margin-bottom:16px">${title}</h3><p style="text-align:${lang==='ar'?'right':'left'};line-height:2;color:var(--text-light);font-weight:700;background:var(--bg);padding:16px;border-radius:12px">${body}</p></div><div class="modal-actions" style="justify-content:center;margin-top:20px"><button class="btn btn-primary" onclick="closeModal()">${ok}</button></div>`;
+  $('#modalOverlay').classList.add('show')
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INIT
+   ═══════════════════════════════════════════════════════════ */
+(function init(){
+  load();injectLogos();setupPWA();
+  let session=null;
+  try{session=sessionStorage.getItem(SESSION_KEY)}catch(e){}
+  if(session==='1')showApp();else showLogin()
+})();
+</script>
+<script type="text/template" id="logoTemplate">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="goldGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E8D399"/><stop offset="50%" stop-color="#C5A059"/><stop offset="100%" stop-color="#967A41"/></linearGradient></defs>
+  <circle cx="50" cy="50" r="46" fill="none" stroke="url(#goldGrad2)" stroke-width="0.8" opacity="0.6"/>
+  <circle cx="50" cy="50" r="42" fill="none" stroke="url(#goldGrad2)" stroke-width="0.3" opacity="0.4"/>
+  <text x="50" y="63" text-anchor="middle" font-family="'Playfair Display', serif" font-weight="600" font-size="34" fill="url(#goldGrad2)">AB</text>
+</svg>
+</script>
+</body>
+</html>
