@@ -1,12 +1,15 @@
+Hani 3titek el index.html l-kemel wa7dou mreguel w fih koul chay (m3a manifest w service worker mte3ou), w t7otou f dossier mta3ek:
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#060910">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Aziza Beldi">
+<link id="pwaManifestLink" rel="manifest" href="./manifest.json">
 <title>Aziza Beldi 💕</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -85,18 +88,18 @@ input,select,textarea,button{font-family:inherit}button{cursor:pointer}
 @media (prefers-reduced-motion: reduce){.login-screen *{animation:none!important;transition:none!important}.login-stage,.login-float{transform:none!important}}
 
 .app{width:100%;max-width:1100px;margin:0 auto;padding:0 14px 104px;display:none;overflow-x:clip;position:relative}
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;margin-bottom:8px;background:rgba(244,246,249,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);width:100%}
-.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;margin-bottom:8px;background:rgba(244,246,249,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);width:100%}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
 .brand-text{min-width:0}
 .brand-text h1,.brand-text p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.logo-sm{width:40px;height:40px;min-width:40px;min-height:40px;flex-shrink:0;filter:drop-shadow(0 2px 8px rgba(197,160,89,.2));overflow:hidden;display:grid;place-items:center;border-radius:50%}
+.logo-sm{width:38px;height:38px;min-width:38px;min-height:38px;flex-shrink:0;filter:drop-shadow(0 2px 8px rgba(197,160,89,.2));overflow:hidden;display:grid;place-items:center;border-radius:50%}
 .logo-sm svg{width:100%;height:100%;display:block;overflow:hidden}
-.brand-text h1{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;color:var(--text)}
-.brand-text p{font-size:.65rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:1px}
-.top-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
-.icon-btn{width:38px;height:38px;min-width:38px;min-height:38px;flex-shrink:0;border-radius:50%;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;color:var(--text-light);transition:all .2s;box-shadow:var(--shadow-sm);font-size:.95rem;line-height:1;padding:0}
-.icon-btn svg{width:17px;height:17px;flex-shrink:0;display:block}
-.install-btn{background:linear-gradient(135deg,var(--gold-light),var(--gold))!important;color:var(--navy)!important;border:none!important;font-weight:900!important;padding:0 12px!important;border-radius:20px!important;width:auto!important;min-width:auto!important;height:38px;display:inline-flex!important;align-items:center;gap:5px;font-size:.78rem;white-space:nowrap;flex-shrink:0;animation:installPulse 3s infinite}
+.brand-text h1{font-family:'Playfair Display',serif;font-weight:700;font-size:.98rem;color:var(--text)}
+.brand-text p{font-size:.6rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.top-actions{display:flex;gap:5px;align-items:center;flex-shrink:0}
+.icon-btn{width:36px;height:36px;min-width:36px;min-height:36px;flex-shrink:0;border-radius:50%;border:1px solid var(--border);background:var(--card);display:grid;place-items:center;color:var(--text-light);transition:all .2s;box-shadow:var(--shadow-sm);font-size:.9rem;line-height:1;padding:0}
+.icon-btn svg{width:16px;height:16px;flex-shrink:0;display:block}
+.install-btn{background:linear-gradient(135deg,var(--gold-light),var(--gold))!important;color:var(--navy)!important;border:none!important;font-weight:900!important;padding:0 10px!important;border-radius:20px!important;width:auto!important;min-width:auto!important;height:36px;display:inline-flex!important;align-items:center;gap:4px;font-size:.74rem;white-space:nowrap;flex-shrink:0;animation:installPulse 3s infinite}
 @keyframes installPulse{0%,100%{box-shadow:0 4px 12px rgba(197,160,89,.3)}50%{box-shadow:0 4px 20px rgba(197,160,89,.6)}}
 
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;width:100%;max-width:100vw;z-index:60;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(15,23,42,.08)}
@@ -116,13 +119,25 @@ input,select,textarea,button{font-family:inherit}button{cursor:pointer}
 label{display:block;font-weight:800;font-size:.72rem;color:var(--muted);margin-bottom:6px}
 input,select,textarea{width:100%;padding:13px 15px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.94rem;font-weight:700}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:var(--card);box-shadow:0 0 0 3px var(--teal-soft)}
-.btn{padding:13px 22px;border-radius:var(--radius-sm);border:none;font-size:.9rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .15s}
+.toolbar-row{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.search-box{position:relative;flex:1;min-width:200px;display:flex;align-items:center}
+.search-box input{padding-left:40px;padding-right:40px;margin-bottom:0}
+.search-clear{position:absolute;left:10px;background:var(--border);color:var(--text-light);border:none;width:24px;height:24px;border-radius:50%;font-size:.75rem;font-weight:900;display:grid;place-items:center}
+[dir="ltr"] .search-clear{left:auto;right:10px}
+.sort-select{width:auto;min-width:140px;padding:11px 12px;font-size:.82rem}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.stat-box{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.stat-box .sb-lbl{font-size:.72rem;color:var(--muted);font-weight:800}
+.stat-box .sb-val{font-size:1.15rem;color:var(--text);font-weight:900;margin-top:2px}
+.backup-reminder{background:var(--warn-bg);border:1px solid var(--warn);color:#92400e;padding:12px 14px;border-radius:14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;font-weight:800}
+.btn{padding:13px 22px;border-radius:var(--radius-sm);border:none;font-size:.9rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .15s;text-decoration:none}
 .btn:active{transform:scale(.97)}
 .btn-primary{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.25)}
 .btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--navy);box-shadow:0 4px 12px rgba(197,160,89,.3)}
+.btn-whatsapp{background:#16a34a;color:#fff;box-shadow:0 4px 12px rgba(22,163,74,.25)}
 .btn-ghost{background:transparent;color:var(--text-light);border:1px solid var(--border)}
 .btn-danger{background:var(--danger);color:#fff}
-.btn-sm{padding:8px 14px;font-size:.78rem;border-radius:10px}
+.btn-sm{padding:8px 12px;font-size:.78rem;border-radius:10px}
 .btn-block{width:100%}
 .cash-hero{background:linear-gradient(135deg,#0a1929 0%,#1a3a52 55%,#0d2838 100%);border-radius:var(--radius);padding:26px 22px;color:#f5f0e8;margin-bottom:16px;box-shadow:0 20px 40px -12px rgba(10,25,41,.5)}
 .cash-label{font-size:.78rem;font-weight:900;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
@@ -130,37 +145,50 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);ba
 .cash-amount .cur{font-size:1.25rem;color:var(--gold-light);margin-right:8px}
 .day-card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-md);border:2px solid var(--warn);margin-bottom:16px}
 .day-card.closed{border-color:var(--success);background:var(--success-bg)}
-.day-amount{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.day-summary-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.day-amount{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--text)}
 .day-amount .cur{font-size:1rem;color:var(--muted);margin-right:4px}
+.clients-pill{display:inline-flex;align-items:center;gap:6px;background:var(--teal-soft);color:var(--teal-dark);padding:6px 12px;border-radius:20px;font-size:.82rem;font-weight:900}
 .btn-close-day{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-weight:900;padding:14px;font-size:.92rem;width:100%;margin-top:10px;border:none;border-radius:12px}
 .pay-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.pay-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);border-radius:12px;border-left:4px solid var(--success);font-size:.86rem}
+.pay-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:var(--bg);border-radius:12px;border-left:4px solid var(--success);font-size:.86rem}
 [dir="rtl"] .pay-item{border-left:none;border-right:4px solid var(--success)}
+.pay-item .pi-right{display:flex;align-items:center;gap:6px}
 .pay-item .pi-name{font-weight:900}.pay-item .pi-amount{font-weight:900;color:var(--success)}
+.pay-act-btn{background:none;border:none;color:var(--text-light);font-size:.85rem;font-weight:900;padding:4px 6px;border-radius:8px}
+.pay-act-btn:hover{background:var(--border)}
+.pay-del-btn{background:none;border:none;color:var(--danger);font-size:.85rem;font-weight:900;padding:4px 6px;border-radius:8px}
+.pay-del-btn:hover{background:var(--danger-bg)}
 .patient-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px;display:flex;gap:14px;box-shadow:var(--shadow-sm);transition:all .2s}
 .patient-card:hover{border-color:var(--teal);transform:translateY(-1px)}
 .patient-avatar{width:48px;height:48px;min-width:48px;min-height:48px;border-radius:50%;background:linear-gradient(135deg,var(--teal-soft),#a7f3d0);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;flex-shrink:0}
 .patient-info{flex:1;min-width:0}
 .patient-header{display:flex;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap}
 .patient-name{font-weight:900;font-size:1.05rem}
-.patient-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:8px}
+.patient-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:6px}
+.patient-stats{font-size:.78rem;color:var(--teal-dark);font-weight:800;margin-bottom:8px}
 .patient-actions{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);flex-wrap:wrap}
 .appt-badge{font-size:.7rem;font-weight:900;padding:5px 11px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
 .badge-late{background:var(--danger);color:#fff}.badge-today{background:var(--warn);color:#fff}.badge-soon{background:var(--teal-soft);color:var(--teal-dark)}
-.appt-tabs{display:flex;gap:6px;margin-bottom:16px;background:var(--bg);padding:5px;border-radius:14px}
-.appt-tab{flex:1;padding:10px 6px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-weight:900;font-size:.8rem;transition:all .2s}
+.appt-tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--bg);padding:5px;border-radius:14px}
+.appt-tab{flex:1;padding:10px 6px;border-radius:10px;border:none;background:transparent;color:var(--muted);font-weight:900;font-size:.78rem;transition:all .2s}
 .appt-tab.active{background:var(--card);color:var(--text);box-shadow:var(--shadow-sm)}
-.appt-item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border-radius:14px;border:1px solid var(--border);margin-bottom:8px}
+.appt-item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border-radius:14px;border:1px solid var(--border);margin-bottom:8px;flex-wrap:wrap}
 .appt-item.late{border-right:4px solid var(--danger);background:linear-gradient(-90deg,var(--danger-bg),var(--card) 30%)}
 .appt-item.today{border-right:4px solid var(--warn);background:linear-gradient(-90deg,var(--warn-bg),var(--card) 30%)}
 .appt-item.custom{border-right:4px solid var(--gold);background:linear-gradient(-90deg,#fffbeb,var(--card) 30%)}
-.history-day{display:flex;justify-content:space-between;padding:14px 18px;background:var(--card);border-radius:12px;margin-bottom:10px;border:1px solid var(--border)}
+.history-day{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;background:var(--card);border-radius:12px;margin-bottom:10px;border:1px solid var(--border);flex-wrap:wrap;cursor:pointer;transition:all .15s}
+.history-day:hover{border-color:var(--teal);background:var(--bg)}
+.history-day .hd-meta{font-size:.78rem;color:var(--muted);font-weight:800}
 .history-day .hd-amount{font-weight:900;color:var(--success);font-size:1.1rem}
+.wa-template-btn{display:block;width:100%;text-align:right;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);margin-bottom:8px;font-size:.84rem;font-weight:800;color:var(--text)}
+[dir="ltr"] .wa-template-btn{text-align:left}
+.wa-template-btn:hover{border-color:#16a34a;background:#f0fdf4}
 .modal-overlay{position:fixed;inset:0;background:rgba(10,25,41,.7);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:200}
 .modal-overlay.show{display:flex}
 .modal{background:var(--card);border-radius:var(--radius);padding:24px;width:100%;max-width:520px;box-shadow:var(--shadow-xl);max-height:90vh;overflow-y:auto}
 .modal h3{font-size:1.25rem;margin-bottom:16px;font-weight:900}
-.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
 .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:14px;font-size:.86rem;font-weight:800;box-shadow:var(--shadow-xl);z-index:300;opacity:0;transition:all .3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 .toast.toast-success{background:var(--success)}.toast.toast-error{background:var(--danger)}.toast.toast-warn{background:var(--warn)}
@@ -179,6 +207,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);ba
 .settings-section h3{font-size:1rem;font-weight:900;margin-bottom:12px}
 .btn-group{display:flex;gap:10px;justify-content:center}
 .btn-group .btn{flex:1}
+.custom-msg-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--bg);border-radius:10px;margin-top:8px;font-size:.82rem;font-weight:700}
+@media print{
+  .topbar,.bottom-nav,.toast,.love-banner,.modal-overlay,.btn,.search-box,.appt-tabs{display:none!important}
+  .app{display:block!important;padding:0!important;max-width:100%!important}
+  .card,.cash-hero,.day-card{box-shadow:none!important;border:1px solid #cbd5e1!important}
+}
 </style>
 </head>
 <body>
@@ -247,7 +281,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);ba
       <div class="brand-text"><h1 id="appTitle">Aziza Beldi</h1><p id="appTagline">Psychologue Clinicienne</p></div>
     </div>
     <div class="top-actions">
-      <button type="button" class="icon-btn install-btn" id="installBtn" style="display:none">
+      <button type="button" class="icon-btn install-btn" id="installBtn" onclick="handleInstallClick()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="lblInstall">تثبيت</span>
       </button>
@@ -282,9 +316,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);ba
 
 <script>
 'use strict';
-const STORAGE_KEY='aziza_beldi_v23';
-const SESSION_KEY='aziza_session_v23';
+const STORAGE_KEY='aziza_beldi_v26';
+const SESSION_KEY='aziza_session_v26';
 const MORNING_SHOWN_KEY='aziza_morning_shown_date';
+const LAST_EXPORT_KEY='aziza_last_export_ts';
 const DEFAULT_PWD='160127';
 const MSG_PWD='manoura154';
 const DEFAULT_SESSION_PRICE=80;
@@ -293,36 +328,20 @@ const NOTIF_RANDOM_INTERVAL = 2*60*60*1000;
 let currentLang = 'ar';
 let selectedView = 'cash';
 let editingPatientId = null;
-let apptTab = 'today';
+let apptTab = 'upcoming';
+let apptSearchQuery = '';
+let patientSearchQuery = '';
+let patientSortBy = 'name';
 let deferredPrompt = null;
 let randomNotifTimer = null;
 let scheduledTimers = [];
+let loveBannerTimeout = null;
 
 const SCHEDULED_MESSAGES = [
-  {
-    hour: 9, minute: 0,
-    emoji: "☕",
-    msg: "صباح الخير يا روحي ❤️ راجلك ساحا قهوتك يا عمري، ربي يهنيك وينور نهارك، نتفكرك مع كل رشفة، نتي كلشي في حياتي ☕💕",
-    title: "صباح الخير يا عزيزة ☕"
-  },
-  {
-    hour: 12, minute: 0,
-    emoji: "🍽️",
-    msg: "ساحا فطورك يا عسل 🍽️ راجلك راهو معاك، ربي يهنييك يا حبيبة قلبي، ما تنساش تاكل مليح، نتي دنيتي كاملة 💕",
-    title: "ساحا فطورك يا عزيزة 🍽️"
-  },
-  {
-    hour: 17, minute: 5,
-    emoji: "💕",
-    msg: "رد بالك على روحك يا قلبي ونتي مروحة 🌸 راجلك ديما معاك، نتفكرك في كل لحظة، ما تنساش ترتاحي شوية، نتي عمري كامل 💕",
-    title: "رد بالك على روحك يا قلبي 💕"
-  },
-  {
-    hour: 19, minute: 0,
-    emoji: "🌙",
-    msg: "وينك يا روحي توحشتك برشا 🌙 راجلك ما يستناش غيرك، نهار كامل نتذكرك، حبيبة قلبي نتمناك ليلة زينة، نتي أحلى حاجة في دنياي 💕",
-    title: "وينك يا روحي 🌙"
-  }
+  { hour: 9, minute: 0, emoji: "☕", msg: "صباح الخير يا روحي ❤️ راجلك ساحا قهوتك يا عمري، ربي يهنيك وينور نهارك، نتفكرك مع كل رشفة، نتي كلشي في حياتي ☕💕", title: "صباح الخير يا عزيزة ☕" },
+  { hour: 12, minute: 0, emoji: "🍽️", msg: "ساحا فطورك يا عسل 🍽️ راجلك راهو معاك، ربي يهنييك يا حبيبة قلبي، ما تنساش تاكل مليح، نتي دنيتي كاملة 💕", title: "ساحا فطورك يا عزيزة 🍽️" },
+  { hour: 17, minute: 5, emoji: "💕", msg: "رد بالك على روحك يا قلبي ونتي مروحة 🌸 راجلك ديما معاك، نتفكرك في كل لحظة، ما تنساش ترتاحي شوية، نتي عمري كامل 💕", title: "رد بالك على روحك يا قلبي 💕" },
+  { hour: 19, minute: 0, emoji: "🌙", msg: "وينك يا روحي توحشتك برشا 🌙 راجلك ما يستناش غيرك، نهار كامل نتذكرك، حبيبة قلبي نتمناك ليلة زينة، نتي أحلى حاجة في دنياي 💕", title: "وينك يا روحي 🌙" }
 ];
 
 const REMEMBER_OPEN_MESSAGES = [
@@ -340,19 +359,19 @@ const REMEMBER_OPEN_MESSAGES = [
 ];
 
 const MORNING_MESSAGES = [
-{emoji:"🌅",msg:"صباح الخير يا روحي، راجلك يحبك برشا"},
-{emoji:"☕",msg:"صباح النور يا قلبي، راجلك يعشقك"},
-{emoji:"🌹",msg:"صباح الورد يا عمري، راجلك متاعك برك"},
-{emoji:"🍯",msg:"صباح العسل يا عسلي، راجلك يذوب فيك"},
-{emoji:"🌸",msg:"صباح الفل يا حبيبتي، راجلك يفتخر بيك"},
-{emoji:"🤍",msg:"صباح الياسمين يا غالية، راجلك يموت عليك"},
-{emoji:"💖",msg:"صباح الحب يا حياتي، راجلك ما يستغنى عليك"},
-{emoji:"✨",msg:"صباح الخير يا بنوتي، راجلك يشوفك أحلى وحدة"},
-{emoji:"🌅",msg:"صباح الباهي يا نور عيني، نهارك زين كيف قلبك يا عزيزة 💕"},
-{emoji:"☕",msg:"صباح القهوة والراحة يا روحي، راجلك يبدأ نهارو باسمك ☕✨"},
-{emoji:"🌤️",msg:"صباح النور يا فرحة عمري، ربي يفتحلك بيبان الخير الكل 🌸"},
-{emoji:"🍯",msg:"صباح العسل يا أحلى بداية، نتي أحلى حاجة تصبح عليّا كل يوم 🍯💖"},
-{emoji:"🕊️",msg:"صباح الطمأنينة يا قلبي، ربي يحفظك ويهنيك في كل خطوة 🤍"}
+  {emoji:"🌅",msg:"صباح الخير يا روحي، راجلك يحبك برشا"},
+  {emoji:"☕",msg:"صباح النور يا قلبي، راجلك يعشقك"},
+  {emoji:"🌹",msg:"صباح الورد يا عمري، راجلك متاعك برك"},
+  {emoji:"🍯",msg:"صباح العسل يا عسلي، راجلك يذوب فيك"},
+  {emoji:"🌸",msg:"صباح الفل يا حبيبتي، راجلك يفتخر بيك"},
+  {emoji:"🤍",msg:"صباح الياسمين يا غالية، راجلك يموت عليك"},
+  {emoji:"💖",msg:"صباح الحب يا حياتي، راجلك ما يستغنى عليك"},
+  {emoji:"✨",msg:"صباح الخير يا بنوتي، راجلك يشوفك أحلى وحدة"},
+  {emoji:"🌅",msg:"صباح الباهي يا نور عيني، نهارك زين كيف قلبك يا عزيزة 💕"},
+  {emoji:"☕",msg:"صباح القهوة والراحة يا روحي، راجلك يبدأ نهارو باسمك ☕✨"},
+  {emoji:"🌤️",msg:"صباح النور يا فرحة عمري، ربي يفتحلك بيبان الخير الكل 🌸"},
+  {emoji:"🍯",msg:"صباح العسل يا أحلى بداية، نتي أحلى حاجة تصبح عليّا كل يوم 🍯💖"},
+  {emoji:"🕊️",msg:"صباح الطمأنينة يا قلبي، ربي يحفظك ويهنيك في كل خطوة 🤍"}
 ];
 
 const ROMANTIC_MESSAGES = [
@@ -371,15 +390,104 @@ const ROMANTIC_MESSAGES = [
 ];
 
 const translations = {
-  ar: {loginTitle:"عزيزة بلدي",loginSubtitle:"أخصائية نفسية",lblPwd:"رمز الدخول",btnLogin:"دخول",loginError:"رمز الدخول غير صحيح",navCash:"الصندوق",navAppt:"المواعيد",navCalc:"الحاسبة",navPatients:"المرضى",navHistory:"السجل",navSettings:"الإعدادات",lblInstall:"تثبيت",cashTotal:"الفلوس اللي عندي",cashTotalDesc:"مجموع كل المدفوعات",today:"نهار اليوم",closed:"متفصّل",closeDay:"🔒 تفصيل النهار",closedMsg:"✅ النهار متفصّل — غدوة نهار جديد",addPay:"💵 سجّل زيارة / دفعة",patient:"المريض",time:"الوقت",amount:"المبلغ (د.ت)",save:"💾 سجّل",todayPays:"📜 دفعات اليوم",noPays:"ما زال بلا دفعات اليوم",apptTitle:"📅 المواعيد",apptSub:"تأكد من مواعيد مرضاك بدقة",late:"🔴 متأخر",todayTab:"🟡 اليوم",upcoming:"⏳ قادم",apptEmpty:"ما فماش مواعيد في هذه القائمة",day:"يوم",calcTitle:"🧮 حاسبة التواريخ",calcSub:"احسب تاريخ المتابعة القادم بالضبط",startDate:"تاريخ البداية",duration:"المدة",month:"شهر",optTime:"الوقت (اختياري)",calcBtn:"احسب التاريخ",nextAppt:"الموعد القادم سيكون :",atTime:"على الساعة",patTitle:"👥 المرضى",patSub:"مريض مسجّل",addPat:"➕ مريض جديد",noPats:"ما فماش مرضى",edit:"✏️ تعديل",del:"🗑️ حذف",newPat:"➕ مريض جديد",editPat:"✏️ تعديل المريض",name:"الاسم *",nickname:"اللقب",phone:"الهاتف",cycle:"الدورة (شهور)",price:"سعر الجلسة (د.ت)",notes:"ملاحظات",cancel:"إلغاء",histTitle:"📜 السجل",histSub:"الأيام المتفصّلة",total:"💰 المجموع الكلي",daysClosed:"يوم متفصّل",noHist:"ما فماش أيام متفصّلة",setTitle:"⚙️ الإعدادات",clinicInfo:"🏥 معلومات العيادة",docNameLbl:"اسم الطبيبة / العيادة",docTitleLbl:"التخصص / اللقب",saveInfo:"💾 حفظ المعلومات",loveMsgTitle:"💌 رسائل الحب (محمية بكود خاص)",loveMsgSub:"إدارة الرسائل التي تظهر عند فتح التطبيق.",manageMsg:"🔐 إدارة الرسائل",changePwd:"🔐 تغيير كلمة المرور",currPwd:"الحالية",newPwd:"الجديدة",confirmPwd:"تأكيد",data:"💾 البيانات",export:"📥 تصدير",import:"📂 استيراد",reset:"🗑️ حذف الكل",msgMgrTitle:"💌 إدارة رسائل الحب",msgType:"نوع الرسالة",morningMsgs:"رسائل الصباح",reminderMsgs:"رسائل التذكير",emoji:"الإيموجي",msgText:"الرسالة",msgPlaceholder:"اكتب رسالتك هنا...",addMsg:"➕ إضافة رسالة",close:"تم (إغلاق)",enterMsgCode:"أدخل الكود الخاص بالرسائل باش تنجم تزيد ولا تفصّل",msgCodeTitle:"🔐 كود رسائل الحب",errCode:"⚠️ الكود غلط",errName:"⚠️ الاسم مطلوب",successSave:"✅ تم الحفظ",successDel:"🗑️ تم الحذف",successAdd:"✅ تم إضافة الرسالة",successDay:"✅ تم تفصيل النهار",successPay:"✅ تم تسجيل الدفعة",successInfo:"✅ تم التحديث",successPwd:"✅ تم التغيير",errPwd:"⚠️ كلمة المرور غلط",errPwdMatch:"⚠️ ما تتطابقوش",errPwdLen:"⚠️ 6 أحرف على الأقل",successExport:"✅ تم التصدير",successImport:"✅ تم الاستيراد",errFile:"⚠️ ملف غلط",confDelPat:"هل أنت متأكد من حذف هذا المريض؟",confCloseDay:"هل تريد تفصيل النهار؟ راح يتسجّل في السجل.",confReset:"هل أنت متأكد من حذف كل شيء؟ لا يمكن الرجوع!",confImport:"هل تريد استبدال كل البيانات؟",logoutMsg:"هل تريد الخروج؟",customAppt:"📌 موعد خاص",addCustomAppt:"➕ حجز موعد سريع",customApptDate:"تاريخ الموعد",customApptTime:"الوقت",clearCustomAppt:"❌ إلغاء الموعد الخاص",needDate:"⚠️ حدد التاريخ",successAppt:"✅ تم حفظ الموعد"},
-  fr: {loginTitle:"Aziza Beldi",loginSubtitle:"Psychologue Clinicienne",lblPwd:"Code d'accès",btnLogin:"Connexion",loginError:"Code incorrect",navCash:"Caisse",navAppt:"Rendez-vous",navCalc:"Calculatrice",navPatients:"Patients",navHistory:"Historique",navSettings:"Paramètres",lblInstall:"Installer",cashTotal:"Ma Caisse",cashTotalDesc:"Total des paiements",today:"Aujourd'hui",closed:"Clôturé",closeDay:"🔒 Clôturer",closedMsg:"✅ Journée clôturée",addPay:"💵 Enregistrer visite",patient:"Patient",time:"Heure",amount:"Montant (DT)",save:"💾 Enregistrer",todayPays:"📜 Paiements d'aujourd'hui",noPays:"Aucun paiement",apptTitle:"📅 Rendez-vous",apptSub:"Vérifiez les rendez-vous",late:"🔴 En retard",todayTab:"🟡 Aujourd'hui",upcoming:"⏳ À venir",apptEmpty:"Aucun rendez-vous",day:"jour(s)",calcTitle:"🧮 Calculatrice",calcSub:"Calculez la prochaine date",startDate:"Date de début",duration:"Durée",month:"mois",optTime:"Heure (optionnel)",calcBtn:"Calculer",nextAppt:"Prochain rendez-vous :",atTime:"à",patTitle:"👥 Patients",patSub:"patient(s)",addPat:"➕ Nouveau patient",noPats:"Aucun patient",edit:"✏️ Modifier",del:"🗑️ Supprimer",newPat:"➕ Nouveau patient",editPat:"✏️ Modifier",name:"Nom *",nickname:"Surnom",phone:"Téléphone",cycle:"Cycle (mois)",price:"Prix séance (DT)",notes:"Notes",cancel:"Annuler",histTitle:"📜 Historique",histSub:"Journées clôturées",total:"💰 Total Général",daysClosed:"jour(s) clôturé(s)",noHist:"Aucun historique",setTitle:"⚙️ Paramètres",clinicInfo:"🏥 Cabinet",docNameLbl:"Nom du cabinet",docTitleLbl:"Spécialité",saveInfo:"💾 Sauvegarder",loveMsgTitle:"💌 Messages d'amour",loveMsgSub:"Gérer les messages.",manageMsg:"🔐 Gérer",changePwd:"🔐 Changer mot de passe",currPwd:"Actuel",newPwd:"Nouveau",confirmPwd:"Confirmer",data:"💾 Données",export:"📥 Exporter",import:"📂 Importer",reset:"🗑️ Tout effacer",msgMgrTitle:"💌 Gestion messages",msgType:"Type",morningMsgs:"Messages matin",reminderMsgs:"Messages rappel",emoji:"Emoji",msgText:"Message",msgPlaceholder:"Écrivez...",addMsg:"➕ Ajouter",close:"Terminé",enterMsgCode:"Entrez le code",msgCodeTitle:"🔐 Code",errCode:"⚠️ Code incorrect",errName:"⚠️ Nom requis",successSave:"✅ Enregistré",successDel:"🗑️ Supprimé",successAdd:"✅ Ajouté",successDay:"✅ Clôturée",successPay:"✅ Paiement",successInfo:"✅ OK",successPwd:"✅ OK",errPwd:"⚠️ Mot de passe",errPwdMatch:"⚠️ Mismatch",errPwdLen:"⚠️ 6 caractères",successExport:"✅ Exporté",successImport:"✅ Importé",errFile:"⚠️ Fichier invalide",confDelPat:"Supprimer ce patient ?",confCloseDay:"Clôturer la journée ?",confReset:"Tout effacer ?",confImport:"Remplacer tout ?",logoutMsg:"Quitter ?",customAppt:"📌 RDV Spécial",addCustomAppt:"➕ Ajouter RDV Spécial",customApptDate:"Date du RDV",customApptTime:"Heure",clearCustomAppt:"❌ Annuler RDV spécial",needDate:"⚠️ Date requise",successAppt:"✅ RDV enregistré"},
-  en: {loginTitle:"Aziza Beldi",loginSubtitle:"Clinical Psychologist",lblPwd:"Access Code",btnLogin:"Login",loginError:"Incorrect code",navCash:"Cash",navAppt:"Appointments",navCalc:"Calculator",navPatients:"Patients",navHistory:"History",navSettings:"Settings",lblInstall:"Install",cashTotal:"My Cash",cashTotalDesc:"Total payments",today:"Today",closed:"Closed",closeDay:"🔒 Close Day",closedMsg:"✅ Day closed",addPay:"💵 Add visit",patient:"Patient",time:"Time",amount:"Amount (DT)",save:"💾 Save",todayPays:"📜 Today's payments",noPays:"No payments",apptTitle:"📅 Appointments",apptSub:"Check appointments",late:"🔴 Late",todayTab:"🟡 Today",upcoming:"⏳ Upcoming",apptEmpty:"No appointments",day:"day(s)",calcTitle:"🧮 Calculator",calcSub:"Calculate next date",startDate:"Start Date",duration:"Duration",month:"month",optTime:"Time (optional)",calcBtn:"Calculate",nextAppt:"Next appointment:",atTime:"at",patTitle:"👥 Patients",patSub:"patient(s)",addPat:"➕ New Patient",noPats:"No patients",edit:"✏️ Edit",del:"🗑️ Delete",newPat:"➕ New Patient",editPat:"✏️ Edit",name:"Name *",nickname:"Nickname",phone:"Phone",cycle:"Cycle (months)",price:"Price (DT)",notes:"Notes",cancel:"Cancel",histTitle:"📜 History",histSub:"Closed days",total:"💰 Grand Total",daysClosed:"closed day(s)",noHist:"No history",setTitle:"⚙️ Settings",clinicInfo:"🏥 Clinic",docNameLbl:"Clinic name",docTitleLbl:"Specialty",saveInfo:"💾 Save",loveMsgTitle:"💌 Love messages",loveMsgSub:"Manage messages.",manageMsg:"🔐 Manage",changePwd:"🔐 Change password",currPwd:"Current",newPwd:"New",confirmPwd:"Confirm",data:"💾 Data",export:"📥 Export",import:"📂 Import",reset:"🗑️ Reset",msgMgrTitle:"💌 Message Manager",msgType:"Type",morningMsgs:"Morning",reminderMsgs:"Reminder",emoji:"Emoji",msgText:"Message",msgPlaceholder:"Type...",addMsg:"➕ Add",close:"Done",enterMsgCode:"Enter code",msgCodeTitle:"🔐 Code",errCode:"⚠️ Wrong",errName:"⚠️ Name required",successSave:"✅ Saved",successDel:"🗑️ Deleted",successAdd:"✅ Added",successDay:"✅ Closed",successPay:"✅ Payment",successInfo:"✅ OK",successPwd:"✅ OK",errPwd:"⚠️ Wrong password",errPwdMatch:"⚠️ Mismatch",errPwdLen:"⚠️ 6 chars",successExport:"✅ Exported",successImport:"✅ Imported",errFile:"⚠️ Invalid file",confDelPat:"Delete this patient?",confCloseDay:"Close day?",confReset:"Delete everything?",confImport:"Replace all?",logoutMsg:"Exit?",customAppt:"📌 Special RDV",addCustomAppt:"➕ Add Special RDV",customApptDate:"RDV Date",customApptTime:"Time",clearCustomAppt:"❌ Clear Special RDV",needDate:"⚠️ Date required",successAppt:"✅ RDV saved"}
+  ar: {loginTitle:"عزيزة بلدي",loginSubtitle:"أخصائية نفسية",lblPwd:"رمز الدخول",btnLogin:"دخول",loginError:"رمز الدخول غير صحيح",navCash:"الصندوق",navAppt:"المواعيد",navCalc:"الحاسبة",navPatients:"المرضى",navHistory:"السجل",navSettings:"الإعدادات",lblInstall:"تثبيت",installPromptReady:"📲 اضغط على 'تثبيت' باش يتسجّل التطبيق على الهاتف",installIosGuide:"📲 على iPhone/Safari: اضغط على زر المشاركة (Share) ثم اختر 'إضافة إلى الشاشة الرئيسية'",installHttpWarn:"⚠️ باش يشتغل التثبيت التلقائي، افتح الرابط عبر HTTPS أو localhost",installDone:"✅ التطبيق مثبّت مسبقاً",cashTotal:"الفلوس اللي عندي",cashTotalDesc:"مجموع كل المدفوعات",monthStatsTitle:"مدفوعات الشهر",avgPayTitle:"متوسط الدفعة",today:"نهار اليوم",closed:"متفصّل",closeDay:"🔒 تفصيل النهار",closedMsg:"✅ النهار متفصّل — غدوة نهار جديد",addPay:"💵 سجّل زيارة / دفعة",editPay:"✏️ تعديل الدفعة",patient:"المريض",time:"الوقت",amount:"المبلغ (د.ت)",save:"💾 سجّل",todayPays:"📜 دفعات اليوم",noPays:"ما زال بلا دفعات اليوم",confDelPay:"هل تريد حذف هذه الدفعة؟",apptTitle:"📅 المواعيد",apptSub:"تأكد من مواعيد مرضاك بدقة",apptSearchPh:"🔍 لوّج على موعد بالاسم...",late:"متأخر",todayTab:"اليوم",upcoming:"قادم",apptEmpty:"ما فماش مواعيد في هذه القائمة",doneVisit:"✅ تمت الزيارة",delay1d:"+1 يوم",delay7d:"+7 أيام",day:"يوم",clientsCount:"مريض",clientsCountPlural:"مرضى",calcTitle:"🧮 حاسبة التواريخ",calcSub:"احسب تاريخ المتابعة القادم بالضبط",startDate:"تاريخ البداية",duration:"المدة",month:"شهر",optTime:"الوقت (اختياري)",calcBtn:"احسب التاريخ",nextAppt:"الموعد القادم سيكون :",atTime:"على الساعة",patTitle:"👥 المرضى",patSub:"مريض مسجّل",searchPlaceholder:"🔍 لوّج بالاسم، اللقب أو الهاتف...",noSearchMatch:"ما فماش مريض يطابق البحث",sortName:"الاسم (أ - ي)",sortSoon:"الأقرب موعداً",addPat:"➕ مريض جديد",noPats:"ما فماش مرضى",totalPaidPat:"المجموع المدفوع",lastPayPat:"آخر دفعة",edit:"✏️ تعديل",del:"🗑️ حذف",whatsapp:"💬 واتساب",callBtn:"📞 اتصال",copyPhone:"📋 نسخ",copiedToast:"📋 تم نسخ الرقم",waChooseMsg:"اختر رسالة واتساب لـ",waTplReminder:"تذكير بالموعد",waTplConfirm:"تأكيد الموعد",waTplHello:"رسالة ترحيب",noPhoneToast:"⚠️ ما فماش رقم هاتف مسجّل لهاد المريض",newPat:"➕ مريض جديد",editPat:"✏️ تعديل المريض",name:"الاسم *",nickname:"اللقب",phone:"الهاتف",cycle:"الدورة (شهور)",price:"سعر الجلسة (د.ت)",notes:"ملاحظات",cancel:"إلغاء",histTitle:"📜 السجل",histSub:"الأيام المتفصّلة",total:"💰 المجموع الكلي",daysClosed:"يوم متفصّل",printBtn:"🖨️ طباعة",csvBtn:"📊 تصدير CSV",noHist:"ما فماش أيام متفصّلة",dayDetails:"📋 تفاصيل نهار",backupWarn:"⚠️ فات 7 أيام أو أكثر بلا نسخة احتياطية (.json)",setTitle:"⚙️ الإعدادات",clinicInfo:"🏥 معلومات العيادة",docNameLbl:"اسم الطبيبة / العيادة",docTitleLbl:"التخصص / اللقب",saveInfo:"💾 حفظ المعلومات",loveMsgTitle:"💌 رسائل الحب (محمية بكود خاص)",loveMsgSub:"إدارة الرسائل التي تظهر عند فتح التطبيق.",manageMsg:"🔐 إدارة الرسائل",changePwd:"🔐 تغيير كلمة المرور",currPwd:"الحالية",newPwd:"الجديدة",confirmPwd:"تأكيد",data:"💾 البيانات",export:"📥 تصدير",import:"📂 استيراد",reset:"🗑️ حذف الكل",msgMgrTitle:"💌 إدارة رسائل الحب",msgType:"نوع الرسالة",morningMsgs:"رسائل الصباح",reminderMsgs:"رسائل التذكير",emoji:"الإيموجي",msgText:"الرسالة",msgPlaceholder:"اكتب رسالتك هنا...",addMsg:"➕ إضافة رسالة",close:"تم (إغلاق)",enterMsgCode:"أدخل الكود الخاص بالرسائل باش تنجم تزيد ولا تفصّل",msgCodeTitle:"🔐 كود رسائل الحب",errCode:"⚠️ الكود غلط",errName:"⚠️ الاسم مطلوب",successSave:"✅ تم الحفظ",successDel:"🗑️ تم الحذف",successAdd:"✅ تم إضافة الرسالة",successDay:"✅ تم تفصيل النهار",successPay:"✅ تم تسجيل الدفعة",successInfo:"✅ تم التحديث",successPwd:"✅ تم التغيير",errPwd:"⚠️ كلمة المرور غلط",errPwdMatch:"⚠️ ما تتطابقوش",errPwdLen:"⚠️ 6 أحرف على الأقل",successExport:"✅ تم التصدير",successImport:"✅ تم الاستيراد",errFile:"⚠️ ملف غلط",confDelPat:"هل أنت متأكد من حذف هذا المريض؟",confCloseDay:"هل تريد تفصيل النهار؟ راح يتسجّل في السجل.",confReset:"هل أنت متأكد من حذف كل شيء؟ لا يمكن الرجوع!",confImport:"هل تريد استبدال كل البيانات؟",logoutMsg:"هل تريد الخروج؟",customAppt:"📌 موعد خاص",addCustomAppt:"➕ حجز موعد سريع",customApptDate:"تاريخ الموعد",customApptTime:"الوقت",clearCustomAppt:"❌ إلغاء الموعد الخاص",needDate:"⚠️ حدد التاريخ",successAppt:"✅ تم حفظ الموعد"},
+  fr: {loginTitle:"Aziza Beldi",loginSubtitle:"Psychologue Clinicienne",lblPwd:"Code d'accès",btnLogin:"Connexion",loginError:"Code incorrect",navCash:"Caisse",navAppt:"Rendez-vous",navCalc:"Calculatrice",navPatients:"Patients",navHistory:"Historique",navSettings:"Paramètres",lblInstall:"Installer",installPromptReady:"📲 Cliquez sur 'Installer' pour ajouter l'application",installIosGuide:"📲 Sur iPhone/Safari : Partager → 'Sur l'écran d'accueil'",installHttpWarn:"⚠️ L'installation auto requiert HTTPS ou localhost",installDone:"✅ Application déjà installée",cashTotal:"Ma Caisse",cashTotalDesc:"Total des paiements",monthStatsTitle:"Ce mois",avgPayTitle:"Moyenne / paiement",today:"Aujourd'hui",closed:"Clôturé",closeDay:"🔒 Clôturer",closedMsg:"✅ Journée clôturée",addPay:"💵 Enregistrer visite",editPay:"✏️ Modifier paiement",patient:"Patient",time:"Heure",amount:"Montant (DT)",save:"💾 Enregistrer",todayPays:"📜 Paiements d'aujourd'hui",noPays:"Aucun paiement",confDelPay:"Supprimer ce paiement ?",apptTitle:"📅 Rendez-vous",apptSub:"Vérifiez les rendez-vous",apptSearchPh:"🔍 Rechercher un RDV...",late:"En retard",todayTab:"Aujourd'hui",upcoming:"À venir",apptEmpty:"Aucun rendez-vous",doneVisit:"✅ Visite faite",delay1d:"+1 jour",delay7d:"+7 jours",day:"jour(s)",clientsCount:"client",clientsCountPlural:"clients",calcTitle:"🧮 Calculatrice",calcSub:"Calculez la prochaine date",startDate:"Date de début",duration:"Durée",month:"mois",optTime:"Heure (optionnel)",calcBtn:"Calculer",nextAppt:"Prochain rendez-vous :",atTime:"à",patTitle:"👥 Patients",patSub:"patient(s)",searchPlaceholder:"🔍 Rechercher nom, surnom ou tél...",noSearchMatch:"Aucun patient trouvé",sortName:"Nom (A - Z)",sortSoon:"Plus proche RDV",addPat:"➕ Nouveau patient",noPats:"Aucun patient",totalPaidPat:"Total payé",lastPayPat:"Dernier paiement",edit:"✏️ Modifier",del:"🗑️ Supprimer",whatsapp:"💬 WhatsApp",callBtn:"📞 Appeler",copyPhone:"📋 Copier",copiedToast:"📋 Numéro copié",waChooseMsg:"Choisir un message WhatsApp pour",waTplReminder:"Rappel RDV",waTplConfirm:"Confirmation RDV",waTplHello:"Message accueil",noPhoneToast:"⚠️ Aucun numéro enregistré pour ce patient",newPat:"➕ Nouveau patient",editPat:"✏️ Modifier",name:"Nom *",nickname:"Surnom",phone:"Téléphone",cycle:"Cycle (mois)",price:"Prix séance (DT)",notes:"Notes",cancel:"Annuler",histTitle:"📜 Historique",histSub:"Journées clôturées",total:"💰 Total Général",daysClosed:"jour(s) clôturé(s)",printBtn:"🖨️ Imprimer",csvBtn:"📊 Export CSV",noHist:"Aucun historique",dayDetails:"📋 Détails du",backupWarn:"⚠️ Sauvegarde (.json) non faite depuis 7 jours ou plus",setTitle:"⚙️ Paramètres",clinicInfo:"🏥 Cabinet",docNameLbl:"Nom du cabinet",docTitleLbl:"Spécialité",saveInfo:"💾 Sauvegarder",loveMsgTitle:"💌 Messages d'amour",loveMsgSub:"Gérer les messages.",manageMsg:"🔐 Gérer",changePwd:"🔐 Changer mot de passe",currPwd:"Actuel",newPwd:"Nouveau",confirmPwd:"Confirmer",data:"💾 Données",export:"📥 Exporter",import:"📂 Importer",reset:"🗑️ Tout effacer",msgMgrTitle:"💌 Gestion messages",msgType:"Type",morningMsgs:"Messages matin",reminderMsgs:"Messages rappel",emoji:"Emoji",msgText:"Message",msgPlaceholder:"Écrivez...",addMsg:"➕ Ajouter",close:"Terminé",enterMsgCode:"Entrez le code",msgCodeTitle:"🔐 Code",errCode:"⚠️ Code incorrect",errName:"⚠️ Nom requis",successSave:"✅ Enregistré",successDel:"🗑️ Supprimé",successAdd:"✅ Ajouté",successDay:"✅ Clôturée",successPay:"✅ Paiement",successInfo:"✅ OK",successPwd:"✅ OK",errPwd:"⚠️ Mot de passe",errPwdMatch:"⚠️ Mismatch",errPwdLen:"⚠️ 6 caractères",successExport:"✅ Exporté",successImport:"✅ Importé",errFile:"⚠️ Fichier invalide",confDelPat:"Supprimer ce patient ?",confCloseDay:"Clôturer la journée ?",confReset:"Tout effacer ?",confImport:"Remplacer tout ?",logoutMsg:"Quitter ?",customAppt:"📌 RDV Spécial",addCustomAppt:"➕ Ajouter RDV Spécial",customApptDate:"Date du RDV",customApptTime:"Heure",clearCustomAppt:"❌ Annuler RDV spécial",needDate:"⚠️ Date requise",successAppt:"✅ RDV enregistré"},
+  en: {loginTitle:"Aziza Beldi",loginSubtitle:"Clinical Psychologist",lblPwd:"Access Code",btnLogin:"Login",loginError:"Incorrect code",navCash:"Cash",navAppt:"Appointments",navCalc:"Calculator",navPatients:"Patients",navHistory:"History",navSettings:"Settings",lblInstall:"Install",installPromptReady:"📲 Tap 'Install' to install the app",installIosGuide:"📲 On iPhone/Safari: Share → 'Add to Home Screen'",installHttpWarn:"⚠️ Auto-install requires HTTPS or localhost",installDone:"✅ App already installed",cashTotal:"My Cash",cashTotalDesc:"Total payments",monthStatsTitle:"This Month",avgPayTitle:"Avg / Payment",today:"Today",closed:"Closed",closeDay:"🔒 Close Day",closedMsg:"✅ Day closed",addPay:"💵 Add visit",editPay:"✏️ Edit payment",patient:"Patient",time:"Time",amount:"Amount (DT)",save:"💾 Save",todayPays:"📜 Today's payments",noPays:"No payments",confDelPay:"Delete this payment?",apptTitle:"📅 Appointments",apptSub:"Check appointments",apptSearchPh:"🔍 Search appointment...",late:"Late",todayTab:"Today",upcoming:"Upcoming",apptEmpty:"No appointments",doneVisit:"✅ Visit done",delay1d:"+1 day",delay7d:"+7 days",day:"day(s)",clientsCount:"client",clientsCountPlural:"clients",calcTitle:"🧮 Calculator",calcSub:"Calculate next date",startDate:"Start Date",duration:"Duration",month:"month",optTime:"Time (optional)",calcBtn:"Calculate",nextAppt:"Next appointment:",atTime:"at",patTitle:"👥 Patients",patSub:"patient(s)",searchPlaceholder:"🔍 Search name, nickname or phone...",noSearchMatch:"No matching patient",sortName:"Name (A - Z)",sortSoon:"Soonest RDV",addPat:"➕ New Patient",noPats:"No patients",totalPaidPat:"Total paid",lastPayPat:"Last payment",edit:"✏️ Edit",del:"🗑️ Delete",whatsapp:"💬 WhatsApp",callBtn:"📞 Call",copyPhone:"📋 Copy",copiedToast:"📋 Phone copied",waChooseMsg:"Choose WhatsApp message for",waTplReminder:"RDV Reminder",waTplConfirm:"RDV Confirmation",waTplHello:"Hello Message",noPhoneToast:"⚠️ No phone number saved for this patient",newPat:"➕ New Patient",editPat:"✏️ Edit",name:"Name *",nickname:"Nickname",phone:"Phone",cycle:"Cycle (months)",price:"Price (DT)",notes:"Notes",cancel:"Cancel",histTitle:"📜 History",histSub:"Closed days",total:"💰 Grand Total",daysClosed:"closed day(s)",printBtn:"🖨️ Print",csvBtn:"📊 Export CSV",noHist:"No history",dayDetails:"📋 Details for",backupWarn:"⚠️ No backup (.json) exported for 7+ days",setTitle:"⚙️ Settings",clinicInfo:"🏥 Clinic",docNameLbl:"Clinic name",docTitleLbl:"Specialty",saveInfo:"💾 Save",loveMsgTitle:"💌 Love messages",loveMsgSub:"Manage messages.",manageMsg:"🔐 Manage",changePwd:"🔐 Change password",currPwd:"Current",newPwd:"New",confirmPwd:"Confirm",data:"💾 Data",export:"📥 Export",import:"📂 Import",reset:"🗑️ Reset",msgMgrTitle:"💌 Message Manager",msgType:"Type",morningMsgs:"Morning",reminderMsgs:"Reminder",emoji:"Emoji",msgText:"Message",msgPlaceholder:"Type...",addMsg:"➕ Add",close:"Done",enterMsgCode:"Enter code",msgCodeTitle:"🔐 Code",errCode:"⚠️ Wrong",errName:"⚠️ Name required",successSave:"✅ Saved",successDel:"🗑️ Deleted",successAdd:"✅ Added",successDay:"✅ Closed",successPay:"✅ Payment",successInfo:"✅ OK",successPwd:"✅ OK",errPwd:"⚠️ Wrong password",errPwdMatch:"⚠️ Mismatch",errPwdLen:"⚠️ 6 chars",successExport:"✅ Exported",successImport:"✅ Imported",errFile:"⚠️ Invalid file",confDelPat:"Delete this patient?",confCloseDay:"Close day?",confReset:"Delete everything?",confImport:"Replace all?",logoutMsg:"Exit?",customAppt:"📌 Special RDV",addCustomAppt:"➕ Add Special RDV",customApptDate:"RDV Date",customApptTime:"Time",clearCustomAppt:"❌ Clear Special RDV",needDate:"⚠️ Date required",successAppt:"✅ RDV saved"}
 };
 
 const t = k => translations[currentLang][k] || translations['fr'][k] || k;
 const defaultSettings = { clinicName: 'Aziza Beldi', docTitle: 'Psychologue Clinicienne', password: DEFAULT_PWD };
 let data = { patients: [], payments: [], closedDays: [], settings: {...defaultSettings}, customMessages: { morning: [], reminder: [] } };
 
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function getLocalDateStr(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function addMonthsSafe(dateObj, monthsToAdd) {
+  const y = dateObj.getFullYear();
+  const m = dateObj.getMonth() + monthsToAdd;
+  const day = dateObj.getDate();
+  const lastDayOfTargetMonth = new Date(y, m + 1, 0).getDate();
+  const safeDay = Math.min(day, lastDayOfTargetMonth);
+  return new Date(y, m, safeDay, dateObj.getHours(), dateObj.getMinutes(), dateObj.getSeconds());
+}
+function formatClientsLabel(count) {
+  const word = count === 1 ? t('clientsCount') : t('clientsCountPlural');
+  return `👥 ${count} ${word}`;
+}
+function buildWhatsAppMessage(p, templateKey='reminder') {
+  const d = getNextAppt(p);
+  const timeStr = d ? d.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '';
+  const datePart = d ? `${formatDate(d)}${timeStr && timeStr !== '00:00' ? ' على ' + timeStr : ''}` : '';
+  if(templateKey === 'confirm') return `مرحبا ${p.name}، نؤكد موعدكم${datePart ? ' يوم ' + datePart : ''}. أهلا وسهلا بكم.`;
+  if(templateKey === 'hello') return `مرحبا ${p.name}، كيفاش حالك؟ كان تحب نثبتو الموعد الجاي مرحبا بيك.`;
+  return `مرحبا ${p.name} — تذكير بالموعد${datePart ? ': ' + datePart : ''}`;
+}
+function launchWhatsAppUrl(p, msgText) {
+  const msgQuery = `?text=${encodeURIComponent(msgText)}`;
+  if(!p.phone) {
+    showToast(t('noPhoneToast'), 'warn');
+    window.open(`https://wa.me/${msgQuery}`, '_blank', 'noopener,noreferrer');
+    return;
+  }
+  let digits = String(p.phone).replace(/\D/g, '');
+  if(!digits) {
+    showToast(t('noPhoneToast'), 'warn');
+    window.open(`https://wa.me/${msgQuery}`, '_blank', 'noopener,noreferrer');
+    return;
+  }
+  if(digits.startsWith('00')) digits = digits.slice(2);
+  if(digits.length === 8) digits = '216' + digits;
+  window.open(`https://wa.me/${digits}${msgQuery}`, '_blank', 'noopener,noreferrer');
+}
+function openClientWhatsApp(patientId) {
+  const p = data.patients.find(x => x.id === patientId);
+  if(!p) return;
+  openModal(`<h3>💬 ${t('waChooseMsg')} ${escapeHtml(p.name)}</h3>
+    <button type="button" class="wa-template-btn" onclick="sendTemplateWA('${escapeHtml(p.id)}','reminder')">
+      <div style="color:var(--teal-dark);font-size:.75rem;margin-bottom:2px">⏰ ${t('waTplReminder')}</div>
+      <div>${escapeHtml(buildWhatsAppMessage(p, 'reminder'))}</div>
+    </button>
+    <button type="button" class="wa-template-btn" onclick="sendTemplateWA('${escapeHtml(p.id)}','confirm')">
+      <div style="color:var(--teal-dark);font-size:.75rem;margin-bottom:2px">✔️ ${t('waTplConfirm')}</div>
+      <div>${escapeHtml(buildWhatsAppMessage(p, 'confirm'))}</div>
+    </button>
+    <button type="button" class="wa-template-btn" onclick="sendTemplateWA('${escapeHtml(p.id)}','hello')">
+      <div style="color:var(--teal-dark);font-size:.75rem;margin-bottom:2px">👋 ${t('waTplHello')}</div>
+      <div>${escapeHtml(buildWhatsAppMessage(p, 'hello'))}</div>
+    </button>
+    <div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button></div>`);
+}
+function sendTemplateWA(patientId, tplKey) {
+  const p = data.patients.find(x => x.id === patientId);
+  if(!p) return;
+  closeModal();
+  launchWhatsAppUrl(p, buildWhatsAppMessage(p, tplKey));
+}
+function callPhone(phone) {
+  if(!phone) return showToast(t('noPhoneToast'), 'warn');
+  const clean = String(phone).replace(/[^+\d]/g, '');
+  if(!clean) return showToast(t('noPhoneToast'), 'warn');
+  window.location.href = `tel:${clean}`;
+}
+function copyPhone(phone) {
+  if(!phone) return showToast(t('noPhoneToast'), 'warn');
+  if(navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(phone).then(()=> showToast(t('copiedToast'))).catch(()=> fallbackCopy(phone));
+  } else {
+    fallbackCopy(phone);
+  }
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(t('copiedToast')); } catch(e){}
+  document.body.removeChild(ta);
+}
 function loadData() {
   try {
     const s = localStorage.getItem(STORAGE_KEY);
@@ -388,6 +496,8 @@ function loadData() {
       data = { ...data, ...parsed };
       if(!data.settings) data.settings = {...defaultSettings};
       if(!data.customMessages) data.customMessages = { morning: [], reminder: [] };
+      if(!Array.isArray(data.customMessages.morning)) data.customMessages.morning = [];
+      if(!Array.isArray(data.customMessages.reminder)) data.customMessages.reminder = [];
     }
   } catch(e){}
 }
@@ -395,7 +505,7 @@ function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
 function showToast(msg, type='success') {
   const el = document.getElementById('toast');
   el.textContent = msg; el.className = `toast show toast-${type}`;
-  setTimeout(()=> el.classList.remove('show'), 3000);
+  setTimeout(()=> el.classList.remove('show'), 3200);
 }
 function openModal(html) {
   document.getElementById('modalContent').innerHTML = html;
@@ -410,12 +520,22 @@ function formatDate(dStr) {
 function getNextAppt(patient) {
   if(patient.customAppt) return new Date(patient.customAppt);
   if(!patient.startDate || !patient.cycle) return null;
-  let d = new Date(patient.startDate);
-  const now = new Date(); now.setHours(0,0,0,0);
-  let cycle = parseInt(patient.cycle) || 1;
-  while(d < now) d.setMonth(d.getMonth() + cycle);
-  return d;
+  const timePart = patient.apptTime && /^\d{2}:\d{2}$/.test(patient.apptTime) ? patient.apptTime : '00:00';
+  const base = new Date(`${patient.startDate}T${timePart}:00`);
+  const cycle = parseInt(patient.cycle, 10) || 1;
+  return addMonthsSafe(base, cycle);
 }
+function getPatientPaymentSummary(patient) {
+  const matching = data.payments.filter(pay => {
+    if(patient.id && pay.patientId === patient.id) return true;
+    return String(pay.patientName || '').trim().toLowerCase() === String(patient.name || '').trim().toLowerCase();
+  });
+  matching.sort((a,b) => new Date(b.date || 0) - new Date(a.date || 0));
+  const totalPaid = matching.reduce((sum, item) => sum + (parseFloat(item.amount) || 0), 0);
+  const lastDate = matching.length && matching[0].date ? formatDate(matching[0].date) : '—';
+  return { totalPaid, lastDate };
+}
+
 function changeLanguage(l) {
   currentLang = l;
   document.documentElement.lang = l;
@@ -427,6 +547,7 @@ function changeLanguage(l) {
   document.getElementById('loginSubtitle').textContent = t('loginSubtitle');
   document.getElementById('lblPwd').textContent = t('lblPwd');
   document.getElementById('btnLogin').textContent = t('btnLogin');
+  document.getElementById('lblInstall').textContent = t('lblInstall');
   document.getElementById('navCash').textContent = t('navCash');
   document.getElementById('navAppt').textContent = t('navAppt');
   document.getElementById('navCalc').textContent = t('navCalc');
@@ -477,25 +598,231 @@ document.querySelectorAll('.nav-item').forEach(btn => {
   });
 });
 
+function buildPatientsListHtml(list) {
+  if(!list.length) {
+    const msg = patientSearchQuery.trim() ? t('noSearchMatch') : t('noPats');
+    return `<p style="text-align:center;color:var(--muted);padding:20px">${msg}</p>`;
+  }
+  return list.map(p=>{
+    const d = getNextAppt(p);
+    const dStr = d ? formatDate(d) : '';
+    const rawTime = p.customAppt ? new Date(p.customAppt).toTimeString().slice(0,5) : (p.apptTime || '');
+    const timeStr = rawTime && rawTime !== '00:00' ? ` - ${rawTime}` : '';
+    const summary = getPatientPaymentSummary(p);
+    return `<div class="patient-card">
+      <div class="patient-avatar">${escapeHtml(p.name.charAt(0))}</div>
+      <div class="patient-info">
+        <div class="patient-header"><span class="patient-name">${escapeHtml(p.name)} ${p.nickname ? `<span style="font-size:.8rem;color:var(--muted)">(${escapeHtml(p.nickname)})</span>` : ''}</span></div>
+        <div class="patient-meta">${p.phone ? `<span>📞 ${escapeHtml(p.phone)}</span>` : ''}<span>💰 ${escapeHtml(p.price)} DT</span><span>📅 ${dStr}${escapeHtml(timeStr)}</span></div>
+        <div class="patient-stats">💳 ${t('totalPaidPat')}: ${summary.totalPaid.toFixed(0)} DT • 🕒 ${t('lastPayPat')}: ${escapeHtml(summary.lastDate)}</div>
+        <div class="patient-actions">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openPatientModal('${escapeHtml(p.id)}')">${t('edit')}</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="deletePatient('${escapeHtml(p.id)}')">${t('del')}</button>
+          ${p.phone ? `<button type="button" class="btn btn-ghost btn-sm" onclick="callPhone('${escapeHtml(p.phone)}')">${t('callBtn')}</button>` : ''}
+          ${p.phone ? `<button type="button" class="btn btn-ghost btn-sm" onclick="copyPhone('${escapeHtml(p.phone)}')">${t('copyPhone')}</button>` : ''}
+          <button type="button" class="btn btn-whatsapp btn-sm" onclick="openClientWhatsApp('${escapeHtml(p.id)}')">${t('whatsapp')}</button>
+        </div>
+      </div></div>`;
+  }).join('');
+}
+
+function getFilteredPatients() {
+  const q = patientSearchQuery.trim().toLowerCase();
+  const base = !q ? data.patients.slice() : data.patients.filter(p => {
+    const name = String(p.name || '').toLowerCase();
+    const nick = String(p.nickname || '').toLowerCase();
+    const phone = String(p.phone || '').toLowerCase();
+    return name.includes(q) || nick.includes(q) || phone.includes(q);
+  });
+  if(patientSortBy === 'soon') {
+    base.sort((a,b) => {
+      const da = getNextAppt(a)?.getTime() ?? Infinity;
+      const db = getNextAppt(b)?.getTime() ?? Infinity;
+      return da - db;
+    });
+  } else {
+    base.sort((a,b) => String(a.name || '').localeCompare(String(b.name || ''), currentLang));
+  }
+  return base;
+}
+
+function updatePatientsSearchResults() {
+  const container = document.getElementById('patientsListContainer');
+  const clearBtn = document.getElementById('patientSearchClear');
+  if(clearBtn) clearBtn.style.display = patientSearchQuery ? 'grid' : 'none';
+  if(container) container.innerHTML = buildPatientsListHtml(getFilteredPatients());
+}
+function handlePatientSearchInput(val) { patientSearchQuery = val || ''; updatePatientsSearchResults(); }
+function clearPatientSearch() {
+  patientSearchQuery = '';
+  const inp = document.getElementById('patientSearchInput');
+  if(inp) { inp.value = ''; inp.focus(); }
+  updatePatientsSearchResults();
+}
+function handlePatientSortChange(val) { patientSortBy = val || 'name'; updatePatientsSearchResults(); }
+
+function getApptBuckets() {
+  const now = new Date(); now.setHours(0,0,0,0);
+  const q = apptSearchQuery.trim().toLowerCase();
+  let lateList = [], todayList = [], soonList = [];
+  data.patients.forEach(p=>{
+    if(q && !String(p.name || '').toLowerCase().includes(q) && !String(p.nickname || '').toLowerCase().includes(q)) return;
+    const d = getNextAppt(p); if(!d) return;
+    const dDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const diff = Math.round((dDay - now) / (1000*60*60*24));
+    if(diff < 0) lateList.push({p, d, diff});
+    else if(diff === 0) todayList.push({p, d, diff});
+    else soonList.push({p, d, diff});
+  });
+  return { lateList, todayList, soonList };
+}
+
+function buildAppointmentsListHtml() {
+  const { lateList, todayList, soonList } = getApptBuckets();
+  let curList = apptTab === 'late' ? lateList : apptTab === 'today' ? todayList : soonList;
+  curList.sort((a,b)=> a.d - b.d);
+  if(!curList.length) return `<p style="text-align:center;color:var(--muted);padding:20px">${t('apptEmpty')}</p>`;
+  return curList.map(item=>{
+    const isCustom = !!item.p.customAppt;
+    const rawTime = isCustom ? new Date(item.p.customAppt).toTimeString().slice(0,5) : (item.p.apptTime || '');
+    const timeDisplay = rawTime && rawTime !== '00:00' ? rawTime : '';
+    const badge = isCustom ? `<span class="appt-badge" style="background:var(--gold);color:#fff">${t('customAppt')}</span>` : `<span class="appt-badge ${apptTab==='late'?'badge-late':apptTab==='today'?'badge-today':'badge-soon'}">${apptTab==='late'?Math.abs(item.diff)+' '+t('day'):apptTab==='today'?t('todayTab'):item.diff+' '+t('day')}</span>`;
+    return `<div class="appt-item ${apptTab} ${isCustom?'custom':''}">
+      <div class="patient-avatar">${escapeHtml(item.p.name.charAt(0))}</div>
+      <div style="flex:1;min-width:140px"><div style="font-weight:900">${escapeHtml(item.p.name)}</div>
+      <div style="font-size:.8rem;color:var(--muted);margin-top:2px">${formatDate(item.d)} ${timeDisplay ? ' - ' + escapeHtml(timeDisplay) : ''}</div></div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+        ${badge}
+        <button type="button" class="btn btn-ghost btn-sm" onclick="delayAppointment('${escapeHtml(item.p.id)}', 1)">${t('delay1d')}</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="delayAppointment('${escapeHtml(item.p.id)}', 7)">${t('delay7d')}</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="completeVisitFromAppt('${escapeHtml(item.p.id)}')">${t('doneVisit')}</button>
+        <button type="button" class="btn btn-whatsapp btn-sm" onclick="openClientWhatsApp('${escapeHtml(item.p.id)}')">${t('whatsapp')}</button>
+      </div></div>`;
+  }).join('');
+}
+
+function updateApptTabsAndList() {
+  const { lateList, todayList, soonList } = getApptBuckets();
+  const bLate = document.getElementById('tabCountLate');
+  const bToday = document.getElementById('tabCountToday');
+  const bSoon = document.getElementById('tabCountSoon');
+  if(bLate) bLate.textContent = lateList.length;
+  if(bToday) bToday.textContent = todayList.length;
+  if(bSoon) bSoon.textContent = soonList.length;
+  const container = document.getElementById('apptListContainer');
+  if(container) container.innerHTML = buildAppointmentsListHtml();
+}
+
+function handleApptSearchInput(val) {
+  apptSearchQuery = val || '';
+  const clearBtn = document.getElementById('apptSearchClear');
+  if(clearBtn) clearBtn.style.display = apptSearchQuery ? 'grid' : 'none';
+  updateApptTabsAndList();
+}
+function clearApptSearch() {
+  apptSearchQuery = '';
+  const inp = document.getElementById('apptSearchInput');
+  if(inp) { inp.value = ''; inp.focus(); }
+  handleApptSearchInput('');
+}
+function completeVisitFromAppt(patientId) {
+  const p = data.patients.find(x => x.id === patientId);
+  if(!p) return;
+  if(p.customAppt) { p.customAppt = null; saveData(); }
+  openPayModal(patientId, p.price || DEFAULT_SESSION_PRICE);
+}
+function delayAppointment(patientId, daysToAdd) {
+  const p = data.patients.find(x => x.id === patientId);
+  if(!p) return;
+  const cur = getNextAppt(p) || new Date();
+  const shifted = new Date(cur.getTime() + daysToAdd * 24 * 60 * 60 * 1000);
+  const hh = String(shifted.getHours()).padStart(2,'0');
+  const mm = String(shifted.getMinutes()).padStart(2,'0');
+  p.customAppt = `${getLocalDateStr(shifted)}T${hh}:${mm}`;
+  saveData();
+  renderView();
+  showToast(t('successAppt'));
+}
+
+function openDayDetails(dateStr) {
+  const dayPays = data.payments.filter(p => p.date && p.date.startsWith(dateStr));
+  const total = dayPays.reduce((s,p)=>s+(parseFloat(p.amount)||0),0);
+  const rows = dayPays.length
+    ? dayPays.map(p => `<div class="pay-item"><span class="pi-name">${escapeHtml(p.patientName)}</span><span class="pi-amount">${escapeHtml(p.amount)} DT</span></div>`).join('')
+    : `<p style="color:var(--muted);font-size:.85rem;text-align:center;">${t('noPays')}</p>`;
+  openModal(`<h3>${t('dayDetails')} ${formatDate(dateStr)}</h3>
+    <p class="sub">${formatClientsLabel(dayPays.length)} — ${total.toFixed(0)} DT</p>
+    <div class="pay-list">${rows}</div>
+    <div class="modal-actions"><button type="button" class="btn btn-primary" onclick="closeModal()">${t('close')}</button></div>`);
+}
+
+function isBackupOverdue() {
+  const lastTs = parseInt(localStorage.getItem(LAST_EXPORT_KEY) || '0', 10);
+  if(!lastTs) return data.payments.length > 0 || data.patients.length > 0;
+  return (Date.now() - lastTs) >= (7 * 24 * 60 * 60 * 1000);
+}
+function renderBackupWarningIfNeeded() {
+  if(!isBackupOverdue()) return '';
+  return `<div class="backup-reminder">
+    <span>${t('backupWarn')}</span>
+    <button type="button" class="btn btn-gold btn-sm" onclick="exportData()">${t('export')}</button>
+  </div>`;
+}
+
+function exportHistoryCsv() {
+  if(!data.closedDays.length && !data.payments.length) return showToast(t('noHist'), 'warn');
+  const lines = ['Date,Patients_Count,Amount_DT'];
+  data.closedDays.forEach(d => {
+    const cnt = typeof d.clientsCount === 'number' ? d.clientsCount : data.payments.filter(p=>p.date && p.date.startsWith(d.date)).length;
+    lines.push(`${d.date},${cnt},${d.amount}`);
+  });
+  const blob = new Blob([lines.join('\n')], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `aziza_history_${getLocalDateStr()}.csv`;
+  a.click(); URL.revokeObjectURL(url);
+  showToast(t('successExport'));
+}
+
 function renderView() {
   const main = document.getElementById('mainView');
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = getLocalDateStr();
+  const monthPrefix = todayStr.slice(0, 7);
   if(selectedView === 'cash') {
-    const todayPays = data.payments.filter(p=>p.date.startsWith(todayStr));
-    const total = data.payments.reduce((s,p)=>s+parseFloat(p.amount),0);
-    const todayTotal = todayPays.reduce((s,p)=>s+parseFloat(p.amount),0);
+    const todayPays = data.payments.filter(p=>p.date && p.date.startsWith(todayStr));
+    const monthPays = data.payments.filter(p=>p.date && p.date.startsWith(monthPrefix));
+    const total = data.payments.reduce((s,p)=>s+(parseFloat(p.amount)||0),0);
+    const monthTotal = monthPays.reduce((s,p)=>s+(parseFloat(p.amount)||0),0);
+    const avgPay = data.payments.length ? (total / data.payments.length) : 0;
+    const todayTotal = todayPays.reduce((s,p)=>s+(parseFloat(p.amount)||0),0);
+    const todayClientsCount = todayPays.length;
     const isClosed = data.closedDays.some(d=>d.date === todayStr);
     let pListHtml = todayPays.length ? todayPays.map(p=>`
-      <div class="pay-item"><span class="pi-name">${p.patientName}</span><span class="pi-amount">${p.amount} DT</span></div>`).join('') : `<p style="color:var(--muted);font-size:.85rem;text-align:center;">${t('noPays')}</p>`;
+      <div class="pay-item">
+        <span class="pi-name">${escapeHtml(p.patientName)}</span>
+        <div class="pi-right">
+          <span class="pi-amount">${escapeHtml(p.amount)} DT</span>
+          <button type="button" class="pay-act-btn" onclick="openEditPaymentModal('${escapeHtml(p.id)}')" title="${escapeHtml(t('edit'))}">✏️</button>
+          <button type="button" class="pay-del-btn" onclick="deletePayment('${escapeHtml(p.id)}')" title="${escapeHtml(t('del'))}">✕</button>
+        </div>
+      </div>`).join('') : `<p style="color:var(--muted);font-size:.85rem;text-align:center;">${t('noPays')}</p>`;
     main.innerHTML = `
+      ${renderBackupWarningIfNeeded()}
       <div class="cash-hero">
         <div class="cash-label">${t('cashTotal')}</div>
         <div class="cash-amount">${total.toFixed(0)}<span class="cur">DT</span></div>
         <p style="margin-top:8px;color:#94A3B8;font-size:.8rem">${t('cashTotalDesc')}</p>
       </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="sb-lbl">${t('monthStatsTitle')}</div><div class="sb-val">${monthTotal.toFixed(0)} DT (${monthPays.length})</div></div>
+        <div class="stat-box"><div class="sb-lbl">${t('avgPayTitle')}</div><div class="sb-val">${avgPay.toFixed(0)} DT</div></div>
+      </div>
       <div class="day-card ${isClosed?'closed':''}">
         <h3 style="font-weight:900;margin-bottom:8px">${t('today')} ${isClosed?`— ${t('closed')}`:''}</h3>
-        <div class="day-amount">${todayTotal.toFixed(0)}<span class="cur">DT</span></div>
+        <div class="day-summary-row">
+          <div class="day-amount">${todayTotal.toFixed(0)}<span class="cur">DT</span></div>
+          <span class="clients-pill">${formatClientsLabel(todayClientsCount)}</span>
+        </div>
         ${isClosed ? `<p style="color:var(--success);font-weight:800;margin-top:10px">${t('closedMsg')}</p>` : `<button type="button" class="btn-close-day" onclick="closeDay()">${t('closeDay')}</button>`}
         <h4 style="font-weight:900;margin-top:20px;margin-bottom:8px">${t('todayPays')}</h4>
         <div class="pay-list">${pListHtml}</div>
@@ -503,35 +830,21 @@ function renderView() {
       <button type="button" class="btn btn-primary btn-block" onclick="openPayModal()">${t('addPay')}</button>`;
   }
   else if(selectedView === 'appointments') {
-    const now = new Date(); now.setHours(0,0,0,0);
-    let lateList = [], todayList = [], soonList = [];
-    data.patients.forEach(p=>{
-      const d = getNextAppt(p); if(!d) return;
-      const diff = Math.floor((d - now) / (1000*60*60*24));
-      if(diff < 0) lateList.push({p, d, diff});
-      else if(diff === 0) todayList.push({p, d, diff});
-      else soonList.push({p, d, diff});
-    });
-    let curList = apptTab === 'late' ? lateList : apptTab === 'today' ? todayList : soonList;
-    curList.sort((a,b)=> a.d - b.d);
-    let listHtml = curList.length ? curList.map(item=>{
-      const isCustom = !!item.p.customAppt;
-      const timeStr = item.p.customAppt ? new Date(item.p.customAppt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}) : '';
-      const badge = isCustom ? `<span class="appt-badge" style="background:var(--gold);color:#fff">${t('customAppt')}</span>` : `<span class="appt-badge ${apptTab==='late'?'badge-late':apptTab==='today'?'badge-today':'badge-soon'}">${apptTab==='late'?item.diff+' '+t('day'):apptTab==='today'?t('todayTab'):item.diff+' '+t('day')}</span>`;
-      return `<div class="appt-item ${apptTab} ${isCustom?'custom':''}">
-        <div class="patient-avatar">${item.p.name.charAt(0)}</div>
-        <div style="flex:1"><div style="font-weight:900">${item.p.name}</div>
-        <div style="font-size:.8rem;color:var(--muted);margin-top:2px">${formatDate(item.d)} ${timeStr ? ' - ' + timeStr : ''}</div></div>${badge}</div>`;
-    }).join('') : `<p style="text-align:center;color:var(--muted);padding:20px">${t('apptEmpty')}</p>`;
+    const { lateList, todayList, soonList } = getApptBuckets();
     main.innerHTML = `
       <div class="card">
         <h2>${t('apptTitle')}</h2><p class="sub">${t('apptSub')}</p>
-        <button type="button" class="btn btn-gold btn-block" style="margin-bottom:16px" onclick="openCustomApptModal()">${t('addCustomAppt')}</button>
+        <button type="button" class="btn btn-gold btn-block" style="margin-bottom:14px" onclick="openCustomApptModal()">${t('addCustomAppt')}</button>
+        <div class="search-box" style="margin-bottom:12px">
+          <input type="search" id="apptSearchInput" value="${escapeHtml(apptSearchQuery)}" placeholder="${escapeHtml(t('apptSearchPh'))}" oninput="handleApptSearchInput(this.value)">
+          <button type="button" class="search-clear" id="apptSearchClear" style="display:${apptSearchQuery?'grid':'none'}" onclick="clearApptSearch()" title="مسح">✕</button>
+        </div>
         <div class="appt-tabs">
-          <button type="button" class="appt-tab ${apptTab==='late'?'active':''}" onclick="setApptTab('late')">${t('late')}</button>
-          <button type="button" class="appt-tab ${apptTab==='today'?'active':''}" onclick="setApptTab('today')">${t('todayTab')}</button>
-          <button type="button" class="appt-tab ${apptTab==='soon'?'active':''}" onclick="setApptTab('soon')">${t('upcoming')}</button>
-        </div>${listHtml}
+          <button type="button" class="appt-tab ${apptTab==='late'?'active':''}" onclick="setApptTab('late')">🔴 ${t('late')} (<span id="tabCountLate">${lateList.length}</span>)</button>
+          <button type="button" class="appt-tab ${apptTab==='today'?'active':''}" onclick="setApptTab('today')">🟡 ${t('todayTab')} (<span id="tabCountToday">${todayList.length}</span>)</button>
+          <button type="button" class="appt-tab ${apptTab==='upcoming'?'active':''}" onclick="setApptTab('upcoming')">⏳ ${t('upcoming')} (<span id="tabCountSoon">${soonList.length}</span>)</button>
+        </div>
+        <div id="apptListContainer">${buildAppointmentsListHtml()}</div>
       </div>`;
   }
   else if(selectedView === 'calculator') {
@@ -548,34 +861,42 @@ function renderView() {
       </div>`;
   }
   else if(selectedView === 'patients') {
-    let listHtml = data.patients.length ? data.patients.map(p=>{
-      const d = getNextAppt(p); const dStr = d ? formatDate(d) : '';
-      return `<div class="patient-card">
-        <div class="patient-avatar">${p.name.charAt(0)}</div>
-        <div class="patient-info">
-          <div class="patient-header"><span class="patient-name">${p.name} ${p.nickname ? `<span style="font-size:.8rem;color:var(--muted)">(${p.nickname})</span>` : ''}</span></div>
-          <div class="patient-meta">${p.phone ? `<span>📞 ${p.phone}</span>` : ''}<span>💰 ${p.price} DT</span><span>📅 ${dStr}</span></div>
-          <div class="patient-actions">
-            <button type="button" class="btn btn-ghost btn-sm" onclick="openPatientModal('${p.id}')">${t('edit')}</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deletePatient('${p.id}')">${t('del')}</button>
-          </div>
-        </div></div>`;
-    }).join('') : `<p style="text-align:center;color:var(--muted);padding:20px">${t('noPats')}</p>`;
+    const filtered = getFilteredPatients();
     main.innerHTML = `
       <div class="card">
         <h2>${t('patTitle')}</h2><p class="sub">${data.patients.length} ${t('patSub')}</p>
-        <button type="button" class="btn btn-primary btn-block" style="margin-bottom:16px" onclick="openPatientModal()">${t('addPat')}</button>
-        ${listHtml}
+        <button type="button" class="btn btn-primary btn-block" style="margin-bottom:14px" onclick="openPatientModal()">${t('addPat')}</button>
+        <div class="toolbar-row">
+          <div class="search-box" style="margin-bottom:0">
+            <input type="search" id="patientSearchInput" value="${escapeHtml(patientSearchQuery)}" placeholder="${escapeHtml(t('searchPlaceholder'))}" oninput="handlePatientSearchInput(this.value)">
+            <button type="button" class="search-clear" id="patientSearchClear" style="display:${patientSearchQuery?'grid':'none'}" onclick="clearPatientSearch()" title="مسح">✕</button>
+          </div>
+          <select class="sort-select" onchange="handlePatientSortChange(this.value)">
+            <option value="name" ${patientSortBy==='name'?'selected':''}>${t('sortName')}</option>
+            <option value="soon" ${patientSortBy==='soon'?'selected':''}>${t('sortSoon')}</option>
+          </select>
+        </div>
+        <div id="patientsListContainer">${buildPatientsListHtml(filtered)}</div>
       </div>`;
   }
   else if(selectedView === 'history') {
-    let total = data.closedDays.reduce((s,d)=>s+parseFloat(d.amount),0);
-    let listHtml = data.closedDays.length ? data.closedDays.slice().reverse().map(d=>`
-      <div class="history-day"><span>${formatDate(d.date)}</span><span class="hd-amount">${d.amount} DT</span></div>
-    `).join('') : `<p style="text-align:center;color:var(--muted);padding:20px">${t('noHist')}</p>`;
+    let total = data.closedDays.reduce((s,d)=>s+(parseFloat(d.amount)||0),0);
+    let listHtml = data.closedDays.length ? data.closedDays.slice().reverse().map(d=>{
+      const dayPaysCount = typeof d.clientsCount === 'number'
+        ? d.clientsCount
+        : data.payments.filter(p=>p.date && p.date.startsWith(d.date)).length;
+      return `<div class="history-day" onclick="openDayDetails('${escapeHtml(d.date)}')">
+        <div><div>${formatDate(d.date)}</div><div class="hd-meta">${formatClientsLabel(dayPaysCount)}</div></div>
+        <span class="hd-amount">${escapeHtml(d.amount)} DT</span>
+      </div>`;
+    }).join('') : `<p style="text-align:center;color:var(--muted);padding:20px">${t('noHist')}</p>`;
     main.innerHTML = `
       <div class="card">
         <h2>${t('histTitle')}</h2><p class="sub">${data.closedDays.length} ${t('daysClosed')}</p>
+        <div class="btn-group" style="margin-bottom:14px">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">${t('printBtn')}</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="exportHistoryCsv()">${t('csvBtn')}</button>
+        </div>
         <div class="cash-hero" style="padding:20px;margin-bottom:16px">
           <div class="cash-label">${t('total')}</div>
           <div class="cash-amount" style="font-size:2.2rem">${total.toFixed(0)}<span class="cur">DT</span></div>
@@ -587,6 +908,7 @@ function renderView() {
     main.innerHTML = `
       <div class="card">
         <h2>${t('setTitle')}</h2>
+        ${renderBackupWarningIfNeeded()}
         <div class="notif-status ${notifEnabled?'enabled':''}">
           ${notifEnabled ? '🔔 إشعارات الحب مفعّلة — راح توصلك رسائل راجلك 💕' : '⚠️ الإشعارات غير مفعّلة — فعّلها باش يوصلك حب راجلك'}
         </div>
@@ -598,8 +920,8 @@ function renderView() {
         </button>
         <div class="settings-section">
           <h3>${t('clinicInfo')}</h3>
-          <div class="form-row"><div><label>${t('docNameLbl')}</label><input type="text" id="setClinicName" value="${data.settings.clinicName||''}"></div></div>
-          <div class="form-row"><div><label>${t('docTitleLbl')}</label><input type="text" id="setDocTitle" value="${data.settings.docTitle||''}"></div></div>
+          <div class="form-row"><div><label>${t('docNameLbl')}</label><input type="text" id="setClinicName" value="${escapeHtml(data.settings.clinicName||'')}"></div></div>
+          <div class="form-row"><div><label>${t('docTitleLbl')}</label><input type="text" id="setDocTitle" value="${escapeHtml(data.settings.docTitle||'')}"></div></div>
           <button type="button" class="btn btn-primary btn-block" onclick="saveSettings()">${t('saveInfo')}</button>
         </div>
         <div class="settings-section">
@@ -632,31 +954,61 @@ function renderView() {
 
 function setApptTab(tab) { apptTab = tab; renderView(); }
 function updateBadge() {
-  const now = new Date(); now.setHours(0,0,0,0);
-  let count = 0;
-  data.patients.forEach(p=>{
-    const d = getNextAppt(p);
-    if(d) { const diff = Math.floor((d - now) / (1000*60*60*24)); if(diff <= 0) count++; }
-  });
+  const { lateList, todayList } = getApptBuckets();
+  const count = lateList.length + todayList.length;
   const badge = document.getElementById('apptBadge');
   if(count > 0) { badge.style.display = 'flex'; badge.textContent = count; }
   else badge.style.display = 'none';
 }
 function closeDay() {
   if(!confirm(t('confCloseDay'))) return;
-  const todayStr = new Date().toISOString().split('T')[0];
-  if(data.closedDays.some(d=>d.date === todayStr)) return;
-  const total = data.payments.filter(p=>p.date.startsWith(todayStr)).reduce((s,p)=>s+parseFloat(p.amount),0);
-  data.closedDays.push({ date: todayStr, amount: total });
+  const todayStr = getLocalDateStr();
+  const todayPays = data.payments.filter(p=>p.date && p.date.startsWith(todayStr));
+  const total = todayPays.reduce((s,p)=>s+(parseFloat(p.amount)||0),0);
+  const existingIdx = data.closedDays.findIndex(d=>d.date === todayStr);
+  const record = { date: todayStr, amount: total, clientsCount: todayPays.length };
+  if(existingIdx !== -1) data.closedDays[existingIdx] = record;
+  else data.closedDays.push(record);
   saveData(); renderView(); showToast(t('successDay'));
 }
-function openPayModal() {
+function deletePayment(payId) {
+  if(!confirm(t('confDelPay'))) return;
+  data.payments = data.payments.filter(p => p.id !== payId);
+  saveData(); renderView(); showToast(t('successDel'));
+}
+function openEditPaymentModal(payId) {
+  const pay = data.payments.find(p => p.id === payId);
+  if(!pay) return;
+  const parts = String(pay.date || '').split('T');
+  const datePart = parts[0] || getLocalDateStr();
+  const timePart = (parts[1] || '10:00').slice(0,5);
+  openModal(`<h3>${t('editPay')} — ${escapeHtml(pay.patientName)}</h3>
+    <div class="form-row cols-2">
+      <div><label>${t('amount')}</label><input type="number" id="editPayAmount" value="${escapeHtml(pay.amount)}"></div>
+      <div><label>${t('time')}</label><input type="time" id="editPayTime" value="${escapeHtml(timePart)}"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
+      <button type="button" class="btn btn-primary" onclick="saveEditedPayment('${escapeHtml(pay.id)}','${escapeHtml(datePart)}')">${t('save')}</button>
+    </div>`);
+}
+function saveEditedPayment(payId, datePart) {
+  const amt = document.getElementById('editPayAmount').value;
+  const time = document.getElementById('editPayTime').value || '00:00';
+  if(!amt) return;
+  const pay = data.payments.find(p => p.id === payId);
+  if(!pay) return;
+  pay.amount = amt;
+  pay.date = `${datePart}T${time}`;
+  saveData(); closeModal(); renderView(); showToast(t('successSave'));
+}
+function openPayModal(preselectedId=null, defaultAmt=DEFAULT_SESSION_PRICE) {
   if(!data.patients.length) return showToast(t('noPats'), 'warn');
-  let opts = data.patients.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  let opts = data.patients.map(p=>`<option value="${escapeHtml(p.id)}" ${p.id===preselectedId?'selected':''}>${escapeHtml(p.name)}</option>`).join('');
   openModal(`<h3>${t('addPay')}</h3>
     <div class="form-row"><div><label>${t('patient')}</label><select id="payPatient">${opts}</select></div></div>
     <div class="form-row cols-2">
-      <div><label>${t('amount')}</label><input type="number" id="payAmount" value="80"></div>
+      <div><label>${t('amount')}</label><input type="number" id="payAmount" value="${escapeHtml(defaultAmt)}"></div>
       <div><label>${t('time')}</label><input type="time" id="payTime" value="${new Date().toTimeString().slice(0,5)}"></div>
     </div>
     <div class="modal-actions">
@@ -670,8 +1022,8 @@ function savePayment() {
   const time = document.getElementById('payTime').value;
   if(!pid || !amt) return;
   const p = data.patients.find(x=>x.id===pid);
-  const d = new Date();
-  const dateStr = d.toISOString().split('T')[0] + 'T' + (time || '00:00');
+  if(!p) return;
+  const dateStr = getLocalDateStr() + 'T' + (time || '00:00');
   data.payments.push({ id: Date.now().toString(), patientId: pid, patientName: p.name, amount: amt, date: dateStr });
   if(p.customAppt) p.customAppt = null;
   saveData(); closeModal(); renderView(); showToast(t('successPay'));
@@ -679,34 +1031,35 @@ function savePayment() {
 function openPatientModal(id=null) {
   editingPatientId = id;
   const p = id ? data.patients.find(x=>x.id===id) : null;
-  const today = new Date().toISOString().split('T')[0];
+  const today = getLocalDateStr();
   let cDate = '', cTime = '';
   if(p && p.customAppt) {
     const parts = p.customAppt.split('T');
     cDate = parts[0]; cTime = parts[1] ? parts[1].slice(0,5) : '';
   }
   openModal(`<h3>${id ? t('editPat') : t('newPat')}</h3>
-    <div class="form-row"><div><label>${t('name')}</label><input type="text" id="patName" value="${p?p.name:''}"></div></div>
+    <div class="form-row"><div><label>${t('name')}</label><input type="text" id="patName" value="${escapeHtml(p?p.name:'')}"></div></div>
     <div class="form-row cols-2">
-      <div><label>${t('nickname')}</label><input type="text" id="patNick" value="${p?p.nickname||'':''}"></div>
-      <div><label>${t('phone')}</label><input type="tel" id="patPhone" value="${p?p.phone||'':''}"></div>
+      <div><label>${t('nickname')}</label><input type="text" id="patNick" value="${escapeHtml(p?p.nickname||'':'')}"></div>
+      <div><label>${t('phone')}</label><input type="tel" id="patPhone" value="${escapeHtml(p?p.phone||'':'')}"></div>
     </div>
     <div class="form-row cols-2">
-      <div><label>${t('startDate')}</label><input type="date" id="patStart" value="${p?p.startDate:today}"></div>
-      <div><label>${t('cycle')}</label><input type="number" id="patCycle" value="${p?p.cycle:1}" min="1"></div>
+      <div><label>${t('startDate')}</label><input type="date" id="patStart" value="${escapeHtml(p?p.startDate:today)}"></div>
+      <div><label>${t('cycle')}</label><input type="number" id="patCycle" value="${escapeHtml(p?p.cycle:1)}" min="1"></div>
     </div>
     <div class="form-row cols-2">
-      <div><label>${t('price')}</label><input type="number" id="patPrice" value="${p?p.price:DEFAULT_SESSION_PRICE}"></div>
+      <div><label>${t('time')}</label><input type="time" id="patTime" value="${escapeHtml(p?p.apptTime||'10:00':'10:00')}"></div>
+      <div><label>${t('price')}</label><input type="number" id="patPrice" value="${escapeHtml(p?p.price:DEFAULT_SESSION_PRICE)}"></div>
     </div>
     <div style="background:var(--warn-bg);padding:12px;border-radius:12px;margin-bottom:12px;border:1px dashed var(--warn)">
       <label style="color:var(--warn);margin-bottom:8px">${t('customAppt')} (Optionnel)</label>
       <div class="form-row cols-2" style="margin-bottom:0">
-        <div><input type="date" id="patCustomDate" value="${cDate}"></div>
-        <div><input type="time" id="patCustomTime" value="${cTime}"></div>
+        <div><input type="date" id="patCustomDate" value="${escapeHtml(cDate)}"></div>
+        <div><input type="time" id="patCustomTime" value="${escapeHtml(cTime)}"></div>
       </div>
-      ${id && p.customAppt ? `<button type="button" class="btn btn-danger btn-sm" style="margin-top:8px;width:100%" onclick="clearCustomAppt('${p.id}')">${t('clearCustomAppt')}</button>` : ''}
+      ${id && p.customAppt ? `<button type="button" class="btn btn-danger btn-sm" style="margin-top:8px;width:100%" onclick="clearCustomAppt('${escapeHtml(p.id)}')">${t('clearCustomAppt')}</button>` : ''}
     </div>
-    <div class="form-row"><div><label>${t('notes')}</label><textarea id="patNotes" rows="2">${p?p.notes||'':''}</textarea></div></div>
+    <div class="form-row"><div><label>${t('notes')}</label><textarea id="patNotes" rows="2">${escapeHtml(p?p.notes||'':'')}</textarea></div></div>
     <div class="modal-actions">
       <button type="button" class="btn btn-ghost" onclick="closeModal()">${t('cancel')}</button>
       <button type="button" class="btn btn-primary" onclick="savePatient()">${t('save')}</button>
@@ -724,13 +1077,14 @@ function savePatient() {
     phone: document.getElementById('patPhone').value.trim(),
     startDate: document.getElementById('patStart').value,
     cycle: document.getElementById('patCycle').value,
+    apptTime: document.getElementById('patTime').value || '10:00',
     price: document.getElementById('patPrice').value || DEFAULT_SESSION_PRICE,
     notes: document.getElementById('patNotes').value.trim(),
     customAppt: customAppt
   };
   if(editingPatientId) {
     const idx = data.patients.findIndex(x=>x.id===editingPatientId);
-    data.patients[idx] = { ...data.patients[idx], ...pData };
+    if(idx !== -1) data.patients[idx] = { ...data.patients[idx], ...pData };
   } else {
     data.patients.push({ id: Date.now().toString(), ...pData });
   }
@@ -747,8 +1101,8 @@ function clearCustomAppt(id) {
 }
 function openCustomApptModal() {
   if(!data.patients.length) return showToast(t('noPats'), 'warn');
-  let opts = data.patients.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
-  const today = new Date().toISOString().split('T')[0];
+  let opts = data.patients.map(p=>`<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
+  const today = getLocalDateStr();
   openModal(`<h3>${t('addCustomAppt')}</h3>
     <div class="form-row"><div><label>${t('patient')}</label><select id="caPatient">${opts}</select></div></div>
     <div class="form-row cols-2">
@@ -773,10 +1127,10 @@ function calcNextDate() {
   const cyc = document.getElementById('calcCycle').value;
   const time = document.getElementById('calcTime').value;
   if(!start || !cyc) return;
-  let d = new Date(start);
-  d.setMonth(d.getMonth() + parseInt(cyc));
+  const base = new Date(start + 'T00:00:00');
+  const d = addMonthsSafe(base, parseInt(cyc, 10));
   let res = formatDate(d);
-  if(time) res += ` ${t('atTime')} ${time}`;
+  if(time) res += ` ${t('atTime')} ${escapeHtml(time)}`;
   document.getElementById('calcResult').innerHTML = `
     <div style="background:var(--teal-soft);padding:16px;border-radius:12px;color:var(--teal-dark)">
       ${t('nextAppt')}<br><span style="font-size:1.4rem">${res}</span>
@@ -804,19 +1158,28 @@ function exportData() {
   const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url; a.download = `aziza_backup_${new Date().toISOString().split('T')[0]}.json`;
-  a.click(); URL.revokeObjectURL(url); showToast(t('successExport'));
+  a.href = url; a.download = `aziza_backup_${getLocalDateStr()}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  localStorage.setItem(LAST_EXPORT_KEY, String(Date.now()));
+  showToast(t('successExport'));
+  if(document.getElementById('app').style.display === 'block') renderView();
 }
 function importData(e) {
   const file = e.target.files[0]; if(!file) return;
-  if(!confirm(t('confImport'))) return;
+  if(!confirm(t('confImport'))) { e.target.value = ''; return; }
   const reader = new FileReader();
   reader.onload = ev => {
     try {
       const parsed = JSON.parse(ev.target.result);
-      if(parsed.patients && parsed.payments) { data = parsed; saveData(); renderView(); showToast(t('successImport')); }
+      if(Array.isArray(parsed.patients) && Array.isArray(parsed.payments)) {
+        data = { ...data, ...parsed };
+        if(!data.settings) data.settings = {...defaultSettings};
+        if(!data.customMessages) data.customMessages = { morning: [], reminder: [] };
+        saveData(); renderView(); showToast(t('successImport'));
+      }
       else throw new Error();
     } catch(err) { showToast(t('errFile'), 'error'); }
+    e.target.value = '';
   };
   reader.readAsText(file);
 }
@@ -837,6 +1200,22 @@ function checkMsgCode() {
   const v = document.getElementById('msgCodeInput').value;
   if(v === MSG_PWD) openMsgManager(); else showToast(t('errCode'), 'error');
 }
+function renderCustomMessagesList() {
+  const listEl = document.getElementById('customMsgList');
+  if(!listEl) return;
+  const mList = (data.customMessages.morning || []).map((m, i) => `
+    <div class="custom-msg-item"><span>${escapeHtml(m.emoji)} [${t('morningMsgs')}] ${escapeHtml(m.msg)}</span>
+    <button type="button" class="btn btn-danger btn-sm" onclick="deleteCustomMsg('morning', ${i})">✕</button></div>`).join('');
+  const rList = (data.customMessages.reminder || []).map((m, i) => `
+    <div class="custom-msg-item"><span>${escapeHtml(m.emoji)} [${t('reminderMsgs')}] ${escapeHtml(m.msg)}</span>
+    <button type="button" class="btn btn-danger btn-sm" onclick="deleteCustomMsg('reminder', ${i})">✕</button></div>`).join('');
+  listEl.innerHTML = (mList + rList) || `<p style="color:var(--muted);font-size:.8rem;margin-top:10px;text-align:center">—</p>`;
+}
+function deleteCustomMsg(type, idx) {
+  if(!data.customMessages[type]) return;
+  data.customMessages[type].splice(idx, 1);
+  saveData(); renderCustomMessagesList(); showToast(t('successDel'));
+}
 function openMsgManager() {
   openModal(`<h3>${t('msgMgrTitle')}</h3>
     <div class="form-row"><div><label>${t('msgType')}</label>
@@ -845,27 +1224,26 @@ function openMsgManager() {
         <option value="reminder">${t('reminderMsgs')}</option>
       </select></div></div>
     <div class="form-row cols-2">
-      <div><label>${t('emoji')}</label><input type="text" id="newMsgEmoji" placeholder="💌" maxlength="2"></div>
+      <div><label>${t('emoji')}</label><input type="text" id="newMsgEmoji" placeholder="💌" maxlength="4"></div>
       <div><label>${t('msgText')}</label><input type="text" id="newMsgText" placeholder="${t('msgPlaceholder')}"></div>
     </div>
     <button type="button" class="btn btn-primary btn-block" onclick="addCustomMsg()">${t('addMsg')}</button>
+    <div id="customMsgList"></div>
     <div class="modal-actions" style="margin-top:20px"><button type="button" class="btn btn-ghost" onclick="closeModal()">${t('close')}</button></div>`);
+  renderCustomMessagesList();
 }
 function addCustomMsg() {
   const type = document.getElementById('newMsgType').value;
-  const emoji = document.getElementById('newMsgEmoji').value || '💌';
-  const text = document.getElementById('newMsgText').value;
+  const emoji = document.getElementById('newMsgEmoji').value.trim() || '💌';
+  const text = document.getElementById('newMsgText').value.trim();
   if(!text) return;
   data.customMessages[type].push({ emoji, msg: text });
   saveData(); showToast(t('successAdd'));
   document.getElementById('newMsgText').value = '';
+  renderCustomMessagesList();
 }
 
-function getTodayKey() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
-
+function getTodayKey() { return getLocalDateStr(); }
 function getMorningMessageOncePerDay() {
   const todayKey = getTodayKey();
   if (localStorage.getItem(MORNING_SHOWN_KEY) === todayKey) return null;
@@ -876,11 +1254,9 @@ function getMorningMessageOncePerDay() {
   localStorage.setItem(MORNING_SHOWN_KEY, todayKey);
   return chosen;
 }
-
 function getRememberOpenMessage() {
   return REMEMBER_OPEN_MESSAGES[Math.floor(Math.random() * REMEMBER_OPEN_MESSAGES.length)];
 }
-
 function triggerRememberOpenMessage() {
   const m = getRememberOpenMessage();
   showLoveBannerDirect(m.emoji, m.msg);
@@ -892,7 +1268,6 @@ function triggerRememberOpenMessage() {
     }
   }
 }
-
 function getRandomLoveMessage() {
   const customReminder = (data.customMessages && data.customMessages.reminder) || [];
   const pool = [...ROMANTIC_MESSAGES, ...customReminder];
@@ -947,13 +1322,11 @@ function startAllNotifications() {
   scheduleTimedNotifications();
   startRandomNotifications();
 }
-
 function stopAllNotifications() {
   scheduledTimers.forEach(tm => clearTimeout(tm));
   scheduledTimers = [];
   if(randomNotifTimer) { clearTimeout(randomNotifTimer); randomNotifTimer = null; }
 }
-
 function scheduleTimedNotifications() {
   if(!('Notification' in window) || Notification.permission !== 'granted') return;
   const now = new Date();
@@ -962,7 +1335,7 @@ function scheduleTimedNotifications() {
     const target = new Date();
     target.setHours(sm.hour, sm.minute, 0, 0);
     if(target <= now) target.setDate(target.getDate() + 1);
-    const key = `${idx}_${target.toISOString().split('T')[0]}`;
+    const key = `${idx}_${getLocalDateStr(target)}`;
     if(lastShown[key]) return;
     const delay = target - now;
     const timer = setTimeout(() => {
@@ -977,7 +1350,6 @@ function scheduleTimedNotifications() {
   });
   checkMissedScheduled();
 }
-
 function checkMissedScheduled() {
   if(!('Notification' in window) || Notification.permission !== 'granted') return;
   const now = new Date();
@@ -985,7 +1357,7 @@ function checkMissedScheduled() {
   SCHEDULED_MESSAGES.forEach((sm, idx) => {
     const target = new Date();
     target.setHours(sm.hour, sm.minute, 0, 0);
-    const key = `${idx}_${target.toISOString().split('T')[0]}`;
+    const key = `${idx}_${getLocalDateStr(target)}`;
     const diff = now - target;
     if(diff > 0 && diff < 2*60*60*1000 && !lastShown[key]) {
       setTimeout(() => {
@@ -998,21 +1370,13 @@ function checkMissedScheduled() {
     }
   });
 }
-
 function startRandomNotifications() {
   setTimeout(() => {
     if(document.getElementById('loginScreen').style.display !== 'none') return;
     const hour = new Date().getHours();
     let msgToShow = null;
-
-    if (hour >= 4 && hour < 12) {
-      msgToShow = getMorningMessageOncePerDay();
-    }
-
-    if (!msgToShow) {
-      msgToShow = Math.random() < 0.45 ? getRememberOpenMessage() : getRandomLoveMessage();
-    }
-
+    if (hour >= 4 && hour < 12) msgToShow = getMorningMessageOncePerDay();
+    if (!msgToShow) msgToShow = Math.random() < 0.45 ? getRememberOpenMessage() : getRandomLoveMessage();
     showLoveBannerDirect(msgToShow.emoji, msgToShow.msg);
     if(typeof Notification !== 'undefined' && Notification.permission === 'granted') {
       sendNotification(`${msgToShow.emoji} من راجلك`, msgToShow.msg);
@@ -1033,37 +1397,86 @@ function startRandomNotifications() {
   }
   scheduleNext();
 }
-
 function showLoveBannerDirect(emoji, text) {
+  if(loveBannerTimeout) clearTimeout(loveBannerTimeout);
   document.getElementById('lbEmoji').textContent = emoji;
   document.getElementById('lbText').textContent = text;
   document.getElementById('loveBanner').classList.add('show');
-  setTimeout(hideLoveBanner, 12000);
+  loveBannerTimeout = setTimeout(hideLoveBanner, 12000);
 }
 function hideLoveBanner() { document.getElementById('loveBanner').classList.remove('show'); }
+
+function setupPwaManifest() {
+  const link = document.getElementById('pwaManifestLink');
+  if(!link) return;
+  link.href = './manifest.json';
+}
+
+function isStandaloneMode() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function refreshInstallButtonVisibility() {
+  const btn = document.getElementById('installBtn');
+  if(!btn) return;
+  if(isStandaloneMode()) {
+    btn.style.display = 'none';
+  } else {
+    btn.style.display = 'inline-flex';
+  }
+}
+
+async function handleInstallClick() {
+  if(isStandaloneMode()) return showToast(t('installDone'));
+  if(deferredPrompt) {
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    if(choice && choice.outcome === 'accepted') {
+      showToast(t('successSave'));
+      refreshInstallButtonVisibility();
+    }
+    return;
+  }
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isIos) {
+    showToast(t('installIosGuide'), 'warn');
+    return;
+  }
+  const isSecure = window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if(!isSecure) {
+    showToast(t('installHttpWarn'), 'warn');
+  } else {
+    showToast(t('installPromptReady'), 'warn');
+  }
+}
 
 async function registerServiceWorker() {
   if(!('serviceWorker' in navigator)) return;
   try {
-    await navigator.serviceWorker.register('./sw.js');
-  } catch(e) { console.log('SW reg failed:', e); }
+    await navigator.serviceWorker.register('./sw.js', { scope: './' });
+  } catch(e) {
+    console.log('SW registration failed:', e);
+  }
 }
 
 document.getElementById('notifBtn').addEventListener('click', askNotificationPermission);
 
 window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault(); deferredPrompt = e;
-  document.getElementById('installBtn').style.display = 'flex';
+  e.preventDefault();
+  deferredPrompt = e;
+  refreshInstallButtonVisibility();
 });
-document.getElementById('installBtn').addEventListener('click', ()=>{
-  if(deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(()=>{ deferredPrompt = null; document.getElementById('installBtn').style.display = 'none'; });
-  }
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  refreshInstallButtonVisibility();
+  showToast(t('successSave'));
 });
 
 window.addEventListener('DOMContentLoaded', async () => {
   loadData();
+  setupPwaManifest();
+  refreshInstallButtonVisibility();
   document.getElementById('appTitle').textContent = data.settings.clinicName || 'Aziza Beldi';
   document.getElementById('appTagline').textContent = data.settings.docTitle || 'Psychologue Clinicienne';
   changeLanguage('ar');
@@ -1124,3 +1537,4 @@ window.addEventListener('DOMContentLoaded', async () => {
 </script>
 </body>
 </html>
+
